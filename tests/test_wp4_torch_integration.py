@@ -61,6 +61,70 @@ class TorchIntegrationTests(unittest.TestCase):
             self.assertNotIn("model", runtime)
             self.assertNotIn("wp3_runs", runtime)
 
+    def test_buffer_releases_trimmed_storage_and_preserves_selected_samples(self):
+        torch = self.torch
+        with tempfile.TemporaryDirectory() as temp:
+            runtime = self.load_runtime(temp)
+            Buffer = runtime["ExemplarBuffer"]
+            for capacity in [5, 7, 12, 200, 1000, 2000]:
+                with self.subTest(capacity=capacity):
+                    buffer = Buffer(capacity, seed=42)
+                    datasets = {}
+                    for i in range(5):
+                        task = str(i)
+                        datasets[task] = synthetic_split(capacity + 10, 3, seed=i)
+                        previous = copy.deepcopy(buffer.source_indices)
+                        buffer.add_task(task, datasets[task])
+                        report = buffer.memory_report(list(datasets))
+                        storage = sum(v[k].untyped_storage().nbytes()
+                                      for v in buffer.store.values() for k in ("x", "y"))
+                        self.assertEqual(storage, report["buffer_tensor_bytes"],
+                                         f"capacity={capacity}, tasks={i+1}: retained storage exceeds payload")
+                        self.assertLessEqual(report["stored_samples"], capacity)
+                        self.assertLessEqual(storage, capacity * (3*28*28*4 + 8))
+                        for old_task, values in buffer.store.items():
+                            indices = buffer.source_indices[old_task]
+                            self.assertEqual(len(set(indices)), len(indices))
+                            self.assertTrue(torch.equal(values["x"], datasets[old_task].images[indices]))
+                            self.assertEqual(values["y"].flatten().tolist(),
+                                             datasets[old_task].labels[indices].flatten().tolist())
+                            if old_task in previous:
+                                self.assertEqual(indices, previous[old_task][:capacity//(i+1)])
+                        batches = buffer.sample(capacity + 1)
+                        self.assertEqual(sum(len(x) for _, x, _ in batches), report["stored_samples"])
+                        for old_task, x, y in batches:
+                            self.assertEqual(x.shape[1:], (3, 28, 28))
+                            self.assertEqual(y.dtype, torch.int64)
+                            self.assertCountEqual(y.flatten().tolist(), buffer.store[old_task]["y"].flatten().tolist())
+
+    def test_buffer_real_seed_dtype_and_sampling_reproducibility(self):
+        torch = self.torch
+        with tempfile.TemporaryDirectory() as temp:
+            runtime = self.load_runtime(temp)
+            Buffer = runtime["ExemplarBuffer"]
+            for dtype in (torch.float16, torch.float32):
+                with self.subTest(dtype=dtype):
+                    first, second = Buffer(17, seed=42), Buffer(17, seed=42)
+                    for i in range(3):
+                        dataset = synthetic_split(40, 3, seed=i)
+                        dataset.images = dataset.images.to(dtype)
+                        first.add_task(str(i), dataset)
+                        second.add_task(str(i), dataset)
+                    self.assertEqual(first.source_indices, second.source_indices)
+                    report = first.memory_report(["0", "1", "2"])
+                    item_bytes = torch.empty((), dtype=dtype).element_size()
+                    self.assertEqual(report["buffer_tensor_bytes"], report["stored_samples"] * (2352*item_bytes + 8))
+                    storage = sum(v[k].untyped_storage().nbytes()
+                                  for v in first.store.values() for k in ("x", "y"))
+                    self.assertEqual(storage, report["buffer_tensor_bytes"])
+                    batches_a, batches_b = first.sample(7), second.sample(7)
+                    self.assertEqual([t for t, _, _ in batches_a], [t for t, _, _ in batches_b])
+                    self.assertEqual(sum(len(x) for _, x, _ in batches_a), 7)
+                    for (_, xa, ya), (_, xb, yb) in zip(batches_a, batches_b):
+                        self.assertTrue(torch.equal(xa, xb))
+                        self.assertTrue(torch.equal(ya, yb))
+                        self.assertEqual(xa.dtype, dtype)
+
     def test_real_multihead_optimizer_routes_gradients(self):
         torch = self.torch
         with tempfile.TemporaryDirectory() as temp:

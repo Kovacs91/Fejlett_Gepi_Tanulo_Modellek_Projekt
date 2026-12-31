@@ -19,6 +19,7 @@ class TensorStub:
         self.item_bytes = item_bytes
     def numel(self): return self.shape[0] * self.elements_per_sample
     def element_size(self): return self.item_bytes
+    def clone(self): return TensorStub(self.shape[0], self.elements_per_sample, self.item_bytes)
     def __getitem__(self, key):
         count = len(range(self.shape[0])[key])
         return TensorStub(count, self.elements_per_sample, self.item_bytes)
