@@ -124,3 +124,36 @@ def execute_plan(plan, output_dir, runner, single_reference=None):
                              "error_type": type(error).__name__, "error": str(error)})
             raise
     return summaries
+
+
+def replay_memory_report(store, train_sizes, seen_tasks, capacity, source_indices):
+    """Measure buffer tensor payload; this is not process RSS or GPU peak memory."""
+    seen_tasks = list(seen_tasks)
+    if type(capacity) is not int or capacity <= 0:
+        raise ValueError("capacity must be a positive integer")
+    if len(set(seen_tasks)) != len(seen_tasks) or set(store) != set(seen_tasks):
+        raise ValueError("seen tasks and stored tasks must match uniquely")
+    if any(type(train_sizes.get(task)) is not int or train_sizes[task] <= 0 for task in seen_tasks):
+        raise ValueError("original train sizes must be known positive integers")
+    counts = {task: int(values["x"].shape[0]) for task, values in store.items()}
+    stored = sum(counts.values())
+    if stored > capacity:
+        raise ValueError("replay buffer exceeds total capacity")
+    for task, values in store.items():
+        indices = source_indices[task]
+        if values["y"].shape[0] != counts[task] or len(indices) != counts[task]:
+            raise ValueError("buffer images, labels and source indices differ in length")
+        if len(set(indices)) != len(indices) or any(type(i) is not int or not 0 <= i < train_sizes[task] for i in indices):
+            raise ValueError("buffer source indices are duplicated or outside the train split")
+    image_bytes = sum(int(v["x"].numel()) * int(v["x"].element_size()) for v in store.values())
+    label_bytes = sum(int(v["y"].numel()) * int(v["y"].element_size()) for v in store.values())
+    cumulative = sum(train_sizes[task] for task in seen_tasks)
+    return {"buffer_total_capacity": capacity, "stored_samples": stored,
+            "stored_per_task": counts, "cumulative_train_samples": cumulative,
+            "relative_ratio_percent": round(100.0 * stored / cumulative, 4) if cumulative else None,
+            "image_tensor_bytes": image_bytes, "label_tensor_bytes": label_bytes,
+            "buffer_tensor_bytes": image_bytes + label_bytes,
+            # Retain the WP3 field as the nominal float32 RGB image-size estimate.
+            "memory_bytes_float32": stored * 3 * 28 * 28 * 4,
+            "memory_scope": "buffer tensor payload; excludes model, optimizer, allocator and dataset cache",
+            "sample_indices_per_task": {task: list(source_indices[task]) for task in store}}
