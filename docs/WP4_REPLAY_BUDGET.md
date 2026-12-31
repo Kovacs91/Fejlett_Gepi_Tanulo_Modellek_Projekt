@@ -43,3 +43,16 @@ A tensorpayload nem tartalmazza a modell, optimizer, Python-objektumok, allocato
 - Valódi PyTorch-tensorokkal integrációs teszt és eszközön végzett memóriaellenőrzés.
 - A memória–pontosság–felejtés és idő összesítése, Pareto-ábrák, a további WP4 összehasonlítások.
 - A végső, több seedes kutatási futások és az azokkal kompatibilis referenciák.
+
+## Elkülönített futtatókörnyezet
+
+Python 3.12-es virtuális környezet használata ajánlott. Az ellenőrzött környezet Python 3.12.14 / macOS arm64; CPU volt a referenciaeszköz. A `requirements-wp4.lock.txt` a ténylegesen telepített csomagverziókat rögzíti, más operációs rendszeren nem garantálja azonos build létrejöttét.
+
+```bash
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -r requirements-wp4.lock.txt
+.venv/bin/python -m pip check
+.venv/bin/python -B -m unittest discover -s tests -v
+```
+
+A `.venv` nem kerül Gitbe. A notebook korábbi TensorFlow `set_seed` importját eltávolítottuk: a notebook saját `set_seed` függvénye továbbra is változatlanul beállítja a Python, NumPy és PyTorch seedeket. TensorFlow nem szükséges ehhez a PyTorch-projekthez.
