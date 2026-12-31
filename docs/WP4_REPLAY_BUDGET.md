@@ -17,7 +17,7 @@ python3 -B -m wp4
 python3 -B -m unittest discover -s tests -v
 ```
 
-Az első parancs JSON-tervet ír a standard kimenetre; nem hoz létre fájlt, nem importál PyTorch-ot, és nem hajtja végre a notebook celláit. Csak a három WP3 konfigurációs konstans literális értékeit és egymásra hivatkozásait olvassa. A tesztek szintetikus artefaktumokkal és tensorhelyettesítőkkel dolgoznak; nem igazolják a tényleges PyTorch-tanítást.
+Az első parancs JSON-tervet ír a standard kimenetre; nem hoz létre fájlt, nem importál PyTorch-ot, és nem hajtja végre a notebook celláit. Csak a három WP3 konfigurációs konstans literális értékeit és egymásra hivatkozásait olvassa. Az alaptesztek szintetikus artefaktumokkal és tensorhelyettesítőkkel dolgoznak. A `.venv` környezetben a `test_wp4_torch_integration.py` ezen felül valódi CPU/PyTorch-tanítást és mentést ellenőriz szintetikus taskokon; PyTorch nélkül ezek a tesztek kihagyásként jelennek meg, nem sikeres ellenőrzésként. MedMNIST-kutatási eredményt egyik teszt sem szolgáltat.
 
 ## Későbbi tanítási belépési pont
 
@@ -40,7 +40,7 @@ A tensorpayload nem tartalmazza a modell, optimizer, Python-objektumok, allocato
 ## Ami még hátravan
 
 - A három budget tényleges, azonos környezetben történő pilot tanítása és a mentett artefaktumok ellenőrzése.
-- Valódi PyTorch-tensorokkal integrációs teszt és eszközön végzett memóriaellenőrzés.
+- CUDA/MPS integráció és a teljes futás memóriaigényének külön mérése; a CPU replay buffer tenzortárhelyének regressziós ellenőrzése már elkészült.
 - A memória–pontosság–felejtés és idő összesítése, Pareto-ábrák, a további WP4 összehasonlítások.
 - A végső, több seedes kutatási futások és az azokkal kompatibilis referenciák.
 
@@ -56,3 +56,17 @@ python3.12 -m venv .venv
 ```
 
 A `.venv` nem kerül Gitbe. A notebook korábbi TensorFlow `set_seed` importját eltávolítottuk: a notebook saját `set_seed` függvénye továbbra is változatlanul beállítja a Python, NumPy és PyTorch seedeket. TensorFlow nem szükséges ehhez a PyTorch-projekthez.
+
+## CPU-integráció és a buffer tárhelyének javítása
+
+A `wp4.runtime.load_runtime(output_dir)` a notebook kijelölt replay-definícióit tölti be új névtérbe, CPU-eszközzel és üres dataset-cache-sel. Nem futtat notebookbeli felső szintű tanítási vagy mentési utasításokat, és nem hozza létre az output könyvtárat. Csak replay-hoz készült; nem helyettesíti az összes WP3 módszer notebook-környezetét. A definíciók betöltése önmagában nem indít tanítást.
+
+A régi buffer-levágás `[:budget]` nézetet készített, ezért a nagyobb eredeti tárhely megmaradt. Most mind a kép-, mind a címketenzor levágása `.clone()` másolatot készít. A kiválasztott minták és sorrendjük azonos marad. A CPU-tesztek az öt taskon keresztül megtartott buffer-tárhelyet ellenőrzik, nem a folyamat teljes memóriaigényét. Másolás közben átmenetileg mindkét tárhely létezhet; az allocator és külső tenzorreferenciák is befolyásolhatják a process RSS-t.
+
+Célzott parancs:
+
+```bash
+.venv/bin/python -B -m unittest discover -s tests -p test_wp4_torch_integration.py -v
+```
+
+A végrehajtott ellenőrzések és a mérési határok: [CPU-ellenőrzési jelentés](WP4_CPU_ELLENORZES.md). A három MedMNIST budget-futás továbbra is hátravan.
