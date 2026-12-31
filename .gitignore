@@ -16,3 +16,6 @@ Help/
 *.npz
 *.pt
 *.pth
+
+# Elkülönített helyi Python környezet
+.venv/

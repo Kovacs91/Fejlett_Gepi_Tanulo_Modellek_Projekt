@@ -1,0 +1,10 @@
+# WP4 runtime; requirements-wp4.lock.txt records the tested full environment.
+# Python 3.12, macOS arm64 CPU integration tested.
+torch==2.9.1
+torchvision==0.24.1
+medmnist==3.0.2
+matplotlib
+seaborn
+pandas
+scikit-learn
+scipy
