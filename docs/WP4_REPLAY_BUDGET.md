@@ -70,3 +70,8 @@ Célzott parancs:
 ```
 
 A végrehajtott ellenőrzések és a mérési határok: [CPU-ellenőrzési jelentés](WP4_CPU_ELLENORZES.md). A három MedMNIST budget-futás továbbra is hátravan.
+
+
+## Több seedes végső mérés
+
+A felhasználó a pilot helyett három seedes végső mérési rácsot választott, max 10 epoch/task és patience 3 validációs early stopping mellett. A külön végső konfigurációk, explicit futtatási parancsok és értelmezési határok: [végső protokoll](WP4_VEGSO_PROTOKOLL.md). A fenti pilot-leírás és a korábbi eredmények változatlan történeti előkészítésként maradnak meg.
