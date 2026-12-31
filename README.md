@@ -99,3 +99,8 @@ Az elméleti háttér és a kódban elkészült részek részletes leírása: `n
     ├── sequential_baseline_seed42.csv  # Mátrix és lépésenkénti pontosságok táblázata
     ├── single_task_reference.json      # Izolált Single-Task csúcsteljesítmények
     └── sequential_baseline_seed42_heatmap.png # 300 DPI publikációs hőtérkép
+
+
+## 4. munkacsomag – első rész: replay memóriakeretek
+
+A 200/1000/2000 mintás replay pilot terve és izolált futtatási belépési pontja elkészült. Új tanítási eredmények még nincsenek. Tanítás nélküli tervelőnézet: `python3 -B -m wp4`; tesztek: `python3 -B -m unittest discover -s tests -v`. A notebook végén található WP4 cella csak explicit függvényhívásra indít kísérletet, új eredménykönyvtárba. A tensorpayload-memória mérésének határai, a futtatási előfeltételek és a hátralévő munka: [WP4 dokumentáció](docs/WP4_REPLAY_BUDGET.md).
