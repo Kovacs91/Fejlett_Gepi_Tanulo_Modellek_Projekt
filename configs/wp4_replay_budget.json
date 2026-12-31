@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "scope": "engineering pilot; not final research results",
+  "buffer_sizes": [200, 1000, 2000],
+  "seeds": [42]
+}
