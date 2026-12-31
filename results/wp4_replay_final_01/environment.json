@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "python": "3.12.14",
+  "platform": "macOS-26.7.1-arm64-arm-64bit",
+  "machine": "arm64",
+  "torch": "2.9.1",
+  "device": "mps",
+  "torch_threads": 6,
+  "torch_interop_threads": 18,
+  "deterministic_algorithms": true,
+  "mps_fallback_env": null,
+  "git_head": "646d509b7574c34e0ca609e41ceff0a298639f26",
+  "git_dirty": false,
+  "source_sha256": {
+    "main.ipynb": "0f12e422fefc45c797ee6b1567a41aa6c1144cf1d3643891e6767da389be9b13",
+    "requirements-wp4.lock.txt": "f8966d309580a520c1500221066460d2c3ab3a8bf7a935e2031d6fd3440a487c",
+    "wp4/__init__.py": "84943cad2402376876f71fda6e36b5296c6202318a855e70d078264eac2e366b",
+    "wp4/__main__.py": "c0d3f8c7fefdd6959fa5748ab6dc423e2e1b80917ab8072574353b6bc4ecb666",
+    "wp4/data.py": "c1e56c5b78d0a1594ba2b71f63104640733486bf2a198105a76d3df5d0d48f36",
+    "wp4/early_stopping.py": "5cb786203a5bf63b40119c220709325b78c670f06754d3d2c32058a75058615a",
+    "wp4/replay_budget.py": "c33223b9e0840575a0ed4d43897386106a93cd1187e9fa2c338a503422b361cd",
+    "wp4/runtime.py": "5c1fe3410afa770f865d9a2673d466e164cbd5c7d39f457e8ca7c348a3af7bb1",
+    "wp4/train.py": "c6843debe24fa48db7a38e097f80454cd4e1931ca9dd144e0620784fc12eae9d",
+    "wp4/verification.py": "719e5b74d02ffd1366f7bfa9140adf9d91442801948c30707dc996d9408fb0b1",
+    "configs/wp4_replay_final.json": "15528677ba0d05fee7b9bd2098d8d6910e2f7b6e778f41394bd9a3fc90a78ace",
+    "configs/wp4_final_protocol.json": "ff6e329c4d4feec21d73dd358bc4cf79b810793ecf65d524b7c1ccf4ae90ec7d"
+  }
+}

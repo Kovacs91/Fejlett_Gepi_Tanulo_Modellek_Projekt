@@ -1,0 +1,582 @@
+{
+  "schema_version": 1,
+  "scope": "final research measurement",
+  "runs": [
+    {
+      "method": "replay",
+      "seed": 42,
+      "buffer_total_size": 200,
+      "experiment_name": "wp4_replay_b200_cfg0fc64a2013a1",
+      "config_sha256": "0fc64a2013a12018ebdc6277c38773d86803223d8abcc647b5230395a7462093",
+      "config": {
+        "setting": "task-incremental continual learning, task-specifikus fejek",
+        "backbone": "torchvision resnet18, weights=None",
+        "task_order": [
+          "pathmnist",
+          "dermamnist",
+          "octmnist",
+          "pneumoniamnist",
+          "organamnist"
+        ],
+        "task_classes": {
+          "pathmnist": 9,
+          "dermamnist": 7,
+          "octmnist": 4,
+          "pneumoniamnist": 2,
+          "organamnist": 11
+        },
+        "seed": 42,
+        "epochs_per_task": 10,
+        "batch_size": 128,
+        "optimizer": "Adam",
+        "learning_rate": 0.001,
+        "augmentation": "nincs (ToTensor + Normalize(mean=0.5, std=0.5))",
+        "train_drop_last": true,
+        "eval_drop_last": false,
+        "replay": {
+          "buffer_total_size": 200,
+          "sampling": "class_balanced",
+          "allocation": "fix teljes keret, egyenlő elosztás az eddig látott taskok között"
+        },
+        "ewc": {
+          "lambda": 5000.0,
+          "fisher_batches": 50,
+          "fisher_type": "empirikus diagonális Fisher a valódi címkék log-likelihoodjából",
+          "accumulation": "online: a korábbi taskok Fisher-mátrixát összegezzük"
+        },
+        "adapter": {
+          "module": "1x1 conv residual adapter, zero-init",
+          "insertion": "layer1-layer4 stage-ek után",
+          "backbone_frozen_after_task_index": 1
+        },
+        "joint": {
+          "strategy": "round-robin batching",
+          "steps_per_epoch": "a leghosszabb train loader hossza"
+        },
+        "early_stopping": {
+          "enabled": true,
+          "patience": 3,
+          "min_delta": 0.0
+        }
+      },
+      "output_files": [
+        "wp4_replay_b200_cfg0fc64a2013a1_seed42_R_matrix.csv",
+        "wp4_replay_b200_cfg0fc64a2013a1_seed42_config.json",
+        "wp4_replay_b200_cfg0fc64a2013a1_seed42_metrics.json",
+        "wp4_replay_b200_cfg0fc64a2013a1_seed42_heatmap.png"
+      ]
+    },
+    {
+      "method": "replay",
+      "seed": 42,
+      "buffer_total_size": 1000,
+      "experiment_name": "wp4_replay_b1000_cfgbd7f4bafb2f0",
+      "config_sha256": "bd7f4bafb2f0abef503b55bda62baa3a8e5e57ee33b98166ff8053732f086df7",
+      "config": {
+        "setting": "task-incremental continual learning, task-specifikus fejek",
+        "backbone": "torchvision resnet18, weights=None",
+        "task_order": [
+          "pathmnist",
+          "dermamnist",
+          "octmnist",
+          "pneumoniamnist",
+          "organamnist"
+        ],
+        "task_classes": {
+          "pathmnist": 9,
+          "dermamnist": 7,
+          "octmnist": 4,
+          "pneumoniamnist": 2,
+          "organamnist": 11
+        },
+        "seed": 42,
+        "epochs_per_task": 10,
+        "batch_size": 128,
+        "optimizer": "Adam",
+        "learning_rate": 0.001,
+        "augmentation": "nincs (ToTensor + Normalize(mean=0.5, std=0.5))",
+        "train_drop_last": true,
+        "eval_drop_last": false,
+        "replay": {
+          "buffer_total_size": 1000,
+          "sampling": "class_balanced",
+          "allocation": "fix teljes keret, egyenlő elosztás az eddig látott taskok között"
+        },
+        "ewc": {
+          "lambda": 5000.0,
+          "fisher_batches": 50,
+          "fisher_type": "empirikus diagonális Fisher a valódi címkék log-likelihoodjából",
+          "accumulation": "online: a korábbi taskok Fisher-mátrixát összegezzük"
+        },
+        "adapter": {
+          "module": "1x1 conv residual adapter, zero-init",
+          "insertion": "layer1-layer4 stage-ek után",
+          "backbone_frozen_after_task_index": 1
+        },
+        "joint": {
+          "strategy": "round-robin batching",
+          "steps_per_epoch": "a leghosszabb train loader hossza"
+        },
+        "early_stopping": {
+          "enabled": true,
+          "patience": 3,
+          "min_delta": 0.0
+        }
+      },
+      "output_files": [
+        "wp4_replay_b1000_cfgbd7f4bafb2f0_seed42_R_matrix.csv",
+        "wp4_replay_b1000_cfgbd7f4bafb2f0_seed42_config.json",
+        "wp4_replay_b1000_cfgbd7f4bafb2f0_seed42_metrics.json",
+        "wp4_replay_b1000_cfgbd7f4bafb2f0_seed42_heatmap.png"
+      ]
+    },
+    {
+      "method": "replay",
+      "seed": 42,
+      "buffer_total_size": 2000,
+      "experiment_name": "wp4_replay_b2000_cfg5bd4fadd2f48",
+      "config_sha256": "5bd4fadd2f48c67a90c714d76e138f2d109d55dc580ebd693d245b02abe770cd",
+      "config": {
+        "setting": "task-incremental continual learning, task-specifikus fejek",
+        "backbone": "torchvision resnet18, weights=None",
+        "task_order": [
+          "pathmnist",
+          "dermamnist",
+          "octmnist",
+          "pneumoniamnist",
+          "organamnist"
+        ],
+        "task_classes": {
+          "pathmnist": 9,
+          "dermamnist": 7,
+          "octmnist": 4,
+          "pneumoniamnist": 2,
+          "organamnist": 11
+        },
+        "seed": 42,
+        "epochs_per_task": 10,
+        "batch_size": 128,
+        "optimizer": "Adam",
+        "learning_rate": 0.001,
+        "augmentation": "nincs (ToTensor + Normalize(mean=0.5, std=0.5))",
+        "train_drop_last": true,
+        "eval_drop_last": false,
+        "replay": {
+          "buffer_total_size": 2000,
+          "sampling": "class_balanced",
+          "allocation": "fix teljes keret, egyenlő elosztás az eddig látott taskok között"
+        },
+        "ewc": {
+          "lambda": 5000.0,
+          "fisher_batches": 50,
+          "fisher_type": "empirikus diagonális Fisher a valódi címkék log-likelihoodjából",
+          "accumulation": "online: a korábbi taskok Fisher-mátrixát összegezzük"
+        },
+        "adapter": {
+          "module": "1x1 conv residual adapter, zero-init",
+          "insertion": "layer1-layer4 stage-ek után",
+          "backbone_frozen_after_task_index": 1
+        },
+        "joint": {
+          "strategy": "round-robin batching",
+          "steps_per_epoch": "a leghosszabb train loader hossza"
+        },
+        "early_stopping": {
+          "enabled": true,
+          "patience": 3,
+          "min_delta": 0.0
+        }
+      },
+      "output_files": [
+        "wp4_replay_b2000_cfg5bd4fadd2f48_seed42_R_matrix.csv",
+        "wp4_replay_b2000_cfg5bd4fadd2f48_seed42_config.json",
+        "wp4_replay_b2000_cfg5bd4fadd2f48_seed42_metrics.json",
+        "wp4_replay_b2000_cfg5bd4fadd2f48_seed42_heatmap.png"
+      ]
+    },
+    {
+      "method": "replay",
+      "seed": 43,
+      "buffer_total_size": 200,
+      "experiment_name": "wp4_replay_b200_cfgc745970a3d02",
+      "config_sha256": "c745970a3d0274ae9fad829d5074f263c43b0fffd975f476e3a54b150c0399a0",
+      "config": {
+        "setting": "task-incremental continual learning, task-specifikus fejek",
+        "backbone": "torchvision resnet18, weights=None",
+        "task_order": [
+          "pathmnist",
+          "dermamnist",
+          "octmnist",
+          "pneumoniamnist",
+          "organamnist"
+        ],
+        "task_classes": {
+          "pathmnist": 9,
+          "dermamnist": 7,
+          "octmnist": 4,
+          "pneumoniamnist": 2,
+          "organamnist": 11
+        },
+        "seed": 43,
+        "epochs_per_task": 10,
+        "batch_size": 128,
+        "optimizer": "Adam",
+        "learning_rate": 0.001,
+        "augmentation": "nincs (ToTensor + Normalize(mean=0.5, std=0.5))",
+        "train_drop_last": true,
+        "eval_drop_last": false,
+        "replay": {
+          "buffer_total_size": 200,
+          "sampling": "class_balanced",
+          "allocation": "fix teljes keret, egyenlő elosztás az eddig látott taskok között"
+        },
+        "ewc": {
+          "lambda": 5000.0,
+          "fisher_batches": 50,
+          "fisher_type": "empirikus diagonális Fisher a valódi címkék log-likelihoodjából",
+          "accumulation": "online: a korábbi taskok Fisher-mátrixát összegezzük"
+        },
+        "adapter": {
+          "module": "1x1 conv residual adapter, zero-init",
+          "insertion": "layer1-layer4 stage-ek után",
+          "backbone_frozen_after_task_index": 1
+        },
+        "joint": {
+          "strategy": "round-robin batching",
+          "steps_per_epoch": "a leghosszabb train loader hossza"
+        },
+        "early_stopping": {
+          "enabled": true,
+          "patience": 3,
+          "min_delta": 0.0
+        }
+      },
+      "output_files": [
+        "wp4_replay_b200_cfgc745970a3d02_seed43_R_matrix.csv",
+        "wp4_replay_b200_cfgc745970a3d02_seed43_config.json",
+        "wp4_replay_b200_cfgc745970a3d02_seed43_metrics.json",
+        "wp4_replay_b200_cfgc745970a3d02_seed43_heatmap.png"
+      ]
+    },
+    {
+      "method": "replay",
+      "seed": 43,
+      "buffer_total_size": 1000,
+      "experiment_name": "wp4_replay_b1000_cfgb50b8385eee4",
+      "config_sha256": "b50b8385eee49357d1a7fa20c1e20d6d85e8fc593f8833b1cbfbb215ed0fec3e",
+      "config": {
+        "setting": "task-incremental continual learning, task-specifikus fejek",
+        "backbone": "torchvision resnet18, weights=None",
+        "task_order": [
+          "pathmnist",
+          "dermamnist",
+          "octmnist",
+          "pneumoniamnist",
+          "organamnist"
+        ],
+        "task_classes": {
+          "pathmnist": 9,
+          "dermamnist": 7,
+          "octmnist": 4,
+          "pneumoniamnist": 2,
+          "organamnist": 11
+        },
+        "seed": 43,
+        "epochs_per_task": 10,
+        "batch_size": 128,
+        "optimizer": "Adam",
+        "learning_rate": 0.001,
+        "augmentation": "nincs (ToTensor + Normalize(mean=0.5, std=0.5))",
+        "train_drop_last": true,
+        "eval_drop_last": false,
+        "replay": {
+          "buffer_total_size": 1000,
+          "sampling": "class_balanced",
+          "allocation": "fix teljes keret, egyenlő elosztás az eddig látott taskok között"
+        },
+        "ewc": {
+          "lambda": 5000.0,
+          "fisher_batches": 50,
+          "fisher_type": "empirikus diagonális Fisher a valódi címkék log-likelihoodjából",
+          "accumulation": "online: a korábbi taskok Fisher-mátrixát összegezzük"
+        },
+        "adapter": {
+          "module": "1x1 conv residual adapter, zero-init",
+          "insertion": "layer1-layer4 stage-ek után",
+          "backbone_frozen_after_task_index": 1
+        },
+        "joint": {
+          "strategy": "round-robin batching",
+          "steps_per_epoch": "a leghosszabb train loader hossza"
+        },
+        "early_stopping": {
+          "enabled": true,
+          "patience": 3,
+          "min_delta": 0.0
+        }
+      },
+      "output_files": [
+        "wp4_replay_b1000_cfgb50b8385eee4_seed43_R_matrix.csv",
+        "wp4_replay_b1000_cfgb50b8385eee4_seed43_config.json",
+        "wp4_replay_b1000_cfgb50b8385eee4_seed43_metrics.json",
+        "wp4_replay_b1000_cfgb50b8385eee4_seed43_heatmap.png"
+      ]
+    },
+    {
+      "method": "replay",
+      "seed": 43,
+      "buffer_total_size": 2000,
+      "experiment_name": "wp4_replay_b2000_cfg05ca12f72d72",
+      "config_sha256": "05ca12f72d720659e2e27e6af7bdba549bf2e9e176f0c9f5ec4d3514811843ec",
+      "config": {
+        "setting": "task-incremental continual learning, task-specifikus fejek",
+        "backbone": "torchvision resnet18, weights=None",
+        "task_order": [
+          "pathmnist",
+          "dermamnist",
+          "octmnist",
+          "pneumoniamnist",
+          "organamnist"
+        ],
+        "task_classes": {
+          "pathmnist": 9,
+          "dermamnist": 7,
+          "octmnist": 4,
+          "pneumoniamnist": 2,
+          "organamnist": 11
+        },
+        "seed": 43,
+        "epochs_per_task": 10,
+        "batch_size": 128,
+        "optimizer": "Adam",
+        "learning_rate": 0.001,
+        "augmentation": "nincs (ToTensor + Normalize(mean=0.5, std=0.5))",
+        "train_drop_last": true,
+        "eval_drop_last": false,
+        "replay": {
+          "buffer_total_size": 2000,
+          "sampling": "class_balanced",
+          "allocation": "fix teljes keret, egyenlő elosztás az eddig látott taskok között"
+        },
+        "ewc": {
+          "lambda": 5000.0,
+          "fisher_batches": 50,
+          "fisher_type": "empirikus diagonális Fisher a valódi címkék log-likelihoodjából",
+          "accumulation": "online: a korábbi taskok Fisher-mátrixát összegezzük"
+        },
+        "adapter": {
+          "module": "1x1 conv residual adapter, zero-init",
+          "insertion": "layer1-layer4 stage-ek után",
+          "backbone_frozen_after_task_index": 1
+        },
+        "joint": {
+          "strategy": "round-robin batching",
+          "steps_per_epoch": "a leghosszabb train loader hossza"
+        },
+        "early_stopping": {
+          "enabled": true,
+          "patience": 3,
+          "min_delta": 0.0
+        }
+      },
+      "output_files": [
+        "wp4_replay_b2000_cfg05ca12f72d72_seed43_R_matrix.csv",
+        "wp4_replay_b2000_cfg05ca12f72d72_seed43_config.json",
+        "wp4_replay_b2000_cfg05ca12f72d72_seed43_metrics.json",
+        "wp4_replay_b2000_cfg05ca12f72d72_seed43_heatmap.png"
+      ]
+    },
+    {
+      "method": "replay",
+      "seed": 44,
+      "buffer_total_size": 200,
+      "experiment_name": "wp4_replay_b200_cfg908767a2d6ac",
+      "config_sha256": "908767a2d6acb623fe4c94ca0f8018617c6c610abd577b6e3659e5c4f03eba42",
+      "config": {
+        "setting": "task-incremental continual learning, task-specifikus fejek",
+        "backbone": "torchvision resnet18, weights=None",
+        "task_order": [
+          "pathmnist",
+          "dermamnist",
+          "octmnist",
+          "pneumoniamnist",
+          "organamnist"
+        ],
+        "task_classes": {
+          "pathmnist": 9,
+          "dermamnist": 7,
+          "octmnist": 4,
+          "pneumoniamnist": 2,
+          "organamnist": 11
+        },
+        "seed": 44,
+        "epochs_per_task": 10,
+        "batch_size": 128,
+        "optimizer": "Adam",
+        "learning_rate": 0.001,
+        "augmentation": "nincs (ToTensor + Normalize(mean=0.5, std=0.5))",
+        "train_drop_last": true,
+        "eval_drop_last": false,
+        "replay": {
+          "buffer_total_size": 200,
+          "sampling": "class_balanced",
+          "allocation": "fix teljes keret, egyenlő elosztás az eddig látott taskok között"
+        },
+        "ewc": {
+          "lambda": 5000.0,
+          "fisher_batches": 50,
+          "fisher_type": "empirikus diagonális Fisher a valódi címkék log-likelihoodjából",
+          "accumulation": "online: a korábbi taskok Fisher-mátrixát összegezzük"
+        },
+        "adapter": {
+          "module": "1x1 conv residual adapter, zero-init",
+          "insertion": "layer1-layer4 stage-ek után",
+          "backbone_frozen_after_task_index": 1
+        },
+        "joint": {
+          "strategy": "round-robin batching",
+          "steps_per_epoch": "a leghosszabb train loader hossza"
+        },
+        "early_stopping": {
+          "enabled": true,
+          "patience": 3,
+          "min_delta": 0.0
+        }
+      },
+      "output_files": [
+        "wp4_replay_b200_cfg908767a2d6ac_seed44_R_matrix.csv",
+        "wp4_replay_b200_cfg908767a2d6ac_seed44_config.json",
+        "wp4_replay_b200_cfg908767a2d6ac_seed44_metrics.json",
+        "wp4_replay_b200_cfg908767a2d6ac_seed44_heatmap.png"
+      ]
+    },
+    {
+      "method": "replay",
+      "seed": 44,
+      "buffer_total_size": 1000,
+      "experiment_name": "wp4_replay_b1000_cfg08517bcdd947",
+      "config_sha256": "08517bcdd947292fd648999f929432b4726b73e5dfc9aa888fc3a31f18f1e5ef",
+      "config": {
+        "setting": "task-incremental continual learning, task-specifikus fejek",
+        "backbone": "torchvision resnet18, weights=None",
+        "task_order": [
+          "pathmnist",
+          "dermamnist",
+          "octmnist",
+          "pneumoniamnist",
+          "organamnist"
+        ],
+        "task_classes": {
+          "pathmnist": 9,
+          "dermamnist": 7,
+          "octmnist": 4,
+          "pneumoniamnist": 2,
+          "organamnist": 11
+        },
+        "seed": 44,
+        "epochs_per_task": 10,
+        "batch_size": 128,
+        "optimizer": "Adam",
+        "learning_rate": 0.001,
+        "augmentation": "nincs (ToTensor + Normalize(mean=0.5, std=0.5))",
+        "train_drop_last": true,
+        "eval_drop_last": false,
+        "replay": {
+          "buffer_total_size": 1000,
+          "sampling": "class_balanced",
+          "allocation": "fix teljes keret, egyenlő elosztás az eddig látott taskok között"
+        },
+        "ewc": {
+          "lambda": 5000.0,
+          "fisher_batches": 50,
+          "fisher_type": "empirikus diagonális Fisher a valódi címkék log-likelihoodjából",
+          "accumulation": "online: a korábbi taskok Fisher-mátrixát összegezzük"
+        },
+        "adapter": {
+          "module": "1x1 conv residual adapter, zero-init",
+          "insertion": "layer1-layer4 stage-ek után",
+          "backbone_frozen_after_task_index": 1
+        },
+        "joint": {
+          "strategy": "round-robin batching",
+          "steps_per_epoch": "a leghosszabb train loader hossza"
+        },
+        "early_stopping": {
+          "enabled": true,
+          "patience": 3,
+          "min_delta": 0.0
+        }
+      },
+      "output_files": [
+        "wp4_replay_b1000_cfg08517bcdd947_seed44_R_matrix.csv",
+        "wp4_replay_b1000_cfg08517bcdd947_seed44_config.json",
+        "wp4_replay_b1000_cfg08517bcdd947_seed44_metrics.json",
+        "wp4_replay_b1000_cfg08517bcdd947_seed44_heatmap.png"
+      ]
+    },
+    {
+      "method": "replay",
+      "seed": 44,
+      "buffer_total_size": 2000,
+      "experiment_name": "wp4_replay_b2000_cfgee629d21e535",
+      "config_sha256": "ee629d21e5359ddfca18ae1619b589689bfa630909101e6f4138eba8f6676887",
+      "config": {
+        "setting": "task-incremental continual learning, task-specifikus fejek",
+        "backbone": "torchvision resnet18, weights=None",
+        "task_order": [
+          "pathmnist",
+          "dermamnist",
+          "octmnist",
+          "pneumoniamnist",
+          "organamnist"
+        ],
+        "task_classes": {
+          "pathmnist": 9,
+          "dermamnist": 7,
+          "octmnist": 4,
+          "pneumoniamnist": 2,
+          "organamnist": 11
+        },
+        "seed": 44,
+        "epochs_per_task": 10,
+        "batch_size": 128,
+        "optimizer": "Adam",
+        "learning_rate": 0.001,
+        "augmentation": "nincs (ToTensor + Normalize(mean=0.5, std=0.5))",
+        "train_drop_last": true,
+        "eval_drop_last": false,
+        "replay": {
+          "buffer_total_size": 2000,
+          "sampling": "class_balanced",
+          "allocation": "fix teljes keret, egyenlő elosztás az eddig látott taskok között"
+        },
+        "ewc": {
+          "lambda": 5000.0,
+          "fisher_batches": 50,
+          "fisher_type": "empirikus diagonális Fisher a valódi címkék log-likelihoodjából",
+          "accumulation": "online: a korábbi taskok Fisher-mátrixát összegezzük"
+        },
+        "adapter": {
+          "module": "1x1 conv residual adapter, zero-init",
+          "insertion": "layer1-layer4 stage-ek után",
+          "backbone_frozen_after_task_index": 1
+        },
+        "joint": {
+          "strategy": "round-robin batching",
+          "steps_per_epoch": "a leghosszabb train loader hossza"
+        },
+        "early_stopping": {
+          "enabled": true,
+          "patience": 3,
+          "min_delta": 0.0
+        }
+      },
+      "output_files": [
+        "wp4_replay_b2000_cfgee629d21e535_seed44_R_matrix.csv",
+        "wp4_replay_b2000_cfgee629d21e535_seed44_config.json",
+        "wp4_replay_b2000_cfgee629d21e535_seed44_metrics.json",
+        "wp4_replay_b2000_cfgee629d21e535_seed44_heatmap.png"
+      ]
+    }
+  ]
+}
