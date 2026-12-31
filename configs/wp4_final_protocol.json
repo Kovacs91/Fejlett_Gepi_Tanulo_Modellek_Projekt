@@ -1,0 +1,8 @@
+{
+  "epochs_per_task": 10,
+  "early_stopping": {
+    "enabled": true,
+    "patience": 3,
+    "min_delta": 0.0
+  }
+}

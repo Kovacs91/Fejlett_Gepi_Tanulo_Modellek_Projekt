@@ -125,6 +125,21 @@ class TorchIntegrationTests(unittest.TestCase):
                         self.assertTrue(torch.equal(ya, yb))
                         self.assertEqual(xa.dtype, dtype)
 
+    def test_validation_stopper_restores_owned_best_state(self):
+        from wp4.early_stopping import ValidationEarlyStopper
+        torch = self.torch
+        model = torch.nn.Linear(1, 1, bias=False)
+        stopper = ValidationEarlyStopper(patience=3)
+        for epoch, loss in enumerate([0.5, 0.4, 0.45, 0.46, 0.47], 1):
+            with torch.no_grad(): model.weight.fill_(epoch)
+            stopped = stopper.observe(loss, model, epoch)
+            self.assertEqual(stopped, epoch == 5)
+        self.assertEqual(stopper.best_epoch, 2)
+        stopper.restore(model)
+        self.assertEqual(model.weight.item(), 2.0)
+        self.assertEqual(stopper.report()["stop_reason"], "patience")
+        with self.assertRaises(ValueError): stopper.observe(float("nan"), model, 6)
+
     def test_real_multihead_optimizer_routes_gradients(self):
         torch = self.torch
         with tempfile.TemporaryDirectory() as temp:
@@ -158,6 +173,8 @@ class TorchIntegrationTests(unittest.TestCase):
             cfg = copy.deepcopy(runtime["WP3_CONFIG"])
             cfg.update(task_order=["a", "b"], task_classes={"a": 2, "b": 3}, batch_size=4)
             cfg["replay"]["buffer_total_size"] = 6
+            cfg["epochs_per_task"] = 2
+            cfg["early_stopping"] = {"enabled": True, "patience": 1, "min_delta": 0.0}
             bundles = {}
             for i, task in enumerate(cfg["task_order"]):
                 classes = cfg["task_classes"][task]
@@ -195,7 +212,8 @@ class TorchIntegrationTests(unittest.TestCase):
                 with contextlib.redirect_stdout(io.StringIO()):
                     summaries = execute_plan(plan, output, capture)
                 self.assertEqual(summaries[0]["status"], "completed")
-                self.assertEqual(replay_calls, [("a", 4), ("a", 4)])
+                self.assertTrue(len(replay_calls) in (2, 4))
+                self.assertTrue(all(t == "a" and count == 4 for t, count in replay_calls))
                 r = results[0]
                 self.assertEqual(r["R_matrix"].shape, (2, 2))
                 self.assertTrue(np.isfinite(r["R_matrix"]).all())
@@ -212,6 +230,8 @@ class TorchIntegrationTests(unittest.TestCase):
                 self.assertEqual(saved["config"], cfg)
                 self.assertTrue((output / files[3]).read_bytes().startswith(b"\x89PNG"))
                 for entry in saved["run_log"]["per_task"]:
+                    self.assertTrue(entry["early_stopping"]["restored_best_state"])
+                    self.assertIn(entry["early_stopping"]["best_epoch"], (1, 2))
                     self.assertLessEqual(entry["memory"]["stored_samples"], 6)
                     self.assertGreater(entry["memory"]["buffer_tensor_bytes"], 0)
                 for j, task in enumerate(cfg["task_order"]):

@@ -11,9 +11,19 @@ def config_digest(config):
     return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
 
 
-def build_plan(base_config, buffer_sizes, seeds):
+def build_plan(base_config, buffer_sizes, seeds, scope="engineering pilot; not final research results"):
     """Only replay capacity and seed vary; all other settings are deep-copied."""
+    if scope not in {"engineering pilot; not final research results", "final research measurement"}:
+        raise ValueError("unsupported experiment scope")
     sizes, seeds = list(buffer_sizes), list(seeds)
+    if scope == "final research measurement":
+        if len(set(seeds)) < 3:
+            raise ValueError("final measurements require at least three independent seeds")
+        stopping = base_config.get("early_stopping", {})
+        if stopping.get("enabled") is not True or stopping.get("patience") != 3 or stopping.get("min_delta") != 0.0:
+            raise ValueError("final WP4 protocol requires validation early stopping: patience=3, min_delta=0")
+        if base_config.get("epochs_per_task") != 10:
+            raise ValueError("final WP4 protocol requires max 10 epochs per task")
     tasks = base_config["task_order"]
     if not tasks or len(set(tasks)) != len(tasks):
         raise ValueError("task_order must be nonempty and unique")
@@ -41,7 +51,7 @@ def build_plan(base_config, buffer_sizes, seeds):
                          "experiment_name": name, "config_sha256": digest, "config": config,
                          "output_files": [stem + suffix for suffix in
                                           ("_R_matrix.csv", "_config.json", "_metrics.json", "_heatmap.png")]})
-    return {"schema_version": 1, "scope": "engineering pilot; not final research results", "runs": runs}
+    return {"schema_version": 1, "scope": scope, "runs": runs}
 
 
 def load_plan(base_config, grid_path):
@@ -50,14 +60,15 @@ def load_plan(base_config, grid_path):
         raise ValueError("unsupported replay-budget grid schema")
     if set(grid) != {"schema_version", "scope", "buffer_sizes", "seeds"}:
         raise ValueError("unexpected or missing replay-budget grid fields")
-    if grid["scope"] != "engineering pilot; not final research results":
-        raise ValueError("this grid is an engineering pilot")
-    return build_plan(base_config, grid["buffer_sizes"], grid["seeds"])
+    return build_plan(base_config, grid["buffer_sizes"], grid["seeds"], scope=grid["scope"])
 
 
 def validate_plan(plan):
     if type(plan.get("schema_version")) is not int or plan["schema_version"] != 1:
         raise ValueError("unsupported plan schema")
+    scope = plan.get("scope")
+    if scope not in {"engineering pilot; not final research results", "final research measurement"}:
+        raise ValueError("unsupported or missing experiment scope")
     runs = plan.get("runs")
     if not isinstance(runs, list) or not runs:
         raise ValueError("plan must contain runs")
@@ -78,6 +89,12 @@ def validate_plan(plan):
         protocols.append(config_digest(config))
     if len(set(protocols)) != 1:
         raise ValueError("runs differ in protocol beyond replay budget and seed")
+    if scope == "final research measurement":
+        sizes = sorted({r["buffer_total_size"] for r in runs})
+        seeds = sorted({r["seed"] for r in runs})
+        rebuilt = build_plan(runs[0]["config"], sizes, seeds, scope=scope)
+        if {(r["seed"], r["buffer_total_size"]) for r in rebuilt["runs"]} != {(r["seed"], r["buffer_total_size"]) for r in runs}:
+            raise ValueError("final plan must include every budget for every seed")
 
 
 def _write_new_json(path, value):
