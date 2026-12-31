@@ -78,7 +78,7 @@ Az elméleti háttér és a kódban elkészült részek részletes leírása: `n
 ---
 
 ## 👥 Csapat
-**Csorba Csanád**
+**Csorba Csanád Benedek**
 
 **Kovács Dávid Attila**
 
