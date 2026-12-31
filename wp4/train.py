@@ -11,6 +11,7 @@ import sys
 import tempfile
 import time
 
+from .cuda import prepare_environment, configure_backend, hardware_info, preflight as cuda_preflight
 from .__main__ import notebook_config
 from .data import audit_data, bind_data_root, file_hash
 from .replay_budget import execute_plan, load_plan
@@ -43,6 +44,8 @@ def run_final(plan, output, data_root, device="cpu", threads=6, download=False):
     output, data_root = Path(output).resolve(), Path(data_root).resolve()
     if output.exists():
         raise FileExistsError("a new output directory is required: " + str(output))
+    if device == "cuda":
+        prepare_environment()
     runtime = load_runtime(output)
     torch = runtime["torch"]
     if type(threads) is not int or threads < 1:
@@ -55,6 +58,12 @@ def run_final(plan, output, data_root, device="cpu", threads=6, download=False):
         raise ValueError("unsupported device")
     torch.set_num_threads(threads)
     torch.use_deterministic_algorithms(True)
+    cuda_info = None
+    if device == "cuda":
+        configure_backend(torch)
+        cuda_info = hardware_info(torch)
+    if download:
+        data_root.mkdir(parents=True, exist_ok=True)
     runtime["device"] = torch.device(device)
     bind_data_root(runtime, data_root, download=download)
     root = Path(__file__).resolve().parents[1]
@@ -62,6 +71,7 @@ def run_final(plan, output, data_root, device="cpu", threads=6, download=False):
                root / "configs/wp4_replay_final.json", root / "configs/wp4_final_protocol.json"]
     environment = {"schema_version": 1, "python": platform.python_version(), "platform": platform.platform(),
                    "machine": platform.machine(), "torch": torch.__version__, "device": device,
+                   "cuda": cuda_info,
                    "torch_threads": torch.get_num_threads(), "torch_interop_threads": torch.get_num_interop_threads(),
                    "deterministic_algorithms": torch.are_deterministic_algorithms_enabled(),
                    "mps_fallback_env": os.environ.get("PYTORCH_ENABLE_MPS_FALLBACK"),
@@ -124,6 +134,7 @@ def run_final(plan, output, data_root, device="cpu", threads=6, download=False):
 def main(argv=None):
     root = Path(__file__).resolve().parents[1]
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check-cuda", action="store_true", help="GPU inference diagnostics only; no training or downloads")
     parser.add_argument("--train", action="store_true")
     parser.add_argument("--prepare-data", action="store_true")
     parser.add_argument("--verify-only", action="store_true")
@@ -133,8 +144,11 @@ def main(argv=None):
     parser.add_argument("--threads", type=int, default=6)
     parser.add_argument("--download", action="store_true")
     args = parser.parse_args(argv)
-    if sum((args.train,args.prepare_data,args.verify_only)) > 1:
+    if sum((args.train,args.prepare_data,args.verify_only,args.check_cuda)) > 1:
         parser.error("choose a single action")
+    if args.check_cuda:
+        print(json.dumps(cuda_preflight(), indent=2))
+        return
     if args.verify_only:
         if not args.output_dir: parser.error("--output-dir is required")
         print(json.dumps(verify_directory(args.output_dir), indent=2))
