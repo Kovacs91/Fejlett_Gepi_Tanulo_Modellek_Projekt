@@ -4,6 +4,14 @@
 
 ---
 
+## RTX 5070 / Visual Studio Code gyorsindítás
+
+Pull után nyisd meg a teljes repositoryt VS Code-ban. Python 3.12 és friss NVIDIA-driver szükséges.
+Windows terminál: `py -3.12 scripts/setup_cuda.py`; Linux: `python3.12 scripts/setup_cuda.py`.
+Nyisd meg a **[wp4_cuda.ipynb](wp4_cuda.ipynb)** notebookot, válaszd a projekt `.venv` kernelét, majd **Run All**.
+Ez először csak GPU-ellenőrzést és kilencfutásos tervelőnézetet végez. A tényleges tanítást a célgépen a
+`RUN_EXPERIMENTS = True` kapcsoló engedélyezi. [Részletes Windows/Linux útmutató](docs/VSCODE_CUDA.md).
+
 ## 📌 Projekt áttekintése és célkitűzés
 
 A folyamatos tanulás (Continual Learning) célja, hogy a mély tanuló modellek új feladatokat sajátítsanak el egymás után úgy, hogy a korábban megszerzett tudásukat minél kevésbé veszítsék el. Az orvosi diagnosztikában ez kiemelten fontos, hiszen az új intézmények, modalitások és képalkotó eljárások fokozatosan jelennek meg a rendszerekben.
@@ -100,7 +108,8 @@ Az elméleti háttér és a kódban elkészült részek részletes leírása: `n
     ├── single_task_reference.json      # Izolált Single-Task csúcsteljesítmények
     └── sequential_baseline_seed42_heatmap.png # 300 DPI publikációs hőtérkép
 
+```
 
 ## 4. munkacsomag – első rész: replay memóriakeretek
 
-A 200/1000/2000 mintás replay pilot terve és izolált futtatási belépési pontja elkészült. Új tanítási eredmények még nincsenek. Tanítás nélküli tervelőnézet: `python3 -B -m wp4`; tesztek: `python3 -B -m unittest discover -s tests -v`. A notebook végén található WP4 cella csak explicit függvényhívásra indít kísérletet, új eredménykönyvtárba. A tensorpayload-memória mérésének határai, a futtatási előfeltételek és a hátralévő munka: [WP4 dokumentáció](docs/WP4_REPLAY_BUDGET.md).
+A 200/1000/2000 mintás replay pilot terve és izolált futtatási belépési pontja elkészült. Korábbi részfutások találhatók a repóban; teljes, kilencfutásos CUDA-mérés és annak összesítője még nincs. Tanítás nélküli tervelőnézet: `python3 -B -m wp4`; tesztek: `python3 -B -m unittest discover -s tests -v`. A notebook végén található WP4 cella csak explicit függvényhívásra indít kísérletet, új eredménykönyvtárba. A tensorpayload-memória mérésének határai, a futtatási előfeltételek és a hátralévő munka: [WP4 dokumentáció](docs/WP4_REPLAY_BUDGET.md).

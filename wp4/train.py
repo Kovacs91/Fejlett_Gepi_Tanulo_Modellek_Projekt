@@ -68,7 +68,7 @@ def run_final(plan, output, data_root, device="cpu", threads=6, download=False):
     runtime["device"] = torch.device(device)
     bind_data_root(runtime, data_root, download=download)
     root = Path(__file__).resolve().parents[1]
-    sources = [root / "main.ipynb", root / "requirements-wp4.lock.txt",
+    sources = [root / "main.ipynb", root / "wp4_cuda.ipynb", root / "requirements-wp4.lock.txt",
                root / "requirements-wp4.txt", root / "requirements-cuda.txt", root / "requirements-notebook.txt", *sorted((root / "wp4").glob("*.py")),
                root / "configs/wp4_replay_final.json", root / "configs/wp4_final_protocol.json"]
     environment = {"schema_version": 1, "python": platform.python_version(), "platform": platform.platform(),
