@@ -1,0 +1,4 @@
+# Official Windows/Linux x86_64 CUDA wheels for RTX 5070 (Blackwell).
+--index-url https://download.pytorch.org/whl/cu128
+torch==2.9.1+cu128
+torchvision==0.24.1+cu128

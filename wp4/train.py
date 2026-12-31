@@ -2,6 +2,7 @@
 import argparse
 import contextlib
 import gc
+from importlib.metadata import version
 import json
 import os
 from pathlib import Path
@@ -67,11 +68,15 @@ def run_final(plan, output, data_root, device="cpu", threads=6, download=False):
     runtime["device"] = torch.device(device)
     bind_data_root(runtime, data_root, download=download)
     root = Path(__file__).resolve().parents[1]
-    sources = [root / "main.ipynb", root / "requirements-wp4.lock.txt", *sorted((root / "wp4").glob("*.py")),
+    sources = [root / "main.ipynb", root / "requirements-wp4.lock.txt",
+               root / "requirements-wp4.txt", root / "requirements-cuda.txt", root / "requirements-notebook.txt", *sorted((root / "wp4").glob("*.py")),
                root / "configs/wp4_replay_final.json", root / "configs/wp4_final_protocol.json"]
     environment = {"schema_version": 1, "python": platform.python_version(), "platform": platform.platform(),
                    "machine": platform.machine(), "torch": torch.__version__, "device": device,
                    "cuda": cuda_info,
+                   "packages": {name: version(name) for name in
+                                ("torch", "torchvision", "medmnist", "numpy", "scipy", "pandas",
+                                 "scikit-learn", "matplotlib", "seaborn", "Pillow")},
                    "torch_threads": torch.get_num_threads(), "torch_interop_threads": torch.get_num_interop_threads(),
                    "deterministic_algorithms": torch.are_deterministic_algorithms_enabled(),
                    "mps_fallback_env": os.environ.get("PYTORCH_ENABLE_MPS_FALLBACK"),

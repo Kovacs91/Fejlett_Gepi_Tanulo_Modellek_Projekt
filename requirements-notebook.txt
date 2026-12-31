@@ -1,0 +1,3 @@
+# Install requirements-cuda.txt FIRST; its local CUDA versions satisfy the shared pins.
+-r requirements-wp4.txt
+ipykernel>=6.30,<7

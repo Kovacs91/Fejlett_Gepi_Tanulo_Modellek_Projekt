@@ -1,6 +1,9 @@
 # Fejlesztőkörnyezet konfigurációja
 .idea/
-.vscode/
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+!.vscode/tasks.json
 
 # Python gyorsítótárak
 __pycache__/

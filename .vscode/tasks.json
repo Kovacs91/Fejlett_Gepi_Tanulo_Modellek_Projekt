@@ -1,0 +1,28 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Setup CUDA notebook environment",
+      "type": "process",
+      "command": "python3.12",
+      "args": [
+        "scripts/setup_cuda.py"
+      ],
+      "windows": {
+        "command": "py",
+        "args": [
+          "-3.12",
+          "scripts/setup_cuda.py"
+        ]
+      },
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      }
+    }
+  ]
+}
