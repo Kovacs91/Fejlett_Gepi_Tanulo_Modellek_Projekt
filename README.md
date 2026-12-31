@@ -86,11 +86,11 @@ Az elméleti háttér és a kódban elkészült részek részletes leírása: `n
 ---
 
 ## 👥 Csapat
-**Ugrai Gergő**
-
-**Csorba Csanád**
+**Csorba Csanád Benedek**
 
 **Kovács Dávid Attila**
+
+**Ugrai Gergő**
 
 ---
 
