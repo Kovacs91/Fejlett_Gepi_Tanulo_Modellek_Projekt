@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "status": "completed",
+  "experiment_name": "wp4_replay_b2000_cfg5bd4fadd2f48",
+  "seed": 42,
+  "buffer_total_size": 2000,
+  "output_files": [
+    "wp4_replay_b2000_cfg5bd4fadd2f48_seed42_R_matrix.csv",
+    "wp4_replay_b2000_cfg5bd4fadd2f48_seed42_config.json",
+    "wp4_replay_b2000_cfg5bd4fadd2f48_seed42_metrics.json",
+    "wp4_replay_b2000_cfg5bd4fadd2f48_seed42_heatmap.png"
+  ]
+}
