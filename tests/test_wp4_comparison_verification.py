@@ -1,0 +1,57 @@
+import copy
+import json
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch
+
+from wp4.verification import verify_directory
+from wp4.comparison_resources import analyze_comparison,build_comparison_report,pareto_variants
+from wp4.train import run_final
+from wp4_comparison_fixtures import write_suite,plan_fixture,write_run
+
+
+class ComparisonVerificationTests(unittest.TestCase):
+    def test_complete_untrained_fixture_verifies_all_methods(self):
+        with tempfile.TemporaryDirectory() as temp:
+            source=Path(temp);write_suite(source);before={p.name:p.read_bytes() for p in source.iterdir()}
+            report=analyze_comparison(source)
+            self.assertEqual(len(report["verified_runs"]),21);self.assertEqual(len(report["points"]),7)
+            self.assertNotIn("cuda_peak_allocated",report["pareto_fronts"])
+            self.assertEqual({p["n"] for p in report["points"]},{3})
+            self.assertEqual(report["points"][0]["final_average_accuracy_sample_std"],1)
+            self.assertEqual(before,{p.name:p.read_bytes() for p in source.iterdir()})
+
+    def test_corrupt_resources_provenance_parameters_and_missing_status_rejected(self):
+        for corruption in ("bytes","environment","parameters","missing"):
+            with self.subTest(corruption=corruption),tempfile.TemporaryDirectory() as temp:
+                source=Path(temp);plan=write_suite(source);r=plan["runs"][0]
+                resource=source/(r["experiment_name"]+f"_seed{r['seed']}_resources.json")
+                if corruption=="missing":(source/"run021_status.json").unlink()
+                else:
+                    data=json.loads(resource.read_text())
+                    if corruption=="bytes":data["persistent_tensor_bytes"]+=1
+                    elif corruption=="environment":data["environment_sha256"]="invalid"
+                    else:data["parameters"]["total_parameters"]+=1
+                    resource.write_text(json.dumps(data))
+                with self.assertRaises((ValueError,OSError)):analyze_comparison(source)
+
+    def test_partial_seed_groups_unknown_values_and_legacy_report_rejected(self):
+        with tempfile.TemporaryDirectory() as temp:
+            source=Path(temp);write_suite(source);verified=verify_directory(source)
+            for change in (lambda d:d["verified_runs"].pop(),lambda d:d.update(family="legacy"),
+                           lambda d:d["verified_runs"][0].update(persistent_tensor_bytes=float("nan"))):
+                bad=copy.deepcopy(verified);change(bad)
+                with self.assertRaises(ValueError):build_comparison_report(bad)
+
+    def test_pareto_ties_and_strict_domination(self):
+        points=[{"variant":"a","final_average_accuracy_mean":80,"cost":10},
+                {"variant":"b","final_average_accuracy_mean":80,"cost":10},
+                {"variant":"c","final_average_accuracy_mean":79,"cost":11}]
+        self.assertEqual(pareto_variants(points,"cost"),["a","b"])
+
+    def test_invalid_plan_rejected_before_loading_runtime(self):
+        plan=plan_fixture();plan["runs"].pop()
+        with tempfile.TemporaryDirectory() as temp,patch("wp4.train.load_runtime") as runtime:
+            with self.assertRaises(ValueError):run_final(plan,Path(temp)/"new",Path(temp)/"data")
+            runtime.assert_not_called();self.assertFalse((Path(temp)/"new").exists())

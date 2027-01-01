@@ -68,7 +68,7 @@ class CudaTests(unittest.TestCase):
             calls=[]
             with patch("wp4.train.prepare_environment",side_effect=lambda:calls.append("environment")), \
                  patch("wp4.train.load_runtime",side_effect=lambda p:(_ for _ in ()).throw(RuntimeError("stop before loading"))):
-                with self.assertRaisesRegex(RuntimeError,"stop before"):run_final({},Path(temp)/"new",Path(temp)/"data",device="cuda")
+                with self.assertRaisesRegex(RuntimeError,"stop before"):run_final(__import__("wp4.train",fromlist=["final_plan"]).final_plan(Path(__file__).resolve().parents[1]),Path(temp)/"new",Path(temp)/"data",device="cuda")
             self.assertEqual(calls,["environment"])
             self.assertEqual(list(Path(temp).iterdir()),[])
 

@@ -16,6 +16,9 @@ from .cuda import prepare_environment, configure_backend, hardware_info, preflig
 from .__main__ import notebook_config
 from .data import audit_data, bind_data_root, file_hash
 from .replay_budget import execute_plan, load_plan
+from .parameters import parameter_report
+from .telemetry import RunObservation, method_state_bytes
+from .replay_budget import validate_plan
 from .runtime import load_runtime
 from .verification import verify_directory, verify_run
 
@@ -45,9 +48,15 @@ def run_final(plan, output, data_root, device="cpu", threads=6, download=False):
     output, data_root = Path(output).resolve(), Path(data_root).resolve()
     if output.exists():
         raise FileExistsError("a new output directory is required: " + str(output))
+    comparison = plan.get("family") == "wp4_method_comparison"
+    if comparison:
+        from .comparison_plan import validate_comparison_plan
+        validate_comparison_plan(plan)
+    else:
+        validate_plan(plan)
     if device == "cuda":
         prepare_environment()
-    runtime = load_runtime(output)
+    runtime = load_runtime(output, all_methods=True) if comparison else load_runtime(output)
     torch = runtime["torch"]
     if type(threads) is not int or threads < 1:
         raise ValueError("threads must be positive")
@@ -70,7 +79,8 @@ def run_final(plan, output, data_root, device="cpu", threads=6, download=False):
     root = Path(__file__).resolve().parents[1]
     sources = [root / "main.ipynb", root / "wp4_cuda.ipynb", root / "requirements-wp4.lock.txt",
                root / "requirements-wp4.txt", root / "requirements-cuda.txt", root / "requirements-notebook.txt", *sorted((root / "wp4").glob("*.py")),
-               root / "configs/wp4_replay_final.json", root / "configs/wp4_final_protocol.json"]
+               root / "configs/wp4_replay_final.json", root / "configs/wp4_final_protocol.json",
+               root / "configs/wp4_comparison_final.json"]
     environment = {"schema_version": 1, "python": platform.python_version(), "platform": platform.platform(),
                    "machine": platform.machine(), "torch": torch.__version__, "device": device,
                    "cuda": cuda_info,
@@ -83,6 +93,14 @@ def run_final(plan, output, data_root, device="cpu", threads=6, download=False):
                    "git_head": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip(),
                    "git_dirty": bool(subprocess.check_output(["git", "status", "--porcelain"], cwd=root, text=True)),
                    "source_sha256": {str(p.relative_to(root)): file_hash(p) for p in sources}}
+    ewc_holder = {"instance": None}
+    if comparison:
+        original_ewc = runtime["EWC"]
+        def capture_ewc(*args, **kwargs):
+            instance = original_ewc(*args, **kwargs)
+            ewc_holder["instance"] = instance
+            return instance
+        runtime["EWC"] = capture_ewc
     stream = None
     initialized = False
     clock = time.perf_counter()
@@ -95,12 +113,28 @@ def run_final(plan, output, data_root, device="cpu", threads=6, download=False):
                 write_new(output / "environment.json", environment)
                 write_new(output / "data_manifest.json", audit_data(runtime, kwargs["task_order"], data_root, kwargs["cfg"]["batch_size"]))
                 initialized = True
+            ewc_holder["instance"] = None
             gc.collect()
             if device == "mps": torch.mps.empty_cache()
             elif device == "cuda": torch.cuda.empty_cache()
             print("START", kwargs["experiment_name"], "seed", kwargs["seed"], flush=True)
+            observer = RunObservation(torch, device)
+            observer.start()
             result = runtime["run_continual_experiment"](**kwargs)
-            run = next(r for r in plan["runs"] if r["experiment_name"] == kwargs["experiment_name"])
+            observation = observer.finish()
+            run = next(r for r in plan["runs"] if r["experiment_name"] == kwargs["experiment_name"] and r["seed"] == kwargs["seed"])
+            stem = kwargs["experiment_name"] + "_seed" + str(kwargs["seed"])
+            params = parameter_report(result["model"], kwargs["task_order"])
+            buffer_bytes = result["run_log"]["per_task"][-1]["memory"]["buffer_tensor_bytes"] if kwargs["method"] == "replay" else 0
+            state_bytes = method_state_bytes(ewc_holder["instance"])
+            write_new(output / (stem + "_resources.json"),
+                      {"schema_version":1,"method":kwargs["method"],"seed":kwargs["seed"],
+                       "variant":run.get("variant", f"replay_b{run['buffer_total_size']}"),"device":device,
+                       "parameters":params,"observation":observation,
+                       "replay_buffer_tensor_bytes":buffer_bytes,"method_state_tensor_bytes":state_bytes,
+                       "persistent_tensor_bytes":params["parameter_tensor_bytes"] + params["model_buffer_tensor_bytes"] + buffer_bytes + state_bytes,
+                       "environment_sha256":file_hash(output / "environment.json"),
+                       "data_manifest_sha256":file_hash(output / "data_manifest.json")})
             verify_run(output, run, require_status=False)
             model = result["model"]
             final_accuracies = {}
@@ -125,11 +159,19 @@ def run_final(plan, output, data_root, device="cpu", threads=6, download=False):
             print("VERIFIED", stem, flush=True)
             return result
     try:
-        summaries = execute_plan(plan, output, run_admitted)
+        if comparison:
+            from .comparison_plan import execute_comparison_plan
+            summaries = execute_comparison_plan(plan, output, run_admitted)
+        else:
+            summaries = execute_plan(plan, output, run_admitted)
         report = verify_directory(output)
         report["wall_seconds_including_data_and_verification"] = time.perf_counter() - clock
         write_new(output / "verification.json", report)
-        write_new(output / "budget_summary.json", report["budget_summary"])
+        if not comparison:
+            write_new(output / "budget_summary.json", report["budget_summary"])
+        else:
+            from .comparison_resources import build_comparison_report
+            write_new(output / "comparison_summary.json", build_comparison_report(report))
         return summaries
     finally:
         if stream: stream.close()
@@ -139,6 +181,7 @@ def run_final(plan, output, data_root, device="cpu", threads=6, download=False):
 def main(argv=None):
     root = Path(__file__).resolve().parents[1]
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--comparison", action="store_true", help="full 21-run WP4 suite; still preview unless --train")
     parser.add_argument("--check-cuda", action="store_true", help="GPU inference diagnostics only; no training or downloads")
     parser.add_argument("--train", action="store_true")
     parser.add_argument("--prepare-data", action="store_true")
@@ -158,7 +201,11 @@ def main(argv=None):
         if not args.output_dir: parser.error("--output-dir is required")
         print(json.dumps(verify_directory(args.output_dir), indent=2))
         return
-    plan = final_plan(root)
+    if args.comparison:
+        from .comparison_plan import comparison_plan
+        plan = comparison_plan(root)
+    else:
+        plan = final_plan(root)
     if not args.train and not args.prepare_data:
         print(json.dumps(plan, indent=2, ensure_ascii=False))
         return
