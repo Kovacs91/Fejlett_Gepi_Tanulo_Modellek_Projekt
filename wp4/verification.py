@@ -14,13 +14,13 @@ def verify_run(directory, run, require_status=True):
     for name in files:
         if not (directory / name).is_file():
             raise ValueError("missing artifact: " + name)
-    cfg = json.loads((directory / files[1]).read_text())
+    cfg = json.loads((directory / files[1]).read_text(encoding="utf-8"))
     if (cfg["method"] != run["method"] or cfg["seed"] != run["seed"] or
             cfg["task_order"] != run["config"]["task_order"] or
             config_digest(cfg["config"]) != run["config_sha256"]):
         raise ValueError("saved configuration differs")
     tasks = cfg["task_order"]
-    with (directory / files[0]).open(newline="") as stream:
+    with (directory / files[0]).open(newline="", encoding="utf-8") as stream:
         rows = list(csv.reader(stream))
     if rows[0][1:] != tasks or [r[0] for r in rows[1:]] != ["after_" + t for t in tasks]:
         raise ValueError("performance matrix task labels differ")
@@ -33,7 +33,7 @@ def verify_run(directory, run, require_status=True):
     expected = {"final_average_accuracy": statistics.mean(matrix[-1]),
                 "backward_transfer": statistics.mean(matrix[-1][j] - matrix[j][j] for j in range(n-1)) if n > 1 else 0,
                 "average_forgetting": statistics.mean(max(matrix[i][j] for i in range(j,n-1)) - matrix[-1][j] for j in range(n-1)) if n > 1 else 0}
-    metrics = json.loads((directory / files[2]).read_text())
+    metrics = json.loads((directory / files[2]).read_text(encoding="utf-8"))
     for key, value in expected.items():
         if not math.isfinite(metrics[key]) or abs(metrics[key] - value) > 0.0002:
             raise ValueError("metric differs from raw matrix: " + key)
@@ -63,8 +63,8 @@ def verify_run(directory, run, require_status=True):
     if not (directory / files[3]).read_bytes().startswith(b"\x89PNG\r\n\x1a\n"):
         raise ValueError("heatmap is not a PNG")
     if require_status:
-        index = next(i for i, r in enumerate(json.loads((directory / "plan.json").read_text())["runs"], 1) if r["experiment_name"] == run["experiment_name"])
-        status = json.loads((directory / f"run{index:03d}_status.json").read_text())
+        index = next(i for i, r in enumerate(json.loads((directory / "plan.json").read_text(encoding="utf-8"))["runs"], 1) if r["experiment_name"] == run["experiment_name"])
+        status = json.loads((directory / f"run{index:03d}_status.json").read_text(encoding="utf-8"))
         if status["status"] != "completed" or status["experiment_name"] != run["experiment_name"]:
             raise ValueError("run has no matching completed status")
     result = {"seed": run["seed"], "buffer_total_size": run["buffer_total_size"], **expected,
@@ -79,7 +79,7 @@ def verify_run(directory, run, require_status=True):
 
 def verify_directory(directory):
     directory = Path(directory)
-    plan = json.loads((directory / "plan.json").read_text())
+    plan = json.loads((directory / "plan.json").read_text(encoding="utf-8"))
     if plan.get("family") == "wp4_method_comparison":
         from .comparison_plan import validate_comparison_plan
         validate_comparison_plan(plan)

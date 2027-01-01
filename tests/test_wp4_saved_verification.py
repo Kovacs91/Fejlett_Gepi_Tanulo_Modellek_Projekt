@@ -7,6 +7,7 @@ import sys
 import tempfile
 from types import SimpleNamespace
 import unittest
+from unittest.mock import patch
 
 from wp4.data import audit_data, bind_data_root, file_hash
 from wp4.replay_budget import build_plan
@@ -63,6 +64,46 @@ class SavedVerificationTests(unittest.TestCase):
                 else:
                     p=directory/run["output_files"][1];d=json.loads(p.read_text());d["run_log"]["per_task"][-1]["memory"]["buffer_total_capacity"]=7;p.write_text(json.dumps(d))
                 with self.assertRaises((ValueError,FileNotFoundError)):verify_run(directory,run)
+
+    def test_utf8_artifacts_verify_with_windows_legacy_default_encoding(self):
+        """Simulate cp1252, even on a UTF-8 laptop; use real temporary files."""
+        with tempfile.TemporaryDirectory() as temp:
+            directory = Path(temp)
+            run = write_synthetic_run(directory)
+            # Match production ensure_ascii=False, including Hungarian text.
+            for path in directory.glob("*.json"):
+                data = json.loads(path.read_text(encoding="utf-8"))
+                path.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+            before = {p.name: p.read_bytes() for p in directory.iterdir()}
+            original_read, original_open = Path.read_text, Path.open
+
+            def legacy_read(path, encoding=None, errors=None):
+                return original_read(path, encoding=encoding or "cp1252", errors=errors)
+
+            def legacy_open(path, mode="r", buffering=-1, encoding=None,
+                            errors=None, newline=None):
+                return original_open(path, mode, buffering,
+                                     encoding if "b" in mode else encoding or "cp1252",
+                                     errors, newline)
+
+            with patch.object(Path, "read_text", legacy_read), \
+                 patch.object(Path, "open", legacy_open):
+                checked = verify_run(directory, run)
+                report = verify_directory(directory)
+            self.assertEqual(checked["backward_transfer"], -10)
+            self.assertEqual(len(report["verified_runs"]), 1)
+            self.assertEqual(before, {p.name: p.read_bytes() for p in directory.iterdir()})
+
+    def test_utf8_decoding_does_not_allow_a_changed_configuration(self):
+        with tempfile.TemporaryDirectory() as temp:
+            directory = Path(temp)
+            run = write_synthetic_run(directory)
+            path = directory / run["output_files"][1]
+            saved = json.loads(path.read_text(encoding="utf-8"))
+            saved["config"]["learning_rate"] *= 2
+            path.write_text(json.dumps(saved, ensure_ascii=False), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "saved configuration differs"):
+                verify_run(directory, run)
 
     def test_training_cli_preview_has_nine_runs_and_requires_explicit_training(self):
         r=subprocess.run([sys.executable,"-B","-m","wp4.train"],cwd=ROOT,capture_output=True,text=True,check=True)
