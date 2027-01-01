@@ -133,3 +133,7 @@ paraméter-, tensorpayload-, GPU-peak- és időnaplók, ellenőrzött raw eredm�
 [Teljes használat és mérési definíciók](docs/WP4_TELJES_FUTTATAS.md).
 Tanítás nélküli ellenőrzés: `python -B scripts/check_wp4.py`.
 A külön kilencfutásos replay notebook továbbra is használható, a `main.ipynb` nem a teljes WP4 belépési pontja.
+
+
+A `negyedik_kész` kódoldali lezárás és a ténylegesen lefuttatott tanításmentes ellenőrzések:
+[WP4 készültségi jegyzőkönyv](docs/WP4_KESZULTSEG.md). A célgépi tanítás és az empirikus eredmények még hátravannak.
