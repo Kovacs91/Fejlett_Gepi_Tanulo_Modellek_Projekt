@@ -55,3 +55,19 @@ class ComparisonVerificationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp,patch("wp4.train.load_runtime") as runtime:
             with self.assertRaises(ValueError):run_final(plan,Path(temp)/"new",Path(temp)/"data")
             runtime.assert_not_called();self.assertFalse((Path(temp)/"new").exists())
+
+
+    def test_synthetic_cuda_reserved_peak_cannot_be_below_allocated_peak(self):
+        from wp4.verification import verify_run
+        from wp4.data import file_hash
+        with tempfile.TemporaryDirectory() as temp:
+            source=Path(temp);plan=write_suite(source);run=plan["runs"][0]
+            (source/"environment.json").write_text(json.dumps({"device":"cuda","synthetic_no_hardware":True}))
+            path=source/(run["experiment_name"]+f"_seed{run['seed']}_resources.json")
+            resource=json.loads(path.read_text());resource["device"]="cuda"
+            resource["environment_sha256"]=file_hash(source/"environment.json")
+            resource["observation"].update(cuda_peak_allocated_bytes=1000,cuda_peak_reserved_bytes=500)
+            path.write_text(json.dumps(resource))
+            with self.assertRaisesRegex(ValueError,"reserved peak"):verify_run(source,run)
+            resource["observation"]["cuda_peak_reserved_bytes"]=2000;path.write_text(json.dumps(resource))
+            self.assertEqual(verify_run(source,run)["cuda_peak_allocated_bytes"],1000)

@@ -135,7 +135,7 @@ def execute_plan(plan, output_dir, runner, single_reference=None, plan_validator
             summaries.append(summary)
             # Do not retain trained models for every budget in memory.
             del result
-        except Exception as error:
+        except (Exception, KeyboardInterrupt, SystemExit) as error:
             _write_new_json(output_dir / f"run{index:03d}_failure.json",
                             {"status": "failed", "experiment_name": run["experiment_name"],
                              "error_type": type(error).__name__, "error": str(error)})

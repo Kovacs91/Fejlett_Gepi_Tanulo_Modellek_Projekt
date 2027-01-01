@@ -51,6 +51,8 @@ def verify_resources(directory, run, saved):
         if value is not None and (type(value) is not int or value < 0):raise ValueError("invalid peak bytes")
         if key.startswith("cuda_") and ((resource["device"] == "cuda") != (value is not None)):
             raise ValueError("missing CUDA observation or invented non-CUDA value")
+    if resource["device"] == "cuda" and observed["cuda_peak_reserved_bytes"] < observed["cuda_peak_allocated_bytes"]:
+        raise ValueError("CUDA reserved peak is below allocated peak")
     if resource["device"] not in ("cpu", "mps", "cuda"):raise ValueError("invalid observation device")
     environment=json.loads((directory/"environment.json").read_text(encoding="utf-8"))
     if resource["device"] != environment["device"]:raise ValueError("resource device differs from environment")

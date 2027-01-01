@@ -46,3 +46,16 @@ class ComparisonPlanTests(unittest.TestCase):
         result=subprocess.run([sys.executable,"-B","-m","wp4.comparison_plan"],cwd=ROOT,capture_output=True,text=True,check=True)
         self.assertEqual(len(json.loads(result.stdout)["runs"]),21)
         subprocess.run([sys.executable,"-B","-c","import sys;from wp4.comparison_plan import comparison_plan;comparison_plan();assert 'torch' not in sys.modules"],cwd=ROOT,check=True)
+
+
+    def test_keyboard_interrupt_is_recorded_without_consuming_later_runs(self):
+        plan=comparison_plan(ROOT);calls=[]
+        with tempfile.TemporaryDirectory() as temp:
+            output=Path(temp)/"interrupted"
+            def stop(**kwargs):calls.append(kwargs["method"]);raise KeyboardInterrupt("synthetic interruption")
+            with self.assertRaises(KeyboardInterrupt):execute_comparison_plan(plan,output,stop)
+            record=json.loads((output/"run001_failure.json").read_text())
+            self.assertEqual(record["error_type"],"KeyboardInterrupt")
+            self.assertEqual(len(calls),1)
+            self.assertFalse((output/"run001_status.json").exists())
+            self.assertFalse((output/"run002_failure.json").exists())
