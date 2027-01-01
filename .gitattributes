@@ -1,2 +1,5 @@
 # Preserve byte-level provenance for future WP5 result directories on all hosts.
 results/wp5_*/** -text
+
+# Preserve the new WP1–WP3 reference and analysis provenance.
+results/wp123_*/** -text
