@@ -137,3 +137,19 @@ A külön kilencfutásos replay notebook továbbra is használható, a `main.ipy
 
 A `negyedik_kész` kódoldali lezárás és a ténylegesen lefuttatott tanításmentes ellenőrzések:
 [WP4 készültségi jegyzőkönyv](docs/WP4_KESZULTSEG.md). A célgépi tanítás és az empirikus eredmények még hátravannak.
+
+
+## WP4 mérési kör lezárva; WP5 task similarity előkészítve
+
+A `teszt2_5070` commitban a teljes 21 futásos CUDA WP4 mérés, az összes completed
+státusz és az empirikus összesítés megvan. Az előző fejezetek "még hátravan"
+megfogalmazásai a kódoldali lezárás időpontjának történeti állapotát írják le.
+A modellcheckpointok `.pt` fájljai Gitből kizártak; a byte-alapú eredményhash-eknél
+a Windows CRLF/Git LF különbség továbbra is archiválási korlát.
+A [replay/EWC diagnosztika](docs/REPLAY_EWC_DIAGNOSZTIKA.md) nem módosítja a lezárt algoritmust.
+
+Az új `wp5_task_similarity.ipynb` tanítás nélkül kapcsolja össze a két mentett
+távolságmátrixot és a négy történeti WP2 sorrend eredményét. Run All alapból
+előnézet; új CSV/JSON/PNG/SVG exporthoz `EXPORT_REPORT=True`. CLI: `python -B -m wp5`.
+Ez egy seedes, előzetes elemzés, nem végső többseedes WP5 mérés.
+[Definíciók, korlátok és következő lépések](docs/WP5_TASK_SIMILARITY.md).
