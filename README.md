@@ -166,3 +166,15 @@ Ez 60 új célgépi futás; a korábbi eredményeket megőrzi. Nincs automatikus
 Tanításmentes ellenőrzés: `python -B scripts/check_wp5.py`.
 A régi WP2 hiányosságait az új wrapper kezeli; a replay/EWC algoritmusa és a
 lezárt WP4 kör nem változik. Végső single/joint referencia és módszerhangolás külön feladat.
+
+## WP1–WP3 upgrade – végső referenciák és forgetting-görbék
+
+A `wp123_referenciak_cuda.ipynb` alapból csak előnézet. Explicit RUN_REFERENCES=True
+mellett 15 single-task és 3 joint tanítást, valamint 9 tanítás nélküli random-init
+referenciát készít a célgépen, seed42/43/44, max10/patience3 mellett.
+A `wp123.orders` a kész WP5 sorrendfutásokból többseedes rangsort, taskonkénti
+görbéket és megfelelő referencia mellett helyes FWT/single learning gain/joint gap
+összehasonlítást exportál. A régi notebook és eredmények változatlanok; a régi FWT
+mezőket nem használjuk standard transzferként. A WP2 végső tanítása a WP5 gridben van.
+[Protokoll, használat és korlátok](docs/WP123_UPGRADE.md).
+Ellenőrzés tanítás nélkül: `python -B scripts/check_wp123.py`.
