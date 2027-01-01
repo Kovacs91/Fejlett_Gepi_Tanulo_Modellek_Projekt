@@ -153,3 +153,16 @@ távolságmátrixot és a négy történeti WP2 sorrend eredményét. Run All al
 előnézet; új CSV/JSON/PNG/SVG exporthoz `EXPORT_REPORT=True`. CLI: `python -B -m wp5`.
 Ez egy seedes, előzetes elemzés, nem végső többseedes WP5 mérés.
 [Definíciók, korlátok és következő lépések](docs/WP5_TASK_SIMILARITY.md).
+
+
+## WP5 – végső célgépi kör előkészítve
+
+Nyisd meg a `wp5_teljes_cuda.ipynb` notebookot a meglévő RTX Python 3.12 kernelben.
+Run All alapból előnézet. Új teljes körhöz RUN_SIMILARITY=True és RUN_TRAINING=True:
+500 train-minta/task similarity, négy változatlan sorrend × öt meglévő módszer ×
+seed42/43/44, max10/patience3, teljes evaluation, friss runtime és seed minden futáshoz.
+Ez 60 új célgépi futás; a korábbi eredményeket megőrzi. Nincs automatikus adat/súlyletöltés.
+[Protokoll és használat](docs/WP5_VEGSO_FUTTATAS.md).
+Tanításmentes ellenőrzés: `python -B scripts/check_wp5.py`.
+A régi WP2 hiányosságait az új wrapper kezeli; a replay/EWC algoritmusa és a
+lezárt WP4 kör nem változik. Végső single/joint referencia és módszerhangolás külön feladat.

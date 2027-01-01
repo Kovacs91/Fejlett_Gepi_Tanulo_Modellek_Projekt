@@ -89,3 +89,12 @@ a források változatlanságát, a CLI és notebook ML nélküli előnézetét �
 szintetikus PNG/SVG exportot. A teljes WP4 tesztcsomagot ebben a fázisban nem
 futtattuk újra; WP4 algoritmuskód nem változott. A 233 követett korábbi
 eredmény/notebook fájl a kiinduló HEAD-hez képest bájtszinten változatlan.
+
+
+## Következő kódoldali rész elkészült
+
+A `wp5_teljes_cuda.ipynb` már előkészíti a reprodukálható train-only similarityt
+és a négy rögzített sorrend × öt módszer × három seed teljes célgépi körét.
+Ez új protokoll, nem a régi egyseedes futások átírása. Az előzetes notebook
+változatlanul használható. [Végső futtatás, kimenetek és korlátok](WP5_VEGSO_FUTTATAS.md).
+A valódi similarity és tanítás továbbra is célgépi teendő.
