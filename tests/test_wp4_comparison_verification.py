@@ -71,3 +71,19 @@ class ComparisonVerificationTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,"reserved peak"):verify_run(source,run)
             resource["observation"]["cuda_peak_reserved_bytes"]=2000;path.write_text(json.dumps(resource))
             self.assertEqual(verify_run(source,run)["cuda_peak_allocated_bytes"],1000)
+
+
+    def test_partial_unknown_rss_does_not_invent_average_or_block_core_report(self):
+        with tempfile.TemporaryDirectory() as temp:
+            source=Path(temp);write_suite(source);verified=verify_directory(source)
+            verified["verified_runs"][0]["process_lifetime_peak_rss_bytes"]=1000
+            for r in verified["verified_runs"]:
+                if r["variant"]=="adapter":r["process_lifetime_peak_rss_bytes"]=2000
+            report=build_comparison_report(verified)
+            point=next(p for p in report["points"] if p["variant"]==verified["verified_runs"][0]["variant"])
+            self.assertIsNone(point["process_lifetime_peak_rss_bytes_mean"])
+            self.assertEqual(point["process_lifetime_peak_rss_available_n"],1)
+            self.assertEqual(len({tuple(sorted(p.keys())) for p in report["points"]}),1)
+            from wp4.resources import save_tables
+            save_tables(report,source/"synthetic-table-export")
+            self.assertTrue((source/"synthetic-table-export/resource_comparison.csv").is_file())

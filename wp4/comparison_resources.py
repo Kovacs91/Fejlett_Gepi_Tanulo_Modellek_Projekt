@@ -46,8 +46,10 @@ def build_comparison_report(verified):
            "seeds":sorted(r["seed"] for r in group),"n":len(group)}
         for key in (*measures,*optional):
             values=[r[key] for r in group]
+            if key == "process_lifetime_peak_rss_bytes":p["process_lifetime_peak_rss_available_n"]=sum(v is not None for v in values)
             if any(v is None for v in values):
-                if not all(v is None for v in values):raise ValueError("partial unknown observation: "+key)
+                if key != "process_lifetime_peak_rss_bytes" and not all(v is None for v in values):
+                    raise ValueError("partial unknown observation: "+key)
                 p[key+"_mean"]=p[key+"_sample_std"]=None
             else:
                 for v in values:_number(v,key,0 if key in optional else None)
