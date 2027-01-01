@@ -55,7 +55,7 @@ class CudaNotebookTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             namespace,calls,train=self.execute_preview(Path(temp))
             namespace["RUN_EXPERIMENTS"]=True
-            with contextlib.redirect_stdout(io.StringIO()):exec(compile(CODES[-2],"training-switch","exec"),namespace)
+            with contextlib.redirect_stdout(io.StringIO()):exec(compile(next(s for s in CODES if s.startswith("if RUN_EXPERIMENTS:")),"training-switch","exec"),namespace)
             train.assert_called_once_with(namespace["PLAN"],namespace["OUTPUT_DIR"],namespace["DATA_ROOT"],
                                           device="cuda",threads=6,download=True)
             self.assertFalse(namespace["OUTPUT_DIR"].exists())

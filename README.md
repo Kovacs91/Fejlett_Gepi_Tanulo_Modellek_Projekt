@@ -113,3 +113,12 @@ Az elméleti háttér és a kódban elkészült részek részletes leírása: `n
 ## 4. munkacsomag – első rész: replay memóriakeretek
 
 A 200/1000/2000 mintás replay pilot terve és izolált futtatási belépési pontja elkészült. Korábbi részfutások találhatók a repóban; teljes, kilencfutásos CUDA-mérés és annak összesítője még nincs. Tanítás nélküli tervelőnézet: `python3 -B -m wp4`; tesztek: `python3 -B -m unittest discover -s tests -v`. A notebook végén található WP4 cella csak explicit függvényhívásra indít kísérletet, új eredménykönyvtárba. A tensorpayload-memória mérésének határai, a futtatási előfeltételek és a hátralévő munka: [WP4 dokumentáció](docs/WP4_REPLAY_BUDGET.md).
+
+
+## 4. munkacsomag – accuracy/resource elemzés (replay)
+
+A teljes kilencfutásos mérésből a CUDA notebook végén automatikusan CSV/JSON összesítés
+és két PNG/SVG Pareto-panel készül: accuracy–bufferpayload és accuracy–naplózott idő.
+Külön futtatás: `python -B -m wp4.resources --results-dir <teljes_futás> --output-dir <új_elemzés>`.
+Az elemzés újra ellenőrzi a nyers eredményeket és külön mappába ír. A több módszer közös,
+azonos protokollú összehasonlítása még hátravan. [Definíciók és használat](docs/WP4_RESOURCE_ELEMZES.md).

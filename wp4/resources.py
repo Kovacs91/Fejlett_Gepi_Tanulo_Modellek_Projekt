@@ -121,3 +121,22 @@ def save_tables(report, output):
         writer.writeheader()
         for point in points:
             writer.writerow({**point, "seeds": json.dumps(point["seeds"])})
+
+
+def main(argv=None):
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--results-dir", type=Path, required=True)
+    parser.add_argument("--output-dir", type=Path, required=True)
+    parser.add_argument("--no-plots", action="store_true", help="CSV/JSON only, no matplotlib dependency")
+    args = parser.parse_args(argv)
+    from .resource_plots import export_analysis
+    try:
+        report = export_analysis(args.results_dir, args.output_dir, plots=not args.no_plots)
+    except (ValueError, OSError, ImportError, KeyError) as error:
+        parser.exit(1, "Resource analysis rejected: " + str(error) + "\n")
+    print("Verified replay resource report:", args.output_dir.resolve())
+    print(json.dumps(report["pareto_fronts"], indent=2))
+
+
+if __name__ == "__main__": main()

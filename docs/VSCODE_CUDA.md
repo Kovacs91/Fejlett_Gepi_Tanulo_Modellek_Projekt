@@ -101,3 +101,12 @@ Ezek 20 tesztet jelentenek; az előkészítéskor Python 3.12 alatt mind sikeres
 A meglévő, tanítást nem végző regressziós tesztekkel együtt 51 kiválasztott teszt is sikeresen lefutott.
 Ez nem teljes tesztcsomag vagy célhardveres CUDA-igazolás. A tényleges tanító integrációs teszteket és
 MedMNIST tanításokat ebben a munkafázisban nem indítottuk el.
+
+
+## Replay Pareto-elemzés a mérés után
+
+A notebook végén külön elemzőcella újra ellenőrzi a teljes kilencfutásos mérést, és új
+`*_resources` testvérmappába exportálja a CSV/JSON táblázatokat, valamint a 300 DPI PNG és SVG ábrákat.
+Payload–accuracy és naplózott idő–accuracy front készül; a hibasávok seed mintaszórások.
+A `RUN_EXPERIMENTS = False` előnézet továbbra sem hoz létre jelentésmappát.
+A pontos költségdefiníciók és a külön újragenerálás: [WP4 resource elemzés](WP4_RESOURCE_ELEMZES.md).
