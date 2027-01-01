@@ -63,3 +63,29 @@ class ParameterTests(unittest.TestCase):
     def test_unknown_os_returns_unknown_rss(self):
         with patch("wp4.telemetry.platform.system",return_value="unknown"):
             self.assertIsNone(process_peak_rss())
+
+
+class ActualUntrainedModelTests(unittest.TestCase):
+    def test_actual_adapter_allocation_matches_baseline_without_training(self):
+        import importlib.util
+        import os
+        if importlib.util.find_spec("torch") is None:
+            self.skipTest("PyTorch unavailable; actual parameter inspection not run")
+        from pathlib import Path
+        from wp4.runtime import load_runtime
+        with tempfile.TemporaryDirectory() as temp,patch.dict(os.environ,{"MPLCONFIGDIR":temp}):
+            runtime=load_runtime(Path(temp)/"no-results",all_methods=True)
+            tasks=runtime["WP3_TASK_CLASSES"]
+            baseline=runtime["MultiHeadResNet18"](tasks)
+            adapter=runtime["AdapterResNet18"](tasks,use_adapters=True)
+            b=parameter_report(baseline,[]);a=parameter_report(adapter,[])
+            self.assertEqual(a["total_parameters"]-b["total_parameters"],a["adapter_parameters_total"])
+            self.assertEqual(set(a["adapter_parameters_per_task"].values()),{348160})
+            self.assertEqual(a["adapter_parameters_total"],348160*len(tasks))
+            validate_parameter_report(a,list(tasks))
+            runtime["freeze_backbone"](adapter)
+            frozen=parameter_report(adapter,list(tasks)[:1])
+            self.assertEqual(frozen["trainable_parameters"],a["adapter_parameters_total"]+a["head_parameters"])
+            self.assertEqual(frozen["total_parameters"],a["total_parameters"])
+            self.assertEqual(runtime["_WP3_DATA_CACHE"],{})
+            self.assertFalse((Path(temp)/"no-results").exists())

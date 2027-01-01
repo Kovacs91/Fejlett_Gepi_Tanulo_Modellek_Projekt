@@ -103,20 +103,20 @@ def _write_new_json(path, value):
         stream.write("\n")
 
 
-def execute_plan(plan, output_dir, runner, single_reference=None):
+def execute_plan(plan, output_dir, runner, single_reference=None, plan_validator=validate_plan):
     """runner is an explicit callback; every invocation gets independent config.
 
     A new directory is mandatory. Existing, incomplete or completed directories
     are never resumed or overwritten. The notebook callback routes RESULT_DIR here.
     """
-    validate_plan(plan)
+    plan_validator(plan)
     output_dir = Path(output_dir)
     output_dir.mkdir(parents=True, exist_ok=False)
     _write_new_json(output_dir / "plan.json", plan)
     summaries = []
     for index, run in enumerate(plan["runs"], 1):
         try:
-            result = runner(method="replay", task_order=list(run["config"]["task_order"]),
+            result = runner(method=run["method"], task_order=list(run["config"]["task_order"]),
                             seed=run["seed"], cfg=copy.deepcopy(run["config"]),
                             b_single_dict=copy.deepcopy(single_reference),
                             experiment_name=run["experiment_name"])
@@ -124,7 +124,7 @@ def execute_plan(plan, output_dir, runner, single_reference=None):
             if missing:
                 raise ValueError("runner did not save required artifacts: " + ", ".join(missing))
             saved = json.loads((output_dir / run["output_files"][1]).read_text(encoding="utf-8"))
-            if (saved.get("method") != "replay" or saved.get("seed") != run["seed"]
+            if (saved.get("method") != run["method"] or saved.get("seed") != run["seed"]
                     or saved.get("task_order") != run["config"]["task_order"]
                     or config_digest(saved.get("config")) != run["config_sha256"]):
                 raise ValueError("saved config does not match admitted run plan")
