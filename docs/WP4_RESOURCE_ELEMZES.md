@@ -85,3 +85,11 @@ A szintetikus tesztek kézzel ellenőrzött dominanciát, tied pontokat, átlago
 hiányos seedrácsot, hibás metrikát, eredeti artefaktumok változatlanságát és valódi PNG/SVG-exportot vizsgálnak.
 Nem tanítanak, és a szintetikus fixture számok nem kutatási eredmények. Matplotlib hiányában
 az ábraexport teszt kihagyás, nem sikeres hardveres ellenőrzés.
+
+
+## Frissítés: teljes WP4 kódoldali összehasonlítás
+
+A korábbi pilot/replay leírás mellett elkészült a teljes, azonos protokollú 21 futásos
+módszer-összehasonlítás kódja, paraméter- és erőforrásprofilokkal, Pareto- és adapterábrákkal.
+Belépési pont: `wp4_teljes_cuda.ipynb`. [Aktuális teljes útmutató](WP4_TELJES_FUTTATAS.md).
+A tényleges célgépi mérések még hátravannak; a régi pilot eredmények továbbra sem kompatibilis végső referenciák.

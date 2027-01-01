@@ -42,3 +42,11 @@ A `wp4.verification` a mentett CSV-ből függetlenül ellenőrzi a végső átla
 A WP3 seed42/egyepochos pilot eredményei nem azonos protokollú referenciák, ezért nem keverjük őket a végső mérésbe. Az első pont ugyanazon fix task-order melletti replay-budget változtatás; nem ad módszerrangsort vagy több sorrenden végzett következtetést.
 
 A régi metrikák `forward_transfer_pre` mezője megmarad, de referencia nélküli tanítás előtti pontosságként kezelendő. Referenciaalapú FWT nem kerül az új összesítésbe. A buffer tenzorpayloadja nem teljes folyamat- vagy GPU-csúcsmemória. A Pareto-front és az adapteres accuracy–resource összehasonlítás a 4. munkacsomag harmadik pontjának feladata.
+
+
+## Frissítés: teljes WP4 kódoldali összehasonlítás
+
+A korábbi pilot/replay leírás mellett elkészült a teljes, azonos protokollú 21 futásos
+módszer-összehasonlítás kódja, paraméter- és erőforrásprofilokkal, Pareto- és adapterábrákkal.
+Belépési pont: `wp4_teljes_cuda.ipynb`. [Aktuális teljes útmutató](WP4_TELJES_FUTTATAS.md).
+A tényleges célgépi mérések még hátravannak; a régi pilot eredmények továbbra sem kompatibilis végső referenciák.

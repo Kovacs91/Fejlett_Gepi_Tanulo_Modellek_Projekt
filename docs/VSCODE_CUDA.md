@@ -110,3 +110,12 @@ A notebook végén külön elemzőcella újra ellenőrzi a teljes kilencfutásos
 Payload–accuracy és naplózott idő–accuracy front készül; a hibasávok seed mintaszórások.
 A `RUN_EXPERIMENTS = False` előnézet továbbra sem hoz létre jelentésmappát.
 A pontos költségdefiníciók és a külön újragenerálás: [WP4 resource elemzés](WP4_RESOURCE_ELEMZES.md).
+
+
+## Teljes WP4 a replay-vizsgálaton túl
+
+A teljes 21 futásos módszer/resource összehasonlításhoz a **`wp4_teljes_cuda.ipynb`** notebookot nyisd meg.
+Ugyanazt a kernelt és előkészítőscriptet használja. Alapértelmezésben ez is csak GPU-check/tervelőnézet;
+a tanítást a célgépen a `RUN_EXPERIMENTS = True` engedélyezi.
+[Teljes WP4 használat, költségdefiníciók, kimenetek](WP4_TELJES_FUTTATAS.md).
+Tanítás nélküli ellenőrzés: `python -B scripts/check_wp4.py` vagy a megfelelő VS Code task.

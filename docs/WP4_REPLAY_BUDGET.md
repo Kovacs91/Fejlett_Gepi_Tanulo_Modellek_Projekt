@@ -75,3 +75,11 @@ A végrehajtott ellenőrzések és a mérési határok: [CPU-ellenőrzési jelen
 ## Több seedes végső mérés
 
 A felhasználó a pilot helyett három seedes végső mérési rácsot választott, max 10 epoch/task és patience 3 validációs early stopping mellett. A külön végső konfigurációk, explicit futtatási parancsok és értelmezési határok: [végső protokoll](WP4_VEGSO_PROTOKOLL.md). A fenti pilot-leírás és a korábbi eredmények változatlan történeti előkészítésként maradnak meg.
+
+
+## Frissítés: teljes WP4 kódoldali összehasonlítás
+
+A korábbi pilot/replay leírás mellett elkészült a teljes, azonos protokollú 21 futásos
+módszer-összehasonlítás kódja, paraméter- és erőforrásprofilokkal, Pareto- és adapterábrákkal.
+Belépési pont: `wp4_teljes_cuda.ipynb`. [Aktuális teljes útmutató](WP4_TELJES_FUTTATAS.md).
+A tényleges célgépi mérések még hátravannak; a régi pilot eredmények továbbra sem kompatibilis végső referenciák.

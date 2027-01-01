@@ -4,13 +4,13 @@
 
 ---
 
-## RTX 5070 / Visual Studio Code gyorsindítás
+## RTX 5070 / Visual Studio Code gyorsindítás – teljes WP4
 
-Pull után nyisd meg a teljes repositoryt VS Code-ban. Python 3.12 és friss NVIDIA-driver szükséges.
+A `feature/remaining-research-tasks` ág pullja után nyisd meg a teljes repositoryt VS Code-ban. Python 3.12 és friss NVIDIA-driver szükséges.
 Windows terminál: `py -3.12 scripts/setup_cuda.py`; Linux: `python3.12 scripts/setup_cuda.py`.
-Nyisd meg a **[wp4_cuda.ipynb](wp4_cuda.ipynb)** notebookot, válaszd a projekt `.venv` kernelét, majd **Run All**.
-Ez először csak GPU-ellenőrzést és kilencfutásos tervelőnézetet végez. A tényleges tanítást a célgépen a
-`RUN_EXPERIMENTS = True` kapcsoló engedélyezi. [Részletes Windows/Linux útmutató](docs/VSCODE_CUDA.md).
+Nyisd meg a **[wp4_teljes_cuda.ipynb](wp4_teljes_cuda.ipynb)** notebookot, válaszd a projekt `.venv` kernelét, majd **Run All**.
+Ez először csak GPU-ellenőrzést és 21 futásos tervelőnézetet végez. A tényleges tanítást a célgépen a
+`RUN_EXPERIMENTS = True` kapcsoló engedélyezi. [Teljes WP4 Windows/Linux útmutató](docs/WP4_TELJES_FUTTATAS.md).
 
 ## 📌 Projekt áttekintése és célkitűzés
 
@@ -120,5 +120,16 @@ A 200/1000/2000 mintás replay pilot terve és izolált futtatási belépési po
 A teljes kilencfutásos mérésből a CUDA notebook végén automatikusan CSV/JSON összesítés
 és két PNG/SVG Pareto-panel készül: accuracy–bufferpayload és accuracy–naplózott idő.
 Külön futtatás: `python -B -m wp4.resources --results-dir <teljes_futás> --output-dir <új_elemzés>`.
-Az elemzés újra ellenőrzi a nyers eredményeket és külön mappába ír. A több módszer közös,
-azonos protokollú összehasonlítása még hátravan. [Definíciók és használat](docs/WP4_RESOURCE_ELEMZES.md).
+Az elemzés újra ellenőrzi a nyers eredményeket és külön mappába ír. A teljes, többmódszeres
+összehasonlítás kódja is elkészült; a célgépen futtatandó mérések még hátravannak. [Definíciók és használat](docs/WP4_RESOURCE_ELEMZES.md).
+
+
+## Teljes 4. munkacsomag – kódoldali készültség
+
+A `wp4_teljes_cuda.ipynb` a teljes 21 futásos, azonos protokollú WP4 összehasonlítás belépési pontja.
+Sequential / EWC / freezing / adapter és replay 200/1000/2000 × seed 42/43/44;
+paraméter-, tensorpayload-, GPU-peak- és időnaplók, ellenőrzött raw eredmények, külön Pareto- és adapterábrák.
+**Kódoldalon kész, kutatási mérésként még nem kész:** tanítás/RTX 5070 futás a célgépen történik.
+[Teljes használat és mérési definíciók](docs/WP4_TELJES_FUTTATAS.md).
+Tanítás nélküli ellenőrzés: `python -B scripts/check_wp4.py`.
+A külön kilencfutásos replay notebook továbbra is használható, a `main.ipynb` nem a teljes WP4 belépési pontja.
