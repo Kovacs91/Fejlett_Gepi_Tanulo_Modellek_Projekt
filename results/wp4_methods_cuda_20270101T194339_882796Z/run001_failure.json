@@ -1,0 +1,6 @@
+{
+  "status": "failed",
+  "experiment_name": "wp4_cmp_sequential_cfg5bd4fadd2f48",
+  "error_type": "ValueError",
+  "error": "saved configuration differs"
+}
