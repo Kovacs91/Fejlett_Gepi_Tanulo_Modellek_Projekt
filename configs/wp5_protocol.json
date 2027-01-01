@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "methods": [
+    "sequential",
+    "replay",
+    "ewc",
+    "freeze",
+    "adapter"
+  ],
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "orders": {
+    "similar_first": [
+      "dermamnist",
+      "pathmnist",
+      "organamnist",
+      "pneumoniamnist",
+      "octmnist"
+    ],
+    "dissimilar_alternating": [
+      "dermamnist",
+      "octmnist",
+      "pathmnist",
+      "pneumoniamnist",
+      "organamnist"
+    ],
+    "random_order_1": [
+      "organamnist",
+      "dermamnist",
+      "octmnist",
+      "pneumoniamnist",
+      "pathmnist"
+    ],
+    "random_order_2": [
+      "pneumoniamnist",
+      "organamnist",
+      "dermamnist",
+      "pathmnist",
+      "octmnist"
+    ]
+  },
+  "buffer_total_size": 2000,
+  "similarity": {
+    "samples_per_task": 500,
+    "seed": 42,
+    "primary": "pixel_wasserstein"
+  }
+}
