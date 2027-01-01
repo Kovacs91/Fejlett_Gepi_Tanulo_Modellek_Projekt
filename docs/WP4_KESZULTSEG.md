@@ -52,3 +52,24 @@ A 4. munkacsomag erőforrás-összehasonlítása egy előre rögzített sorrendr
 Mért CPU/GPU numerikus azonosságot vagy teljes platformfüggetlen reprodukálhatóságot nem állítunk.
 
 [Teljes WP4 futtatási útmutató](WP4_TELJES_FUTTATAS.md).
+
+
+## Állapotfrissítés a teszt2_5070 mérés után – 2027-01-01
+
+A felhasználó által RTX 5070-en futtatott teljes WP4 mérési kör elkészült,
+és `0dea6e6` (`teszt2_5070`) néven verziókezelve van. A fent felsorolt
+célgépi teendők a kódoldali lezárás történeti állapotát tükrözik.
+A `results/wp4_methods_cuda_20270101T200142_200715Z` 21 completed futást,
+21 újrakiértékelést, három seedet és a nyers CSV/JSON/PNG kimeneteket tartalmazza.
+A notebook hiba nélkül végigfutott. A nyers mátrixokból újraszámolt módszer-összesítés
+egyezik a mentett összesítéssel, az újrakiértékelések a végső mátrixsorokkal egyeznek.
+
+A Git CRLF/LF normalizálása miatt az eredeti byte-hash ellenőrzés a lehúzott
+fájlokon hibát jelez; az eredeti sorvégeket izolált másolatban rekonstruálva
+mind a 21 futás ellenőrizhető. A checkpointok `.pt` fájljai Gitből kizártak:
+a mentett hash-ek megvannak, a modellek innen nem tölthetők vissza.
+Ezért a kör lezárása nem jelenti a teljes modellarchívum független igazolását.
+
+A [rövid replay/EWC diagnosztika](REPLAY_EWC_DIAGNOSZTIKA.md) dokumentálja a
+loss-súlyozás, BatchNorm és Fisher-becslés korlátait. A lezárt módszerek és
+eredmények változatlanok; a következő prioritás a WP5 task-similarity elemzés.
