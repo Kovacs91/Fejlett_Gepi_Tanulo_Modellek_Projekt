@@ -51,7 +51,7 @@ def setup(root=None):
     with (environment / "installed-requirements-history.txt").open("a", encoding="utf-8") as stream:
         stream.write("\n# Successful CUDA notebook setup\n" + frozen)
     print("Environment ready:", interpreter)
-    print("In VS Code open wp4_cuda.ipynb and select this .venv Python environment as the kernel.")
+    print("In VS Code open wp4_teljes_cuda.ipynb and select this .venv Python environment as the kernel.")
     print("Run All previews the plan and checks CUDA; training requires RUN_EXPERIMENTS = True.")
     return interpreter
 

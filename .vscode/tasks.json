@@ -23,6 +23,19 @@
         "reveal": "always",
         "panel": "dedicated"
       }
+    },
+    {
+      "label": "Check WP4 without training",
+      "type": "process",
+      "command": "${command:python.interpreterPath}",
+      "args": [
+        "-B",
+        "scripts/check_wp4.py"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
     }
   ]
 }
