@@ -3,3 +3,6 @@ results/wp5_*/** -text
 
 # Preserve the new WP1–WP3 reference and analysis provenance.
 results/wp123_*/** -text
+
+# New WP4 closure reports preserve their raw provenance bytes.
+results/wp4_report_*/** -text

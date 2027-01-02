@@ -10,7 +10,7 @@ TEST_FILES = (
     "test_wp4_saved_verification.py", "test_wp4_cuda.py", "test_wp4_setup.py", "test_wp4_cuda_notebook.py",
     "test_wp4_resources.py", "test_wp4_resource_export.py", "test_wp4_parameters.py", "test_wp4_comparison_plan.py",
     "test_wp4_comparison_verification.py", "test_wp4_comparison_export.py", "test_wp4_orchestration.py",
-    "test_wp4_full_notebook.py",
+    "test_wp4_full_notebook.py", "test_wp4_measurement_report.py",
 )
 
 
