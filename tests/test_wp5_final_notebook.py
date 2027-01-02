@@ -22,11 +22,11 @@ class FinalNotebookTests(unittest.TestCase):
         (root/"wp5").mkdir();(root/"wp5/train.py").write_text("# root marker")
         (root/"configs").mkdir();(root/"configs/wp5_protocol.json").write_text("{}")
         plan=final_plan();measure=Mock();train=Mock(return_value=[]);preflight=Mock(return_value={"synthetic_cuda":True})
-        prepare=Mock();analysis=Mock();namespace={"display":Mock()};previous=Path.cwd();search=list(sys.path)
+        prepare=Mock();analysis=Mock();closing=Mock();namespace={"display":Mock()};previous=Path.cwd();search=list(sys.path)
         modules={"wp4.cuda":SimpleNamespace(prepare_environment=prepare,preflight=preflight),
                  "wp5.plan":SimpleNamespace(final_plan=Mock(return_value=plan)),
                  "wp5.similarity":SimpleNamespace(measure=measure),"wp5.train":SimpleNamespace(run_final=train),
-                 "wp5.final_analysis":SimpleNamespace(analyze_final=analysis),"torch":None,"medmnist":None,"torchvision":None}
+                 "wp5.final_analysis":SimpleNamespace(analyze_final=analysis),"wp5.closing_report":SimpleNamespace(export=closing),"torch":None,"medmnist":None,"torchvision":None}
         try:
             os.chdir(root)
             with patch.dict(sys.modules,modules),contextlib.redirect_stdout(io.StringIO()):
@@ -34,7 +34,8 @@ class FinalNotebookTests(unittest.TestCase):
         finally:os.chdir(previous);sys.path[:]=search
         prepare.assert_called_once();measure.assert_not_called();train.assert_not_called();preflight.assert_not_called()
         self.assertFalse((root/"results").exists());self.assertFalse((root/"data").exists())
-        namespace.update(measure=measure,run_final=train,preflight=preflight)
+        closing.assert_not_called()
+        namespace.update(measure=measure,run_final=train,preflight=preflight,export_closing_report=closing)
         return namespace
 
     def test_preview_has_sixty_runs_without_data_model_or_training(self):
@@ -71,3 +72,13 @@ class FinalNotebookTests(unittest.TestCase):
         spec=importlib.util.spec_from_file_location("wp5_checks",ROOT/"scripts/check_wp5.py")
         module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
         self.assertTrue(all("torch_integration" not in f for f in module.TEST_FILES))
+
+    def test_explicit_closing_report_routes_existing_measurement_and_optional_references(self):
+        with tempfile.TemporaryDirectory() as temp:
+            n=self.preview(Path(temp));self.assertFalse(n["EXPORT_CLOSING_REPORT"])
+            n["EXPORT_CLOSING_REPORT"]=True
+            n["export_closing_report"].return_value={"adjacency_contrasts":[],"order_reference_analysis":{"cross_order_summary":[]}}
+            code=next(c for c in CODES if c.startswith("from wp5.closing_report import"))
+            with contextlib.redirect_stdout(io.StringIO()):exec(code.split("\n",1)[1],n)
+            n["export_closing_report"].assert_called_once_with(n["CLOSING_INPUT_DIR"],n["CLOSING_OUTPUT_DIR"],references_dir=None,require_checkpoints=False,plots=True)
+            n["run_final"].assert_not_called();n["measure"].assert_not_called()
