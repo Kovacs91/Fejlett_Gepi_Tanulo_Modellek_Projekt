@@ -6,7 +6,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 TEST_FILES = ("test_wp5_analysis.py", "test_wp5_notebook.py", "test_wp5_final_plan_similarity.py",
-              "test_wp5_final_runtime.py", "test_wp5_final_notebook.py")
+              "test_wp5_final_runtime.py", "test_wp5_final_notebook.py", "test_wp5_closing_report.py")
 
 
 def main():
