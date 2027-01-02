@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "status": "completed",
+  "identity": {
+    "kind": "random_init",
+    "model_family": "multihead",
+    "seed": 44,
+    "tasks": [
+      "pathmnist",
+      "dermamnist",
+      "octmnist",
+      "pneumoniamnist",
+      "organamnist"
+    ],
+    "name": "reference019_random_init_seed44"
+  },
+  "config_sha256": "e74b516d3efcfe2c5c82ea040544bb2942f66f2f0bd434656535b1debc941068",
+  "test_accuracy": {
+    "pathmnist": 19.234,
+    "dermamnist": 7.581,
+    "octmnist": 25.0,
+    "pneumoniamnist": 62.5,
+    "organamnist": 4.5337
+  },
+  "test_samples": {
+    "pathmnist": 7180,
+    "dermamnist": 2005,
+    "octmnist": 1000,
+    "pneumoniamnist": 624,
+    "organamnist": 17778
+  },
+  "history": [],
+  "early_stopping": null,
+  "parameters": {
+    "schema_version": 1,
+    "total_parameters": 11193441,
+    "trainable_parameters": 11193441,
+    "backbone_parameters": 11176512,
+    "head_parameters": 16929,
+    "head_parameters_per_task": {
+      "pathmnist": 4617,
+      "dermamnist": 3591,
+      "octmnist": 2052,
+      "pneumoniamnist": 1026,
+      "organamnist": 5643
+    },
+    "adapter_parameters_total": 0,
+    "adapter_parameters_per_task": {},
+    "seen_task_adapter_parameters": 0,
+    "seen_tasks": [
+      "pathmnist",
+      "dermamnist",
+      "octmnist",
+      "pneumoniamnist",
+      "organamnist"
+    ],
+    "parameter_growth_percent": 0.0,
+    "parameter_tensor_bytes": 44773764,
+    "model_buffer_tensor_bytes": 38560,
+    "note": "All heads/adapters are allocated upfront. Seen-task count is descriptive, not incremental allocation."
+  },
+  "observation": {
+    "measured_run_wall_seconds": 4.0428552001249045,
+    "cuda_peak_allocated_bytes": 98287616,
+    "cuda_peak_reserved_bytes": 127926272,
+    "process_lifetime_peak_rss_bytes": 1675583488,
+    "pid": 6960,
+    "note": "Wall time covers fitting, validation and final test; excludes data audit/model creation/checkpoint serialization. RSS is process-lifetime."
+  },
+  "checkpoint_sha256": "22505464037d6a7545bb1b585458eefff65469d29538b25c7438ba6a4c5382db",
+  "environment_sha256": "5cceeee8bbcbdbc5f97cab3adbf10b1093db98bfb28647476606a2263777e7f0",
+  "data_manifest_sha256": "ce3a6ec093fc4105b6abb1c5cf7331610022280bcd71672b3513d7408eea75c2"
+}

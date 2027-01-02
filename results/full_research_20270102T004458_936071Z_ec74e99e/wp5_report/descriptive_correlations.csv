@@ -1,0 +1,11 @@
+distance_kind,method,outcome,n_orders,pearson_r,spearman_rho
+pixel_wasserstein,sequential,final_average_accuracy_mean,4,0.8633266670829076,0.8
+pixel_wasserstein,sequential,average_forgetting_mean,4,-0.8799188747499325,-0.8
+pixel_wasserstein,replay,final_average_accuracy_mean,4,-0.8700349222601573,-0.6
+pixel_wasserstein,replay,average_forgetting_mean,4,0.6756536294453662,0.8
+pixel_wasserstein,ewc,final_average_accuracy_mean,4,0.9679377613321979,0.8
+pixel_wasserstein,ewc,average_forgetting_mean,4,-0.9614213601590342,-0.8
+pixel_wasserstein,freeze,final_average_accuracy_mean,4,0.4961465040795542,0.0
+pixel_wasserstein,freeze,average_forgetting_mean,4,,
+pixel_wasserstein,adapter,final_average_accuracy_mean,4,0.23866872282627669,-0.2
+pixel_wasserstein,adapter,average_forgetting_mean,4,,

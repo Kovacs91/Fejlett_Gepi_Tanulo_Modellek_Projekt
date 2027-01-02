@@ -1,0 +1,64 @@
+START 30 / 60 dissimilar_alternating adapter 44
+
+  Fázis [1/5] - adapter - tanítás: DERMAMNIST
+    epoch 1/10 - Val Acc (dermamnist): 68.20%
+    epoch 2/10 - Val Acc (dermamnist): 71.88%
+    epoch 3/10 - Val Acc (dermamnist): 65.00%
+    epoch 4/10 - Val Acc (dermamnist): 75.07%
+    epoch 5/10 - Val Acc (dermamnist): 73.88%
+    epoch 6/10 - Val Acc (dermamnist): 73.08%
+    epoch 7/10 - Val Acc (dermamnist): 72.48%
+    epoch 8/10 - Val Acc (dermamnist): 70.39%
+    epoch 9/10 - Val Acc (dermamnist): 71.59%
+
+  Fázis [2/5] - adapter - tanítás: OCTMNIST
+    -> gerinc befagyasztva (1,757,729 tanítható paraméter maradt)
+    epoch 1/10 - Val Acc (octmnist): 69.18%
+    epoch 2/10 - Val Acc (octmnist): 72.94%
+    epoch 3/10 - Val Acc (octmnist): 73.16%
+    epoch 4/10 - Val Acc (octmnist): 75.00%
+    epoch 5/10 - Val Acc (octmnist): 75.06%
+    epoch 6/10 - Val Acc (octmnist): 72.20%
+    epoch 7/10 - Val Acc (octmnist): 75.78%
+    epoch 8/10 - Val Acc (octmnist): 77.34%
+    epoch 9/10 - Val Acc (octmnist): 78.18%
+    epoch 10/10 - Val Acc (octmnist): 77.52%
+
+  Fázis [3/5] - adapter - tanítás: PATHMNIST
+    epoch 1/10 - Val Acc (pathmnist): 69.82%
+    epoch 2/10 - Val Acc (pathmnist): 72.47%
+    epoch 3/10 - Val Acc (pathmnist): 73.37%
+    epoch 4/10 - Val Acc (pathmnist): 74.05%
+    epoch 5/10 - Val Acc (pathmnist): 74.71%
+    epoch 6/10 - Val Acc (pathmnist): 76.85%
+    epoch 7/10 - Val Acc (pathmnist): 76.67%
+    epoch 8/10 - Val Acc (pathmnist): 76.41%
+    epoch 9/10 - Val Acc (pathmnist): 76.34%
+    epoch 10/10 - Val Acc (pathmnist): 75.65%
+
+  Fázis [4/5] - adapter - tanítás: PNEUMONIAMNIST
+    epoch 1/10 - Val Acc (pneumoniamnist): 92.75%
+    epoch 2/10 - Val Acc (pneumoniamnist): 94.27%
+    epoch 3/10 - Val Acc (pneumoniamnist): 96.18%
+    epoch 4/10 - Val Acc (pneumoniamnist): 93.13%
+    epoch 5/10 - Val Acc (pneumoniamnist): 95.99%
+    epoch 6/10 - Val Acc (pneumoniamnist): 96.37%
+    epoch 7/10 - Val Acc (pneumoniamnist): 95.80%
+    epoch 8/10 - Val Acc (pneumoniamnist): 90.84%
+    epoch 9/10 - Val Acc (pneumoniamnist): 96.37%
+    epoch 10/10 - Val Acc (pneumoniamnist): 96.37%
+
+  Fázis [5/5] - adapter - tanítás: ORGANAMNIST
+    epoch 1/10 - Val Acc (organamnist): 86.77%
+    epoch 2/10 - Val Acc (organamnist): 89.97%
+    epoch 3/10 - Val Acc (organamnist): 93.11%
+    epoch 4/10 - Val Acc (organamnist): 93.71%
+    epoch 5/10 - Val Acc (organamnist): 92.02%
+    epoch 6/10 - Val Acc (organamnist): 92.76%
+    epoch 7/10 - Val Acc (organamnist): 93.67%
+Ábra sikeresen elmentve: C:\Users\KomPhone\Documents\CrashWay\egyetem\Mester\GepiTanulas\Fejlett_Gepi_Tanulo_Modellek_Projekt\results\full_research_20270102T004458_936071Z_ec74e99e\wp5_030_attempt1\output\wp5_dissimilar_alternating_adapter_cfg043d5ea98c8d_seed44_heatmap.png
+Eredmények elmentve:
+  -> JSON: C:\Users\KomPhone\Documents\CrashWay\egyetem\Mester\GepiTanulas\Fejlett_Gepi_Tanulo_Modellek_Projekt\results\full_research_20270102T004458_936071Z_ec74e99e\wp5_030_attempt1\output\wp5_dissimilar_alternating_adapter_cfg043d5ea98c8d_seed44_metrics.json
+  -> nyers mátrix: C:\Users\KomPhone\Documents\CrashWay\egyetem\Mester\GepiTanulas\Fejlett_Gepi_Tanulo_Modellek_Projekt\results\full_research_20270102T004458_936071Z_ec74e99e\wp5_030_attempt1\output\wp5_dissimilar_alternating_adapter_cfg043d5ea98c8d_seed44_R_matrix.csv
+  -> konfiguráció: C:\Users\KomPhone\Documents\CrashWay\egyetem\Mester\GepiTanulas\Fejlett_Gepi_Tanulo_Modellek_Projekt\results\full_research_20270102T004458_936071Z_ec74e99e\wp5_030_attempt1\output\wp5_dissimilar_alternating_adapter_cfg043d5ea98c8d_seed44_config.json
+  -> A_T = 72.73% | BWT = 0.00% | Felejtés = 0.00% | idő = 352s

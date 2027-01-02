@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "status": "completed",
+  "identity": {
+    "kind": "random_init",
+    "model_family": "adapter",
+    "seed": 42,
+    "tasks": [
+      "pathmnist",
+      "dermamnist",
+      "octmnist",
+      "pneumoniamnist",
+      "organamnist"
+    ],
+    "name": "reference003_random_init_seed42"
+  },
+  "config_sha256": "e74b516d3efcfe2c5c82ea040544bb2942f66f2f0bd434656535b1debc941068",
+  "test_accuracy": {
+    "pathmnist": 4.7632,
+    "dermamnist": 9.1272,
+    "octmnist": 25.0,
+    "pneumoniamnist": 59.2949,
+    "organamnist": 13.9723
+  },
+  "test_samples": {
+    "pathmnist": 7180,
+    "dermamnist": 2005,
+    "octmnist": 1000,
+    "pneumoniamnist": 624,
+    "organamnist": 17778
+  },
+  "history": [],
+  "early_stopping": null,
+  "parameters": {
+    "schema_version": 1,
+    "total_parameters": 12934241,
+    "trainable_parameters": 12934241,
+    "backbone_parameters": 11176512,
+    "head_parameters": 16929,
+    "head_parameters_per_task": {
+      "pathmnist": 4617,
+      "dermamnist": 3591,
+      "octmnist": 2052,
+      "pneumoniamnist": 1026,
+      "organamnist": 5643
+    },
+    "adapter_parameters_total": 1740800,
+    "adapter_parameters_per_task": {
+      "pathmnist": 348160,
+      "dermamnist": 348160,
+      "octmnist": 348160,
+      "pneumoniamnist": 348160,
+      "organamnist": 348160
+    },
+    "seen_task_adapter_parameters": 1740800,
+    "seen_tasks": [
+      "pathmnist",
+      "dermamnist",
+      "octmnist",
+      "pneumoniamnist",
+      "organamnist"
+    ],
+    "parameter_growth_percent": 15.57552123596342,
+    "parameter_tensor_bytes": 51736964,
+    "model_buffer_tensor_bytes": 38560,
+    "note": "All heads/adapters are allocated upfront. Seen-task count is descriptive, not incremental allocation."
+  },
+  "observation": {
+    "measured_run_wall_seconds": 4.006290700053796,
+    "cuda_peak_allocated_bytes": 105250816,
+    "cuda_peak_reserved_bytes": 134217728,
+    "process_lifetime_peak_rss_bytes": 1679204352,
+    "pid": 33000,
+    "note": "Wall time covers fitting, validation and final test; excludes data audit/model creation/checkpoint serialization. RSS is process-lifetime."
+  },
+  "checkpoint_sha256": "490269a9ec7a0952eb348760fbeabbbf922c0505efcd7d6b81a56eca6b11293c",
+  "environment_sha256": "5cceeee8bbcbdbc5f97cab3adbf10b1093db98bfb28647476606a2263777e7f0",
+  "data_manifest_sha256": "ce3a6ec093fc4105b6abb1c5cf7331610022280bcd71672b3513d7408eea75c2"
+}

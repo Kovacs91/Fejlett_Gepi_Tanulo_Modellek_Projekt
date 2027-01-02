@@ -1,0 +1,22 @@
+{
+  "completed_workers": 64,
+  "processed": 64,
+  "job": {
+    "id": "wp5_016",
+    "phase": "wp5",
+    "index": 16,
+    "seed": 42,
+    "description": "sequential",
+    "status": "worker_succeeded_pending_validation",
+    "attempts": [
+      {
+        "returncode": 0,
+        "timed_out": false,
+        "wall_seconds": 393.5413711001165,
+        "attempt": 1,
+        "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_016_attempt1\\output"
+      }
+    ],
+    "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_016_attempt1\\output"
+  }
+}

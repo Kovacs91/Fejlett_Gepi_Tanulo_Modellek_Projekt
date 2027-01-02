@@ -1,0 +1,111 @@
+{
+  "hardware": {
+    "python": "3.12.10",
+    "interpreter": "c:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\.venv\\Scripts\\python.exe",
+    "torch": "2.9.1+cu128",
+    "cuda_build": "12.8",
+    "cudnn": 91002,
+    "gpu": "NVIDIA GeForce RTX 5070",
+    "compute_capability": [
+      12,
+      0
+    ],
+    "vram_bytes": 12792037376,
+    "compiled_architectures": [
+      "sm_70",
+      "sm_75",
+      "sm_80",
+      "sm_86",
+      "sm_90",
+      "sm_100",
+      "sm_120"
+    ],
+    "cublas_workspace_config": ":4096:8",
+    "deterministic_algorithms": true,
+    "cudnn_benchmark": false,
+    "cudnn_deterministic": true,
+    "cudnn_tf32": false,
+    "matmul_tf32": false,
+    "inference_checks": "matrix multiplication and convolution passed"
+  },
+  "data": {
+    "schema_version": 1,
+    "datasets": {
+      "pathmnist": {
+        "file": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\data\\medmnist\\pathmnist.npz",
+        "bytes": 205615438,
+        "sha256": "81823f52dc622e69db2db4c72f8e8e617938dd6864d3c1f23d4e49724a28ea72",
+        "md5": "a8b06965200029087d5bd730944a56c1",
+        "official_md5": "a8b06965200029087d5bd730944a56c1",
+        "source_url": "https://zenodo.org/records/10519652/files/pathmnist.npz?download=1",
+        "split_counts": {
+          "train": 89996,
+          "val": 10004,
+          "test": 7180
+        },
+        "effective_train_samples_per_epoch": 89984,
+        "eval_drop_last": false
+      },
+      "dermamnist": {
+        "file": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\data\\medmnist\\dermamnist.npz",
+        "bytes": 19725078,
+        "sha256": "1a309fec2e33bb6aba88e7d078e5ccbb9736c84a0b415ac197eb3c8fa331e050",
+        "md5": "0744692d530f8e62ec473284d019b0c7",
+        "official_md5": "0744692d530f8e62ec473284d019b0c7",
+        "source_url": "https://zenodo.org/records/10519652/files/dermamnist.npz?download=1",
+        "split_counts": {
+          "train": 7007,
+          "val": 1003,
+          "test": 2005
+        },
+        "effective_train_samples_per_epoch": 6912,
+        "eval_drop_last": false
+      },
+      "octmnist": {
+        "file": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\data\\medmnist\\octmnist.npz",
+        "bytes": 54938180,
+        "sha256": "2f909b7563c0279881a5d51c85a64833f3d4e42eace52b43ac2f22d15ff24986",
+        "md5": "c68d92d5b585d8d81f7112f81e2d0842",
+        "official_md5": "c68d92d5b585d8d81f7112f81e2d0842",
+        "source_url": "https://zenodo.org/records/10519652/files/octmnist.npz?download=1",
+        "split_counts": {
+          "train": 97477,
+          "val": 10832,
+          "test": 1000
+        },
+        "effective_train_samples_per_epoch": 97408,
+        "eval_drop_last": false
+      },
+      "pneumoniamnist": {
+        "file": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\data\\medmnist\\pneumoniamnist.npz",
+        "bytes": 4170669,
+        "sha256": "e1792d3f03751cb101e99f19a63b3c1941436c988665f47853417b05be250cd8",
+        "md5": "28209eda62fecd6e6a2d98b1501bb15f",
+        "official_md5": "28209eda62fecd6e6a2d98b1501bb15f",
+        "source_url": "https://zenodo.org/records/10519652/files/pneumoniamnist.npz?download=1",
+        "split_counts": {
+          "train": 4708,
+          "val": 524,
+          "test": 624
+        },
+        "effective_train_samples_per_epoch": 4608,
+        "eval_drop_last": false
+      },
+      "organamnist": {
+        "file": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\data\\medmnist\\organamnist.npz",
+        "bytes": 38247708,
+        "sha256": "7c8c8b0753e2c0d7f70928817eac02be7cbb09f6beff4346e9d0ea79ecb598bd",
+        "md5": "68e3f8846a6bd62f0c9bf841c0d9eacc",
+        "official_md5": "68e3f8846a6bd62f0c9bf841c0d9eacc",
+        "source_url": "https://zenodo.org/records/10519652/files/organamnist.npz?download=1",
+        "split_counts": {
+          "train": 34561,
+          "val": 6491,
+          "test": 17778
+        },
+        "effective_train_samples_per_epoch": 34560,
+        "eval_drop_last": false
+      }
+    }
+  }
+}

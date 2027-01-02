@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "status": "completed",
+  "experiment_name": "wp5_dissimilar_alternating_freeze_cfg1334b1fa72ea",
+  "seed": 42,
+  "method": "freeze",
+  "order_name": "dissimilar_alternating"
+}

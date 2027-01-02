@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "status": "completed",
+  "experiment_name": "wp5_dissimilar_alternating_sequential_cfg043d5ea98c8d",
+  "seed": 44,
+  "method": "sequential",
+  "order_name": "dissimilar_alternating"
+}

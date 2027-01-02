@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "status": "completed",
+  "experiment_name": "wp5_random_order_1_freeze_cfgef2986d8fef8",
+  "seed": 44,
+  "method": "freeze",
+  "order_name": "random_order_1"
+}

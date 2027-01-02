@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "status": "completed",
+  "experiment_name": "wp5_similar_first_freeze_cfg479964064140",
+  "seed": 42,
+  "method": "freeze",
+  "order_name": "similar_first"
+}

@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "status": "completed",
+  "experiment_name": "wp5_random_order_2_ewc_cfg1068af517e4a",
+  "seed": 43,
+  "method": "ewc",
+  "order_name": "random_order_2"
+}

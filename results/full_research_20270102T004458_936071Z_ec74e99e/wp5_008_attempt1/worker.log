@@ -1,0 +1,52 @@
+START 8 / 60 similar_first ewc 43
+
+  Fázis [1/5] - ewc - tanítás: DERMAMNIST
+    epoch 1/10 - Val Acc (dermamnist): 71.09%
+    epoch 2/10 - Val Acc (dermamnist): 73.28%
+    epoch 3/10 - Val Acc (dermamnist): 74.88%
+    epoch 4/10 - Val Acc (dermamnist): 72.58%
+    epoch 5/10 - Val Acc (dermamnist): 71.59%
+    epoch 6/10 - Val Acc (dermamnist): 73.68%
+
+  Fázis [2/5] - ewc - tanítás: PATHMNIST
+    epoch 1/10 - Val Acc (pathmnist): 67.05%
+    epoch 2/10 - Val Acc (pathmnist): 71.06%
+    epoch 3/10 - Val Acc (pathmnist): 74.32%
+    epoch 4/10 - Val Acc (pathmnist): 70.90%
+    epoch 5/10 - Val Acc (pathmnist): 69.96%
+    epoch 6/10 - Val Acc (pathmnist): 55.89%
+
+  Fázis [3/5] - ewc - tanítás: ORGANAMNIST
+    epoch 1/10 - Val Acc (organamnist): 93.08%
+    epoch 2/10 - Val Acc (organamnist): 93.10%
+    epoch 3/10 - Val Acc (organamnist): 92.79%
+    epoch 4/10 - Val Acc (organamnist): 93.71%
+    epoch 5/10 - Val Acc (organamnist): 93.56%
+    epoch 6/10 - Val Acc (organamnist): 91.40%
+    epoch 7/10 - Val Acc (organamnist): 94.27%
+
+  Fázis [4/5] - ewc - tanítás: PNEUMONIAMNIST
+    epoch 1/10 - Val Acc (pneumoniamnist): 91.79%
+    epoch 2/10 - Val Acc (pneumoniamnist): 94.47%
+    epoch 3/10 - Val Acc (pneumoniamnist): 96.56%
+    epoch 4/10 - Val Acc (pneumoniamnist): 94.85%
+    epoch 5/10 - Val Acc (pneumoniamnist): 96.95%
+    epoch 6/10 - Val Acc (pneumoniamnist): 95.80%
+    epoch 7/10 - Val Acc (pneumoniamnist): 95.04%
+    epoch 8/10 - Val Acc (pneumoniamnist): 95.80%
+
+  Fázis [5/5] - ewc - tanítás: OCTMNIST
+    epoch 1/10 - Val Acc (octmnist): 72.71%
+    epoch 2/10 - Val Acc (octmnist): 73.95%
+    epoch 3/10 - Val Acc (octmnist): 74.81%
+    epoch 4/10 - Val Acc (octmnist): 68.98%
+    epoch 5/10 - Val Acc (octmnist): 57.54%
+    epoch 6/10 - Val Acc (octmnist): 66.05%
+findfont: Failed to find font weight semibold for Arial, now using 700.
+findfont: Failed to find font weight semibold for Arial, now using 700.
+Ábra sikeresen elmentve: C:\Users\KomPhone\Documents\CrashWay\egyetem\Mester\GepiTanulas\Fejlett_Gepi_Tanulo_Modellek_Projekt\results\full_research_20270102T004458_936071Z_ec74e99e\wp5_008_attempt1\output\wp5_similar_first_ewc_cfgbcfd086828fb_seed43_heatmap.png
+Eredmények elmentve:
+  -> JSON: C:\Users\KomPhone\Documents\CrashWay\egyetem\Mester\GepiTanulas\Fejlett_Gepi_Tanulo_Modellek_Projekt\results\full_research_20270102T004458_936071Z_ec74e99e\wp5_008_attempt1\output\wp5_similar_first_ewc_cfgbcfd086828fb_seed43_metrics.json
+  -> nyers mátrix: C:\Users\KomPhone\Documents\CrashWay\egyetem\Mester\GepiTanulas\Fejlett_Gepi_Tanulo_Modellek_Projekt\results\full_research_20270102T004458_936071Z_ec74e99e\wp5_008_attempt1\output\wp5_similar_first_ewc_cfgbcfd086828fb_seed43_R_matrix.csv
+  -> konfiguráció: C:\Users\KomPhone\Documents\CrashWay\egyetem\Mester\GepiTanulas\Fejlett_Gepi_Tanulo_Modellek_Projekt\results\full_research_20270102T004458_936071Z_ec74e99e\wp5_008_attempt1\output\wp5_similar_first_ewc_cfgbcfd086828fb_seed43_config.json
+  -> A_T = 44.80% | BWT = -35.27% | Felejtés = 35.27% | idő = 480s

@@ -1,0 +1,1986 @@
+{
+  "schema_version": 1,
+  "status": "completed",
+  "session": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e",
+  "training_jobs": 99,
+  "jobs": [
+    {
+      "id": "references_001",
+      "phase": "references",
+      "index": 1,
+      "seed": 42,
+      "description": "random_init",
+      "status": "worker_succeeded_pending_validation",
+      "attempts": [
+        {
+          "returncode": 0,
+          "timed_out": false,
+          "wall_seconds": 9.961264099925756,
+          "attempt": 1,
+          "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\references_001_attempt1\\output"
+        }
+      ],
+      "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\references_001_attempt1\\output"
+    },
+    {
+      "id": "references_002",
+      "phase": "references",
+      "index": 2,
+      "seed": 42,
+      "description": "random_init",
+      "status": "worker_succeeded_pending_validation",
+      "attempts": [
+        {
+          "returncode": 0,
+          "timed_out": false,
+          "wall_seconds": 11.28287720005028,
+          "attempt": 1,
+          "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\references_002_attempt1\\output"
+        }
+      ],
+      "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\references_002_attempt1\\output"
+    },
+    {
+      "id": "references_003",
+      "phase": "references",
+      "index": 3,
+      "seed": 42,
+      "description": "random_init",
+      "status": "worker_succeeded_pending_validation",
+      "attempts": [
+        {
+          "returncode": 0,
+          "timed_out": false,
+          "wall_seconds": 11.143071600003168,
+          "attempt": 1,
+          "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\references_003_attempt1\\output"
+        }
+      ],
+      "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\references_003_attempt1\\output"
+    },
+    {
+      "id": "references_004",
+      "phase": "references",
+      "index": 4,
+      "seed": 42,
+      "description": "single",
+      "status": "worker_succeeded_pending_validation",
+      "attempts": [
+        {
+          "returncode": 0,
+          "timed_out": false,
+          "wall_seconds": 78.39067990006879,
+          "attempt": 1,
+          "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\references_004_attempt1\\output"
+        }
+      ],
+      "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\references_004_attempt1\\output"
+    },
+    {
+      "id": "references_005",
+      "phase": "references",
+      "index": 5,
+      "seed": 42,
+      "description": "single",
+      "status": "worker_succeeded_pending_validation",
+      "attempts": [
+        {
+          "returncode": 0,
+          "timed_out": false,
+          "wall_seconds": 17.744913399918005,
+          "attempt": 1,
+          "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\references_005_attempt1\\output"
+        }
+      ],
+      "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\references_005_attempt1\\output"
+    },
+    {
+      "id": "references_006",
+      "phase": "references",
+      "index": 6,
+      "seed": 42,
+      "description": "single",
+      "status": "worker_succeeded_pending_validation",
+      "attempts": [
+        {
+          "returncode": 0,
+          "timed_out": false,
+          "wall_seconds": 192.58212330006063,
+          "attempt": 1,
+          "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\references_006_attempt1\\output"
+        }
+      ],
+      "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\references_006_attempt1\\output"
+    },
+    {
+      "id": "references_007",
+      "phase": "references",
+      "index": 7,
+      "seed": 42,
+      "description": "single",
+      "status": "worker_succeeded_pending_validation",
+      "attempts": [
+        {
+          "returncode": 0,
+          "timed_out": false,
+          "wall_seconds": 12.231958599993959,
+          "attempt": 1,
+          "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\references_007_attempt1\\output"
+        }
+      ],
+      "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\references_007_attempt1\\output"
+    },
+    {
+      "id": "references_008",
+      "phase": "references",
+      "index": 8,
+      "seed": 42,
+      "description": "single",
+      "status": "worker_succeeded_pending_validation",
+      "attempts": [
+        {
+          "returncode": 0,
+          "timed_out": false,
+          "wall_seconds": 51.779530100058764,
+          "attempt": 1,
+          "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\references_008_attempt1\\output"
+        }
+      ],
+      "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\references_008_attempt1\\output"
+    },
+    {
+      "id": "references_009",
+      "phase": "references",
+      "index": 9,
+      "seed": 42,
+      "description": "joint",
+      "status": "worker_succeeded_pending_validation",
+      "attempts": [
+        {
+          "returncode": 0,
+          "timed_out": false,
+          "wall_seconds": 463.93682740000077,
+          "attempt": 1,
+          "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\references_009_attempt1\\output"
+        }
+      ],
+      "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\references_009_attempt1\\output"
+    },
+    {
+      "id": "references_010",
+      "phase": "references",
+      "index": 10,
+      "seed": 43,
+      "description": "random_init",
+      "status": "worker_succeeded_pending_validation",
+      "attempts": [
+        {
+          "returncode": 0,
+          "timed_out": false,
+          "wall_seconds": 11.780119200004265,
+          "attempt": 1,
+          "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\references_010_attempt1\\output"
+        }
+      ],
+      "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\references_010_attempt1\\output"
+    },
+    {
+      "id": "references_011",
+      "phase": "references",
+      "index": 11,
+      "seed": 43,
+      "description": "random_init",
+      "status": "worker_succeeded_pending_validation",
+      "attempts": [
+        {
+          "returncode": 0,
+          "timed_out": false,
+          "wall_seconds": 11.473852999974042,
+          "attempt": 1,
+          "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\references_011_attempt1\\output"
+        }
+      ],
+      "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\references_011_attempt1\\output"
+    },
+    {
+      "id": "references_012",
+      "phase": "references",
+      "index": 12,
+      "seed": 43,
+      "description": "random_init",
+      "status": "worker_succeeded_pending_validation",
+      "attempts": [
+        {
+          "returncode": 0,
+          "timed_out": false,
+          "wall_seconds": 11.570160999894142,
+          "attempt": 1,
+          "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\references_012_attempt1\\output"
+        }
+      ],
+      "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\references_012_attempt1\\output"
+    },
+    {
+      "id": "references_013",
+      "phase": "references",
+      "index": 13,
+      "seed": 43,
+      "description": "single",
+      "status": "worker_succeeded_pending_validation",
+      "attempts": [
+        {
+          "returncode": 0,
+          "timed_out": false,
+          "wall_seconds": 120.90426800004207,
+          "attempt": 1,
+          "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\references_013_attempt1\\output"
+        }
+      ],
+      "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\references_013_attempt1\\output"
+    },
+    {
+      "id": "references_014",
+      "phase": "references",
+      "index": 14,
+      "seed": 43,
+      "description": "single",
+      "status": "worker_succeeded_pending_validation",
+      "attempts": [
+        {
+          "returncode": 0,
+          "timed_out": false,
+          "wall_seconds": 14.897834500065073,
+          "attempt": 1,
+          "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\references_014_attempt1\\output"
+        }
+      ],
+      "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\references_014_attempt1\\output"
+    },
+    {
+      "id": "references_015",
+      "phase": "references",
+      "index": 15,
+      "seed": 43,
+      "description": "single",
+      "status": "worker_succeeded_pending_validation",
+      "attempts": [
+        {
+          "returncode": 0,
+          "timed_out": false,
+          "wall_seconds": 128.95239550014958,
+          "attempt": 1,
+          "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\references_015_attempt1\\output"
+        }
+      ],
+      "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\references_015_attempt1\\output"
+    },
+    {
+      "id": "references_016",
+      "phase": "references",
+      "index": 16,
+      "seed": 43,
+      "description": "single",
+      "status": "worker_succeeded_pending_validation",
+      "attempts": [
+        {
+          "returncode": 0,
+          "timed_out": false,
+          "wall_seconds": 10.95535199996084,
+          "attempt": 1,
+          "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\references_016_attempt1\\output"
+        }
+      ],
+      "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\references_016_attempt1\\output"
+    },
+    {
+      "id": "references_017",
+      "phase": "references",
+      "index": 17,
+      "seed": 43,
+      "description": "single",
+      "status": "worker_succeeded_pending_validation",
+      "attempts": [
+        {
+          "returncode": 0,
+          "timed_out": false,
+          "wall_seconds": 61.7643760999199,
+          "attempt": 1,
+          "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\references_017_attempt1\\output"
+        }
+      ],
+      "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\references_017_attempt1\\output"
+    },
+    {
+      "id": "references_018",
+      "phase": "references",
+      "index": 18,
+      "seed": 43,
+      "description": "joint",
+      "status": "worker_succeeded_pending_validation",
+      "attempts": [
+        {
+          "returncode": 0,
+          "timed_out": false,
+          "wall_seconds": 461.42848460003734,
+          "attempt": 1,
+          "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\references_018_attempt1\\output"
+        }
+      ],
+      "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\references_018_attempt1\\output"
+    },
+    {
+      "id": "references_019",
+      "phase": "references",
+      "index": 19,
+      "seed": 44,
+      "description": "random_init",
+      "status": "worker_succeeded_pending_validation",
+      "attempts": [
+        {
+          "returncode": 0,
+          "timed_out": false,
+          "wall_seconds": 11.557942399987951,
+          "attempt": 1,
+          "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\references_019_attempt1\\output"
+        }
+      ],
+      "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\references_019_attempt1\\output"
+    },
+    {
+      "id": "references_020",
+      "phase": "references",
+      "index": 20,
+      "seed": 44,
+      "description": "random_init",
+      "status": "worker_succeeded_pending_validation",
+      "attempts": [
+        {
+          "returncode": 0,
+          "timed_out": false,
+          "wall_seconds": 11.332775499904528,
+          "attempt": 1,
+          "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\references_020_attempt1\\output"
+        }
+      ],
+      "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\references_020_attempt1\\output"
+    },
+    {
+      "id": "references_021",
+      "phase": "references",
+      "index": 21,
+      "seed": 44,
+      "description": "random_init",
+      "status": "worker_succeeded_pending_validation",
+      "attempts": [
+        {
+          "returncode": 0,
+          "timed_out": false,
+          "wall_seconds": 11.147322800010443,
+          "attempt": 1,
+          "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\references_021_attempt1\\output"
+        }
+      ],
+      "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\references_021_attempt1\\output"
+    },
+    {
+      "id": "references_022",
+      "phase": "references",
+      "index": 22,
+      "seed": 44,
+      "description": "single",
+      "status": "worker_succeeded_pending_validation",
+      "attempts": [
+        {
+          "returncode": 0,
+          "timed_out": false,
+          "wall_seconds": 124.57137469993904,
+          "attempt": 1,
+          "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\references_022_attempt1\\output"
+        }
+      ],
+      "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\references_022_attempt1\\output"
+    },
+    {
+      "id": "references_023",
+      "phase": "references",
+      "index": 23,
+      "seed": 44,
+      "description": "single",
+      "status": "worker_succeeded_pending_validation",
+      "attempts": [
+        {
+          "returncode": 0,
+          "timed_out": false,
+          "wall_seconds": 20.426012799842283,
+          "attempt": 1,
+          "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\references_023_attempt1\\output"
+        }
+      ],
+      "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\references_023_attempt1\\output"
+    },
+    {
+      "id": "references_024",
+      "phase": "references",
+      "index": 24,
+      "seed": 44,
+      "description": "single",
+      "status": "worker_succeeded_pending_validation",
+      "attempts": [
+        {
+          "returncode": 0,
+          "timed_out": false,
+          "wall_seconds": 218.5162466999609,
+          "attempt": 1,
+          "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\references_024_attempt1\\output"
+        }
+      ],
+      "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\references_024_attempt1\\output"
+    },
+    {
+      "id": "references_025",
+      "phase": "references",
+      "index": 25,
+      "seed": 44,
+      "description": "single",
+      "status": "worker_succeeded_pending_validation",
+      "attempts": [
+        {
+          "returncode": 0,
+          "timed_out": false,
+          "wall_seconds": 11.878291199915111,
+          "attempt": 1,
+          "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\references_025_attempt1\\output"
+        }
+      ],
+      "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\references_025_attempt1\\output"
+    },
+    {
+      "id": "references_026",
+      "phase": "references",
+      "index": 26,
+      "seed": 44,
+      "description": "single",
+      "status": "worker_succeeded_pending_validation",
+      "attempts": [
+        {
+          "returncode": 0,
+          "timed_out": false,
+          "wall_seconds": 73.95501019991934,
+          "attempt": 1,
+          "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\references_026_attempt1\\output"
+        }
+      ],
+      "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\references_026_attempt1\\output"
+    },
+    {
+      "id": "references_027",
+      "phase": "references",
+      "index": 27,
+      "seed": 44,
+      "description": "joint",
+      "status": "worker_succeeded_pending_validation",
+      "attempts": [
+        {
+          "returncode": 0,
+          "timed_out": false,
+          "wall_seconds": 478.4579972999636,
+          "attempt": 1,
+          "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\references_027_attempt1\\output"
+        }
+      ],
+      "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\references_027_attempt1\\output"
+    },
+    {
+      "id": "wp4_001",
+      "phase": "wp4",
+      "index": 1,
+      "seed": 42,
+      "description": "sequential",
+      "status": "worker_succeeded_pending_validation",
+      "attempts": [
+        {
+          "returncode": 0,
+          "timed_out": false,
+          "wall_seconds": 283.47848729998805,
+          "attempt": 1,
+          "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp4_001_attempt1\\output"
+        }
+      ],
+      "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp4_001_attempt1\\output"
+    },
+    {
+      "id": "wp4_002",
+      "phase": "wp4",
+      "index": 2,
+      "seed": 42,
+      "description": "replay_b200",
+      "status": "worker_succeeded_pending_validation",
+      "attempts": [
+        {
+          "returncode": 0,
+          "timed_out": false,
+          "wall_seconds": 350.06515539996326,
+          "attempt": 1,
+          "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp4_002_attempt1\\output"
+        }
+      ],
+      "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp4_002_attempt1\\output"
+    },
+    {
+      "id": "wp4_003",
+      "phase": "wp4",
+      "index": 3,
+      "seed": 42,
+      "description": "replay_b1000",
+      "status": "worker_succeeded_pending_validation",
+      "attempts": [
+        {
+          "returncode": 0,
+          "timed_out": false,
+          "wall_seconds": 470.05329459998757,
+          "attempt": 1,
+          "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp4_003_attempt1\\output"
+        }
+      ],
+      "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp4_003_attempt1\\output"
+    },
+    {
+      "id": "wp4_004",
+      "phase": "wp4",
+      "index": 4,
+      "seed": 42,
+      "description": "replay_b2000",
+      "status": "worker_succeeded_pending_validation",
+      "attempts": [
+        {
+          "returncode": 0,
+          "timed_out": false,
+          "wall_seconds": 389.024125300115,
+          "attempt": 1,
+          "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp4_004_attempt1\\output"
+        }
+      ],
+      "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp4_004_attempt1\\output"
+    },
+    {
+      "id": "wp4_005",
+      "phase": "wp4",
+      "index": 5,
+      "seed": 42,
+      "description": "ewc",
+      "status": "worker_succeeded_pending_validation",
+      "attempts": [
+        {
+          "returncode": 0,
+          "timed_out": false,
+          "wall_seconds": 284.6218526000157,
+          "attempt": 1,
+          "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp4_005_attempt1\\output"
+        }
+      ],
+      "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp4_005_attempt1\\output"
+    },
+    {
+      "id": "wp4_006",
+      "phase": "wp4",
+      "index": 6,
+      "seed": 42,
+      "description": "freeze",
+      "status": "worker_succeeded_pending_validation",
+      "attempts": [
+        {
+          "returncode": 0,
+          "timed_out": false,
+          "wall_seconds": 214.4989835000597,
+          "attempt": 1,
+          "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp4_006_attempt1\\output"
+        }
+      ],
+      "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp4_006_attempt1\\output"
+    },
+    {
+      "id": "wp4_007",
+      "phase": "wp4",
+      "index": 7,
+      "seed": 42,
+      "description": "adapter",
+      "status": "worker_succeeded_pending_validation",
+      "attempts": [
+        {
+          "returncode": 0,
+          "timed_out": false,
+          "wall_seconds": 416.75707709998824,
+          "attempt": 1,
+          "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp4_007_attempt1\\output"
+        }
+      ],
+      "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp4_007_attempt1\\output"
+    },
+    {
+      "id": "wp4_008",
+      "phase": "wp4",
+      "index": 8,
+      "seed": 43,
+      "description": "sequential",
+      "status": "worker_succeeded_pending_validation",
+      "attempts": [
+        {
+          "returncode": 0,
+          "timed_out": false,
+          "wall_seconds": 275.3184229999315,
+          "attempt": 1,
+          "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp4_008_attempt1\\output"
+        }
+      ],
+      "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp4_008_attempt1\\output"
+    },
+    {
+      "id": "wp4_009",
+      "phase": "wp4",
+      "index": 9,
+      "seed": 43,
+      "description": "replay_b200",
+      "status": "worker_succeeded_pending_validation",
+      "attempts": [
+        {
+          "returncode": 0,
+          "timed_out": false,
+          "wall_seconds": 652.5816420000046,
+          "attempt": 1,
+          "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp4_009_attempt1\\output"
+        }
+      ],
+      "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp4_009_attempt1\\output"
+    },
+    {
+      "id": "wp4_010",
+      "phase": "wp4",
+      "index": 10,
+      "seed": 43,
+      "description": "replay_b1000",
+      "status": "worker_succeeded_pending_validation",
+      "attempts": [
+        {
+          "returncode": 0,
+          "timed_out": false,
+          "wall_seconds": 485.2478217999451,
+          "attempt": 1,
+          "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp4_010_attempt1\\output"
+        }
+      ],
+      "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp4_010_attempt1\\output"
+    },
+    {
+      "id": "wp4_011",
+      "phase": "wp4",
+      "index": 11,
+      "seed": 43,
+      "description": "replay_b2000",
+      "status": "worker_succeeded_pending_validation",
+      "attempts": [
+        {
+          "returncode": 0,
+          "timed_out": false,
+          "wall_seconds": 482.99868070008233,
+          "attempt": 1,
+          "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp4_011_attempt1\\output"
+        }
+      ],
+      "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp4_011_attempt1\\output"
+    },
+    {
+      "id": "wp4_012",
+      "phase": "wp4",
+      "index": 12,
+      "seed": 43,
+      "description": "ewc",
+      "status": "worker_succeeded_pending_validation",
+      "attempts": [
+        {
+          "returncode": 0,
+          "timed_out": false,
+          "wall_seconds": 513.8826184999198,
+          "attempt": 1,
+          "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp4_012_attempt1\\output"
+        }
+      ],
+      "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp4_012_attempt1\\output"
+    },
+    {
+      "id": "wp4_013",
+      "phase": "wp4",
+      "index": 13,
+      "seed": 43,
+      "description": "freeze",
+      "status": "worker_succeeded_pending_validation",
+      "attempts": [
+        {
+          "returncode": 0,
+          "timed_out": false,
+          "wall_seconds": 329.41783709987067,
+          "attempt": 1,
+          "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp4_013_attempt1\\output"
+        }
+      ],
+      "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp4_013_attempt1\\output"
+    },
+    {
+      "id": "wp4_014",
+      "phase": "wp4",
+      "index": 14,
+      "seed": 43,
+      "description": "adapter",
+      "status": "worker_succeeded_pending_validation",
+      "attempts": [
+        {
+          "returncode": 0,
+          "timed_out": false,
+          "wall_seconds": 399.908945400035,
+          "attempt": 1,
+          "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp4_014_attempt1\\output"
+        }
+      ],
+      "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp4_014_attempt1\\output"
+    },
+    {
+      "id": "wp4_015",
+      "phase": "wp4",
+      "index": 15,
+      "seed": 44,
+      "description": "sequential",
+      "status": "worker_succeeded_pending_validation",
+      "attempts": [
+        {
+          "returncode": 0,
+          "timed_out": false,
+          "wall_seconds": 387.6573955998756,
+          "attempt": 1,
+          "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp4_015_attempt1\\output"
+        }
+      ],
+      "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp4_015_attempt1\\output"
+    },
+    {
+      "id": "wp4_016",
+      "phase": "wp4",
+      "index": 16,
+      "seed": 44,
+      "description": "replay_b200",
+      "status": "worker_succeeded_pending_validation",
+      "attempts": [
+        {
+          "returncode": 0,
+          "timed_out": false,
+          "wall_seconds": 473.18500160006806,
+          "attempt": 1,
+          "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp4_016_attempt1\\output"
+        }
+      ],
+      "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp4_016_attempt1\\output"
+    },
+    {
+      "id": "wp4_017",
+      "phase": "wp4",
+      "index": 17,
+      "seed": 44,
+      "description": "replay_b1000",
+      "status": "worker_succeeded_pending_validation",
+      "attempts": [
+        {
+          "returncode": 0,
+          "timed_out": false,
+          "wall_seconds": 618.3449570999946,
+          "attempt": 1,
+          "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp4_017_attempt1\\output"
+        }
+      ],
+      "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp4_017_attempt1\\output"
+    },
+    {
+      "id": "wp4_018",
+      "phase": "wp4",
+      "index": 18,
+      "seed": 44,
+      "description": "replay_b2000",
+      "status": "worker_succeeded_pending_validation",
+      "attempts": [
+        {
+          "returncode": 0,
+          "timed_out": false,
+          "wall_seconds": 526.1300029000267,
+          "attempt": 1,
+          "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp4_018_attempt1\\output"
+        }
+      ],
+      "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp4_018_attempt1\\output"
+    },
+    {
+      "id": "wp4_019",
+      "phase": "wp4",
+      "index": 19,
+      "seed": 44,
+      "description": "ewc",
+      "status": "worker_succeeded_pending_validation",
+      "attempts": [
+        {
+          "returncode": 0,
+          "timed_out": false,
+          "wall_seconds": 478.57027380005457,
+          "attempt": 1,
+          "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp4_019_attempt1\\output"
+        }
+      ],
+      "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp4_019_attempt1\\output"
+    },
+    {
+      "id": "wp4_020",
+      "phase": "wp4",
+      "index": 20,
+      "seed": 44,
+      "description": "freeze",
+      "status": "worker_succeeded_pending_validation",
+      "attempts": [
+        {
+          "returncode": 0,
+          "timed_out": false,
+          "wall_seconds": 321.12489479989745,
+          "attempt": 1,
+          "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp4_020_attempt1\\output"
+        }
+      ],
+      "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp4_020_attempt1\\output"
+    },
+    {
+      "id": "wp4_021",
+      "phase": "wp4",
+      "index": 21,
+      "seed": 44,
+      "description": "adapter",
+      "status": "worker_succeeded_pending_validation",
+      "attempts": [
+        {
+          "returncode": 0,
+          "timed_out": false,
+          "wall_seconds": 395.53462420008145,
+          "attempt": 1,
+          "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp4_021_attempt1\\output"
+        }
+      ],
+      "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp4_021_attempt1\\output"
+    },
+    {
+      "id": "wp5_001",
+      "phase": "wp5",
+      "index": 1,
+      "seed": 42,
+      "description": "sequential",
+      "status": "worker_succeeded_pending_validation",
+      "attempts": [
+        {
+          "returncode": 0,
+          "timed_out": false,
+          "wall_seconds": 447.7359401001595,
+          "attempt": 1,
+          "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_001_attempt1\\output"
+        }
+      ],
+      "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_001_attempt1\\output"
+    },
+    {
+      "id": "wp5_002",
+      "phase": "wp5",
+      "index": 2,
+      "seed": 42,
+      "description": "replay",
+      "status": "worker_succeeded_pending_validation",
+      "attempts": [
+        {
+          "returncode": 0,
+          "timed_out": false,
+          "wall_seconds": 685.4115142999217,
+          "attempt": 1,
+          "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_002_attempt1\\output"
+        }
+      ],
+      "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_002_attempt1\\output"
+    },
+    {
+      "id": "wp5_003",
+      "phase": "wp5",
+      "index": 3,
+      "seed": 42,
+      "description": "ewc",
+      "status": "worker_succeeded_pending_validation",
+      "attempts": [
+        {
+          "returncode": 0,
+          "timed_out": false,
+          "wall_seconds": 683.451100199949,
+          "attempt": 1,
+          "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_003_attempt1\\output"
+        }
+      ],
+      "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_003_attempt1\\output"
+    },
+    {
+      "id": "wp5_004",
+      "phase": "wp5",
+      "index": 4,
+      "seed": 42,
+      "description": "freeze",
+      "status": "worker_succeeded_pending_validation",
+      "attempts": [
+        {
+          "returncode": 0,
+          "timed_out": false,
+          "wall_seconds": 356.2280741999857,
+          "attempt": 1,
+          "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_004_attempt1\\output"
+        }
+      ],
+      "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_004_attempt1\\output"
+    },
+    {
+      "id": "wp5_005",
+      "phase": "wp5",
+      "index": 5,
+      "seed": 42,
+      "description": "adapter",
+      "status": "worker_succeeded_pending_validation",
+      "attempts": [
+        {
+          "returncode": 0,
+          "timed_out": false,
+          "wall_seconds": 399.13393500004895,
+          "attempt": 1,
+          "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_005_attempt1\\output"
+        }
+      ],
+      "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_005_attempt1\\output"
+    },
+    {
+      "id": "wp5_006",
+      "phase": "wp5",
+      "index": 6,
+      "seed": 43,
+      "description": "sequential",
+      "status": "worker_succeeded_pending_validation",
+      "attempts": [
+        {
+          "returncode": 0,
+          "timed_out": false,
+          "wall_seconds": 440.3259101000149,
+          "attempt": 1,
+          "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_006_attempt1\\output"
+        }
+      ],
+      "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_006_attempt1\\output"
+    },
+    {
+      "id": "wp5_007",
+      "phase": "wp5",
+      "index": 7,
+      "seed": 43,
+      "description": "replay",
+      "status": "worker_succeeded_pending_validation",
+      "attempts": [
+        {
+          "returncode": 0,
+          "timed_out": false,
+          "wall_seconds": 465.66098610009067,
+          "attempt": 1,
+          "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_007_attempt1\\output"
+        }
+      ],
+      "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_007_attempt1\\output"
+    },
+    {
+      "id": "wp5_008",
+      "phase": "wp5",
+      "index": 8,
+      "seed": 43,
+      "description": "ewc",
+      "status": "worker_succeeded_pending_validation",
+      "attempts": [
+        {
+          "returncode": 0,
+          "timed_out": false,
+          "wall_seconds": 490.4088479001075,
+          "attempt": 1,
+          "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_008_attempt1\\output"
+        }
+      ],
+      "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_008_attempt1\\output"
+    },
+    {
+      "id": "wp5_009",
+      "phase": "wp5",
+      "index": 9,
+      "seed": 43,
+      "description": "freeze",
+      "status": "worker_succeeded_pending_validation",
+      "attempts": [
+        {
+          "returncode": 0,
+          "timed_out": false,
+          "wall_seconds": 371.4201282998547,
+          "attempt": 1,
+          "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_009_attempt1\\output"
+        }
+      ],
+      "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_009_attempt1\\output"
+    },
+    {
+      "id": "wp5_010",
+      "phase": "wp5",
+      "index": 10,
+      "seed": 43,
+      "description": "adapter",
+      "status": "worker_succeeded_pending_validation",
+      "attempts": [
+        {
+          "returncode": 0,
+          "timed_out": false,
+          "wall_seconds": 405.95315539999865,
+          "attempt": 1,
+          "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_010_attempt1\\output"
+        }
+      ],
+      "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_010_attempt1\\output"
+    },
+    {
+      "id": "wp5_011",
+      "phase": "wp5",
+      "index": 11,
+      "seed": 44,
+      "description": "sequential",
+      "status": "worker_succeeded_pending_validation",
+      "attempts": [
+        {
+          "returncode": 0,
+          "timed_out": false,
+          "wall_seconds": 449.98919320013374,
+          "attempt": 1,
+          "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_011_attempt1\\output"
+        }
+      ],
+      "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_011_attempt1\\output"
+    },
+    {
+      "id": "wp5_012",
+      "phase": "wp5",
+      "index": 12,
+      "seed": 44,
+      "description": "replay",
+      "status": "worker_succeeded_pending_validation",
+      "attempts": [
+        {
+          "returncode": 0,
+          "timed_out": false,
+          "wall_seconds": 555.7935436000116,
+          "attempt": 1,
+          "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_012_attempt1\\output"
+        }
+      ],
+      "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_012_attempt1\\output"
+    },
+    {
+      "id": "wp5_013",
+      "phase": "wp5",
+      "index": 13,
+      "seed": 44,
+      "description": "ewc",
+      "status": "worker_succeeded_pending_validation",
+      "attempts": [
+        {
+          "returncode": 0,
+          "timed_out": false,
+          "wall_seconds": 351.2746298999991,
+          "attempt": 1,
+          "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_013_attempt1\\output"
+        }
+      ],
+      "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_013_attempt1\\output"
+    },
+    {
+      "id": "wp5_014",
+      "phase": "wp5",
+      "index": 14,
+      "seed": 44,
+      "description": "freeze",
+      "status": "worker_succeeded_pending_validation",
+      "attempts": [
+        {
+          "returncode": 0,
+          "timed_out": false,
+          "wall_seconds": 332.81257440010086,
+          "attempt": 1,
+          "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_014_attempt1\\output"
+        }
+      ],
+      "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_014_attempt1\\output"
+    },
+    {
+      "id": "wp5_015",
+      "phase": "wp5",
+      "index": 15,
+      "seed": 44,
+      "description": "adapter",
+      "status": "worker_succeeded_pending_validation",
+      "attempts": [
+        {
+          "returncode": 0,
+          "timed_out": false,
+          "wall_seconds": 356.93713430012576,
+          "attempt": 1,
+          "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_015_attempt1\\output"
+        }
+      ],
+      "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_015_attempt1\\output"
+    },
+    {
+      "id": "wp5_016",
+      "phase": "wp5",
+      "index": 16,
+      "seed": 42,
+      "description": "sequential",
+      "status": "worker_succeeded_pending_validation",
+      "attempts": [
+        {
+          "returncode": 0,
+          "timed_out": false,
+          "wall_seconds": 393.5413711001165,
+          "attempt": 1,
+          "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_016_attempt1\\output"
+        }
+      ],
+      "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_016_attempt1\\output"
+    },
+    {
+      "id": "wp5_017",
+      "phase": "wp5",
+      "index": 17,
+      "seed": 42,
+      "description": "replay",
+      "status": "worker_succeeded_pending_validation",
+      "attempts": [
+        {
+          "returncode": 0,
+          "timed_out": false,
+          "wall_seconds": 667.3182449999731,
+          "attempt": 1,
+          "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_017_attempt1\\output"
+        }
+      ],
+      "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_017_attempt1\\output"
+    },
+    {
+      "id": "wp5_018",
+      "phase": "wp5",
+      "index": 18,
+      "seed": 42,
+      "description": "ewc",
+      "status": "worker_succeeded_pending_validation",
+      "attempts": [
+        {
+          "returncode": 0,
+          "timed_out": false,
+          "wall_seconds": 347.991127199959,
+          "attempt": 1,
+          "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_018_attempt1\\output"
+        }
+      ],
+      "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_018_attempt1\\output"
+    },
+    {
+      "id": "wp5_019",
+      "phase": "wp5",
+      "index": 19,
+      "seed": 42,
+      "description": "freeze",
+      "status": "worker_succeeded_pending_validation",
+      "attempts": [
+        {
+          "returncode": 0,
+          "timed_out": false,
+          "wall_seconds": 336.1058420999907,
+          "attempt": 1,
+          "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_019_attempt1\\output"
+        }
+      ],
+      "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_019_attempt1\\output"
+    },
+    {
+      "id": "wp5_020",
+      "phase": "wp5",
+      "index": 20,
+      "seed": 42,
+      "description": "adapter",
+      "status": "worker_succeeded_pending_validation",
+      "attempts": [
+        {
+          "returncode": 0,
+          "timed_out": false,
+          "wall_seconds": 346.4396466000471,
+          "attempt": 1,
+          "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_020_attempt1\\output"
+        }
+      ],
+      "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_020_attempt1\\output"
+    },
+    {
+      "id": "wp5_021",
+      "phase": "wp5",
+      "index": 21,
+      "seed": 43,
+      "description": "sequential",
+      "status": "worker_succeeded_pending_validation",
+      "attempts": [
+        {
+          "returncode": 0,
+          "timed_out": false,
+          "wall_seconds": 367.57547699986026,
+          "attempt": 1,
+          "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_021_attempt1\\output"
+        }
+      ],
+      "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_021_attempt1\\output"
+    },
+    {
+      "id": "wp5_022",
+      "phase": "wp5",
+      "index": 22,
+      "seed": 43,
+      "description": "replay",
+      "status": "worker_succeeded_pending_validation",
+      "attempts": [
+        {
+          "returncode": 0,
+          "timed_out": false,
+          "wall_seconds": 390.3014022000134,
+          "attempt": 1,
+          "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_022_attempt1\\output"
+        }
+      ],
+      "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_022_attempt1\\output"
+    },
+    {
+      "id": "wp5_023",
+      "phase": "wp5",
+      "index": 23,
+      "seed": 43,
+      "description": "ewc",
+      "status": "worker_succeeded_pending_validation",
+      "attempts": [
+        {
+          "returncode": 0,
+          "timed_out": false,
+          "wall_seconds": 459.4994890000671,
+          "attempt": 1,
+          "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_023_attempt1\\output"
+        }
+      ],
+      "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_023_attempt1\\output"
+    },
+    {
+      "id": "wp5_024",
+      "phase": "wp5",
+      "index": 24,
+      "seed": 43,
+      "description": "freeze",
+      "status": "worker_succeeded_pending_validation",
+      "attempts": [
+        {
+          "returncode": 0,
+          "timed_out": false,
+          "wall_seconds": 336.21684709982947,
+          "attempt": 1,
+          "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_024_attempt1\\output"
+        }
+      ],
+      "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_024_attempt1\\output"
+    },
+    {
+      "id": "wp5_025",
+      "phase": "wp5",
+      "index": 25,
+      "seed": 43,
+      "description": "adapter",
+      "status": "worker_succeeded_pending_validation",
+      "attempts": [
+        {
+          "returncode": 0,
+          "timed_out": false,
+          "wall_seconds": 363.59326010011137,
+          "attempt": 1,
+          "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_025_attempt1\\output"
+        }
+      ],
+      "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_025_attempt1\\output"
+    },
+    {
+      "id": "wp5_026",
+      "phase": "wp5",
+      "index": 26,
+      "seed": 44,
+      "description": "sequential",
+      "status": "worker_succeeded_pending_validation",
+      "attempts": [
+        {
+          "returncode": 0,
+          "timed_out": false,
+          "wall_seconds": 334.65711369994096,
+          "attempt": 1,
+          "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_026_attempt1\\output"
+        }
+      ],
+      "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_026_attempt1\\output"
+    },
+    {
+      "id": "wp5_027",
+      "phase": "wp5",
+      "index": 27,
+      "seed": 44,
+      "description": "replay",
+      "status": "worker_succeeded_pending_validation",
+      "attempts": [
+        {
+          "returncode": 0,
+          "timed_out": false,
+          "wall_seconds": 522.3294671999756,
+          "attempt": 1,
+          "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_027_attempt1\\output"
+        }
+      ],
+      "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_027_attempt1\\output"
+    },
+    {
+      "id": "wp5_028",
+      "phase": "wp5",
+      "index": 28,
+      "seed": 44,
+      "description": "ewc",
+      "status": "worker_succeeded_pending_validation",
+      "attempts": [
+        {
+          "returncode": 0,
+          "timed_out": false,
+          "wall_seconds": 567.9301237999462,
+          "attempt": 1,
+          "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_028_attempt1\\output"
+        }
+      ],
+      "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_028_attempt1\\output"
+    },
+    {
+      "id": "wp5_029",
+      "phase": "wp5",
+      "index": 29,
+      "seed": 44,
+      "description": "freeze",
+      "status": "worker_succeeded_pending_validation",
+      "attempts": [
+        {
+          "returncode": 0,
+          "timed_out": false,
+          "wall_seconds": 334.04668259993196,
+          "attempt": 1,
+          "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_029_attempt1\\output"
+        }
+      ],
+      "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_029_attempt1\\output"
+    },
+    {
+      "id": "wp5_030",
+      "phase": "wp5",
+      "index": 30,
+      "seed": 44,
+      "description": "adapter",
+      "status": "worker_succeeded_pending_validation",
+      "attempts": [
+        {
+          "returncode": 0,
+          "timed_out": false,
+          "wall_seconds": 361.47829170012847,
+          "attempt": 1,
+          "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_030_attempt1\\output"
+        }
+      ],
+      "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_030_attempt1\\output"
+    },
+    {
+      "id": "wp5_031",
+      "phase": "wp5",
+      "index": 31,
+      "seed": 42,
+      "description": "sequential",
+      "status": "worker_succeeded_pending_validation",
+      "attempts": [
+        {
+          "returncode": 0,
+          "timed_out": false,
+          "wall_seconds": 315.12733080005273,
+          "attempt": 1,
+          "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_031_attempt1\\output"
+        }
+      ],
+      "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_031_attempt1\\output"
+    },
+    {
+      "id": "wp5_032",
+      "phase": "wp5",
+      "index": 32,
+      "seed": 42,
+      "description": "replay",
+      "status": "worker_succeeded_pending_validation",
+      "attempts": [
+        {
+          "returncode": 0,
+          "timed_out": false,
+          "wall_seconds": 482.4295252999291,
+          "attempt": 1,
+          "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_032_attempt1\\output"
+        }
+      ],
+      "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_032_attempt1\\output"
+    },
+    {
+      "id": "wp5_033",
+      "phase": "wp5",
+      "index": 33,
+      "seed": 42,
+      "description": "ewc",
+      "status": "worker_succeeded_pending_validation",
+      "attempts": [
+        {
+          "returncode": 0,
+          "timed_out": false,
+          "wall_seconds": 329.38310309988447,
+          "attempt": 1,
+          "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_033_attempt1\\output"
+        }
+      ],
+      "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_033_attempt1\\output"
+    },
+    {
+      "id": "wp5_034",
+      "phase": "wp5",
+      "index": 34,
+      "seed": 42,
+      "description": "freeze",
+      "status": "worker_succeeded_pending_validation",
+      "attempts": [
+        {
+          "returncode": 0,
+          "timed_out": false,
+          "wall_seconds": 317.6687357998453,
+          "attempt": 1,
+          "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_034_attempt1\\output"
+        }
+      ],
+      "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_034_attempt1\\output"
+    },
+    {
+      "id": "wp5_035",
+      "phase": "wp5",
+      "index": 35,
+      "seed": 42,
+      "description": "adapter",
+      "status": "worker_succeeded_pending_validation",
+      "attempts": [
+        {
+          "returncode": 0,
+          "timed_out": false,
+          "wall_seconds": 348.3519189998042,
+          "attempt": 1,
+          "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_035_attempt1\\output"
+        }
+      ],
+      "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_035_attempt1\\output"
+    },
+    {
+      "id": "wp5_036",
+      "phase": "wp5",
+      "index": 36,
+      "seed": 43,
+      "description": "sequential",
+      "status": "worker_succeeded_pending_validation",
+      "attempts": [
+        {
+          "returncode": 0,
+          "timed_out": false,
+          "wall_seconds": 348.2772099999711,
+          "attempt": 1,
+          "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_036_attempt1\\output"
+        }
+      ],
+      "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_036_attempt1\\output"
+    },
+    {
+      "id": "wp5_037",
+      "phase": "wp5",
+      "index": 37,
+      "seed": 43,
+      "description": "replay",
+      "status": "worker_succeeded_pending_validation",
+      "attempts": [
+        {
+          "returncode": 0,
+          "timed_out": false,
+          "wall_seconds": 516.4298281997908,
+          "attempt": 1,
+          "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_037_attempt1\\output"
+        }
+      ],
+      "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_037_attempt1\\output"
+    },
+    {
+      "id": "wp5_038",
+      "phase": "wp5",
+      "index": 38,
+      "seed": 43,
+      "description": "ewc",
+      "status": "worker_succeeded_pending_validation",
+      "attempts": [
+        {
+          "returncode": 0,
+          "timed_out": false,
+          "wall_seconds": 376.15306580020115,
+          "attempt": 1,
+          "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_038_attempt1\\output"
+        }
+      ],
+      "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_038_attempt1\\output"
+    },
+    {
+      "id": "wp5_039",
+      "phase": "wp5",
+      "index": 39,
+      "seed": 43,
+      "description": "freeze",
+      "status": "worker_succeeded_pending_validation",
+      "attempts": [
+        {
+          "returncode": 0,
+          "timed_out": false,
+          "wall_seconds": 337.446556400042,
+          "attempt": 1,
+          "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_039_attempt1\\output"
+        }
+      ],
+      "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_039_attempt1\\output"
+    },
+    {
+      "id": "wp5_040",
+      "phase": "wp5",
+      "index": 40,
+      "seed": 43,
+      "description": "adapter",
+      "status": "worker_succeeded_pending_validation",
+      "attempts": [
+        {
+          "returncode": 0,
+          "timed_out": false,
+          "wall_seconds": 371.05907709989697,
+          "attempt": 1,
+          "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_040_attempt1\\output"
+        }
+      ],
+      "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_040_attempt1\\output"
+    },
+    {
+      "id": "wp5_041",
+      "phase": "wp5",
+      "index": 41,
+      "seed": 44,
+      "description": "sequential",
+      "status": "worker_succeeded_pending_validation",
+      "attempts": [
+        {
+          "returncode": 0,
+          "timed_out": false,
+          "wall_seconds": 377.8779535999056,
+          "attempt": 1,
+          "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_041_attempt1\\output"
+        }
+      ],
+      "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_041_attempt1\\output"
+    },
+    {
+      "id": "wp5_042",
+      "phase": "wp5",
+      "index": 42,
+      "seed": 44,
+      "description": "replay",
+      "status": "worker_succeeded_pending_validation",
+      "attempts": [
+        {
+          "returncode": 0,
+          "timed_out": false,
+          "wall_seconds": 462.8131711999886,
+          "attempt": 1,
+          "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_042_attempt1\\output"
+        }
+      ],
+      "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_042_attempt1\\output"
+    },
+    {
+      "id": "wp5_043",
+      "phase": "wp5",
+      "index": 43,
+      "seed": 44,
+      "description": "ewc",
+      "status": "worker_succeeded_pending_validation",
+      "attempts": [
+        {
+          "returncode": 0,
+          "timed_out": false,
+          "wall_seconds": 489.48509570001625,
+          "attempt": 1,
+          "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_043_attempt1\\output"
+        }
+      ],
+      "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_043_attempt1\\output"
+    },
+    {
+      "id": "wp5_044",
+      "phase": "wp5",
+      "index": 44,
+      "seed": 44,
+      "description": "freeze",
+      "status": "worker_succeeded_pending_validation",
+      "attempts": [
+        {
+          "returncode": 0,
+          "timed_out": false,
+          "wall_seconds": 348.75498760002665,
+          "attempt": 1,
+          "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_044_attempt1\\output"
+        }
+      ],
+      "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_044_attempt1\\output"
+    },
+    {
+      "id": "wp5_045",
+      "phase": "wp5",
+      "index": 45,
+      "seed": 44,
+      "description": "adapter",
+      "status": "worker_succeeded_pending_validation",
+      "attempts": [
+        {
+          "returncode": 0,
+          "timed_out": false,
+          "wall_seconds": 375.0058840001002,
+          "attempt": 1,
+          "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_045_attempt1\\output"
+        }
+      ],
+      "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_045_attempt1\\output"
+    },
+    {
+      "id": "wp5_046",
+      "phase": "wp5",
+      "index": 46,
+      "seed": 42,
+      "description": "sequential",
+      "status": "worker_succeeded_pending_validation",
+      "attempts": [
+        {
+          "returncode": 0,
+          "timed_out": false,
+          "wall_seconds": 261.1311077999417,
+          "attempt": 1,
+          "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_046_attempt1\\output"
+        }
+      ],
+      "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_046_attempt1\\output"
+    },
+    {
+      "id": "wp5_047",
+      "phase": "wp5",
+      "index": 47,
+      "seed": 42,
+      "description": "replay",
+      "status": "worker_succeeded_pending_validation",
+      "attempts": [
+        {
+          "returncode": 0,
+          "timed_out": false,
+          "wall_seconds": 479.11223530001007,
+          "attempt": 1,
+          "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_047_attempt1\\output"
+        }
+      ],
+      "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_047_attempt1\\output"
+    },
+    {
+      "id": "wp5_048",
+      "phase": "wp5",
+      "index": 48,
+      "seed": 42,
+      "description": "ewc",
+      "status": "worker_succeeded_pending_validation",
+      "attempts": [
+        {
+          "returncode": 0,
+          "timed_out": false,
+          "wall_seconds": 408.547096000053,
+          "attempt": 1,
+          "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_048_attempt1\\output"
+        }
+      ],
+      "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_048_attempt1\\output"
+    },
+    {
+      "id": "wp5_049",
+      "phase": "wp5",
+      "index": 49,
+      "seed": 42,
+      "description": "freeze",
+      "status": "worker_succeeded_pending_validation",
+      "attempts": [
+        {
+          "returncode": 0,
+          "timed_out": false,
+          "wall_seconds": 331.7792323001195,
+          "attempt": 1,
+          "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_049_attempt1\\output"
+        }
+      ],
+      "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_049_attempt1\\output"
+    },
+    {
+      "id": "wp5_050",
+      "phase": "wp5",
+      "index": 50,
+      "seed": 42,
+      "description": "adapter",
+      "status": "worker_succeeded_pending_validation",
+      "attempts": [
+        {
+          "returncode": 0,
+          "timed_out": false,
+          "wall_seconds": 349.27037169993855,
+          "attempt": 1,
+          "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_050_attempt1\\output"
+        }
+      ],
+      "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_050_attempt1\\output"
+    },
+    {
+      "id": "wp5_051",
+      "phase": "wp5",
+      "index": 51,
+      "seed": 43,
+      "description": "sequential",
+      "status": "worker_succeeded_pending_validation",
+      "attempts": [
+        {
+          "returncode": 0,
+          "timed_out": false,
+          "wall_seconds": 359.28094039997086,
+          "attempt": 1,
+          "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_051_attempt1\\output"
+        }
+      ],
+      "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_051_attempt1\\output"
+    },
+    {
+      "id": "wp5_052",
+      "phase": "wp5",
+      "index": 52,
+      "seed": 43,
+      "description": "replay",
+      "status": "worker_succeeded_pending_validation",
+      "attempts": [
+        {
+          "returncode": 0,
+          "timed_out": false,
+          "wall_seconds": 633.1941831000149,
+          "attempt": 1,
+          "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_052_attempt1\\output"
+        }
+      ],
+      "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_052_attempt1\\output"
+    },
+    {
+      "id": "wp5_053",
+      "phase": "wp5",
+      "index": 53,
+      "seed": 43,
+      "description": "ewc",
+      "status": "worker_succeeded_pending_validation",
+      "attempts": [
+        {
+          "returncode": 0,
+          "timed_out": false,
+          "wall_seconds": 488.2442679000087,
+          "attempt": 1,
+          "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_053_attempt1\\output"
+        }
+      ],
+      "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_053_attempt1\\output"
+    },
+    {
+      "id": "wp5_054",
+      "phase": "wp5",
+      "index": 54,
+      "seed": 43,
+      "description": "freeze",
+      "status": "worker_succeeded_pending_validation",
+      "attempts": [
+        {
+          "returncode": 0,
+          "timed_out": false,
+          "wall_seconds": 320.4306729999371,
+          "attempt": 1,
+          "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_054_attempt1\\output"
+        }
+      ],
+      "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_054_attempt1\\output"
+    },
+    {
+      "id": "wp5_055",
+      "phase": "wp5",
+      "index": 55,
+      "seed": 43,
+      "description": "adapter",
+      "status": "worker_succeeded_pending_validation",
+      "attempts": [
+        {
+          "returncode": 0,
+          "timed_out": false,
+          "wall_seconds": 354.6026787001174,
+          "attempt": 1,
+          "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_055_attempt1\\output"
+        }
+      ],
+      "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_055_attempt1\\output"
+    },
+    {
+      "id": "wp5_056",
+      "phase": "wp5",
+      "index": 56,
+      "seed": 44,
+      "description": "sequential",
+      "status": "worker_succeeded_pending_validation",
+      "attempts": [
+        {
+          "returncode": 0,
+          "timed_out": false,
+          "wall_seconds": 336.2466124999337,
+          "attempt": 1,
+          "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_056_attempt1\\output"
+        }
+      ],
+      "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_056_attempt1\\output"
+    },
+    {
+      "id": "wp5_057",
+      "phase": "wp5",
+      "index": 57,
+      "seed": 44,
+      "description": "replay",
+      "status": "worker_succeeded_pending_validation",
+      "attempts": [
+        {
+          "returncode": 0,
+          "timed_out": false,
+          "wall_seconds": 533.4651973000728,
+          "attempt": 1,
+          "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_057_attempt1\\output"
+        }
+      ],
+      "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_057_attempt1\\output"
+    },
+    {
+      "id": "wp5_058",
+      "phase": "wp5",
+      "index": 58,
+      "seed": 44,
+      "description": "ewc",
+      "status": "worker_succeeded_pending_validation",
+      "attempts": [
+        {
+          "returncode": 0,
+          "timed_out": false,
+          "wall_seconds": 319.69160249992274,
+          "attempt": 1,
+          "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_058_attempt1\\output"
+        }
+      ],
+      "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_058_attempt1\\output"
+    },
+    {
+      "id": "wp5_059",
+      "phase": "wp5",
+      "index": 59,
+      "seed": 44,
+      "description": "freeze",
+      "status": "worker_succeeded_pending_validation",
+      "attempts": [
+        {
+          "returncode": 0,
+          "timed_out": false,
+          "wall_seconds": 320.7501571001485,
+          "attempt": 1,
+          "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_059_attempt1\\output"
+        }
+      ],
+      "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_059_attempt1\\output"
+    },
+    {
+      "id": "wp5_060",
+      "phase": "wp5",
+      "index": 60,
+      "seed": 44,
+      "description": "adapter",
+      "status": "worker_succeeded_pending_validation",
+      "attempts": [
+        {
+          "returncode": 0,
+          "timed_out": false,
+          "wall_seconds": 332.7968921000138,
+          "attempt": 1,
+          "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_060_attempt1\\output"
+        }
+      ],
+      "payload": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_060_attempt1\\output"
+    }
+  ],
+  "phases": {
+    "references": {
+      "status": "completed",
+      "directory": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\references_complete"
+    },
+    "wp4": {
+      "status": "completed",
+      "directory": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp4_complete"
+    },
+    "wp5": {
+      "status": "completed",
+      "directory": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_complete"
+    }
+  },
+  "reports": {
+    "wp4_interpretation": {
+      "status": "completed",
+      "directory": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp4_report"
+    },
+    "wp4_resources": {
+      "status": "completed",
+      "directory": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp4_resources"
+    },
+    "wp4_curves_references": {
+      "status": "completed",
+      "directory": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp4_curves_references"
+    },
+    "wp5_research": {
+      "status": "completed",
+      "directory": "C:\\Users\\KomPhone\\Documents\\CrashWay\\egyetem\\Mester\\GepiTanulas\\Fejlett_Gepi_Tanulo_Modellek_Projekt\\results\\full_research_20270102T004458_936071Z_ec74e99e\\wp5_report"
+    }
+  },
+  "session_wall_seconds": 35975.001517799916,
+  "attempt_worker_wall_seconds": 35939.39290209953
+}

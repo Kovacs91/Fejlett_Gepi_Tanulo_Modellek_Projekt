@@ -1,0 +1,3717 @@
+{
+  "schema_version": 1,
+  "family": "wp123_final_references",
+  "config": {
+    "setting": "task-incremental continual learning, task-specifikus fejek",
+    "backbone": "torchvision resnet18, weights=None",
+    "task_order": [
+      "pathmnist",
+      "dermamnist",
+      "octmnist",
+      "pneumoniamnist",
+      "organamnist"
+    ],
+    "task_classes": {
+      "pathmnist": 9,
+      "dermamnist": 7,
+      "octmnist": 4,
+      "pneumoniamnist": 2,
+      "organamnist": 11
+    },
+    "epochs_per_task": 10,
+    "batch_size": 128,
+    "optimizer": "Adam",
+    "learning_rate": 0.001,
+    "augmentation": "nincs (ToTensor + Normalize(mean=0.5, std=0.5))",
+    "train_drop_last": true,
+    "eval_drop_last": false,
+    "replay": {
+      "buffer_total_size": 2000,
+      "sampling": "class_balanced",
+      "allocation": "fix teljes keret, egyenlő elosztás az eddig látott taskok között"
+    },
+    "ewc": {
+      "lambda": 5000.0,
+      "fisher_batches": 50,
+      "fisher_type": "empirikus diagonális Fisher a valódi címkék log-likelihoodjából",
+      "accumulation": "online: a korábbi taskok Fisher-mátrixát összegezzük"
+    },
+    "adapter": {
+      "module": "1x1 conv residual adapter, zero-init",
+      "insertion": "layer1-layer4 stage-ek után",
+      "backbone_frozen_after_task_index": 1
+    },
+    "joint": {
+      "strategy": "round-robin batching",
+      "steps_per_epoch": "a leghosszabb train loader hossza"
+    },
+    "early_stopping": {
+      "enabled": true,
+      "patience": 3,
+      "min_delta": 0.0
+    }
+  },
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "records": [
+    {
+      "schema_version": 1,
+      "status": "completed",
+      "identity": {
+        "kind": "random_init",
+        "model_family": "multihead",
+        "seed": 42,
+        "tasks": [
+          "pathmnist",
+          "dermamnist",
+          "octmnist",
+          "pneumoniamnist",
+          "organamnist"
+        ],
+        "name": "reference001_random_init_seed42"
+      },
+      "config_sha256": "e74b516d3efcfe2c5c82ea040544bb2942f66f2f0bd434656535b1debc941068",
+      "test_accuracy": {
+        "pathmnist": 4.7632,
+        "dermamnist": 9.1272,
+        "octmnist": 25.0,
+        "pneumoniamnist": 59.2949,
+        "organamnist": 13.9723
+      },
+      "test_samples": {
+        "pathmnist": 7180,
+        "dermamnist": 2005,
+        "octmnist": 1000,
+        "pneumoniamnist": 624,
+        "organamnist": 17778
+      },
+      "history": [],
+      "early_stopping": null,
+      "parameters": {
+        "schema_version": 1,
+        "total_parameters": 11193441,
+        "trainable_parameters": 11193441,
+        "backbone_parameters": 11176512,
+        "head_parameters": 16929,
+        "head_parameters_per_task": {
+          "pathmnist": 4617,
+          "dermamnist": 3591,
+          "octmnist": 2052,
+          "pneumoniamnist": 1026,
+          "organamnist": 5643
+        },
+        "adapter_parameters_total": 0,
+        "adapter_parameters_per_task": {},
+        "seen_task_adapter_parameters": 0,
+        "seen_tasks": [
+          "pathmnist",
+          "dermamnist",
+          "octmnist",
+          "pneumoniamnist",
+          "organamnist"
+        ],
+        "parameter_growth_percent": 0.0,
+        "parameter_tensor_bytes": 44773764,
+        "model_buffer_tensor_bytes": 38560,
+        "note": "All heads/adapters are allocated upfront. Seen-task count is descriptive, not incremental allocation."
+      },
+      "observation": {
+        "measured_run_wall_seconds": 4.057400200050324,
+        "cuda_peak_allocated_bytes": 98287616,
+        "cuda_peak_reserved_bytes": 127926272,
+        "process_lifetime_peak_rss_bytes": 1697873920,
+        "pid": 2372,
+        "note": "Wall time covers fitting, validation and final test; excludes data audit/model creation/checkpoint serialization. RSS is process-lifetime."
+      },
+      "checkpoint_sha256": "5d7a37c2403d8c7e35ec66ac9bb9a26e3720df719d6197666dc6c53b6774d121",
+      "environment_sha256": "5cceeee8bbcbdbc5f97cab3adbf10b1093db98bfb28647476606a2263777e7f0",
+      "data_manifest_sha256": "ce3a6ec093fc4105b6abb1c5cf7331610022280bcd71672b3513d7408eea75c2",
+      "record_sha256": "1dd0b3f2636dd482dfcbfd254049300ec8f781f3b9dcf4c8292b0ca570fc412d",
+      "checkpoint_present": true
+    },
+    {
+      "schema_version": 1,
+      "status": "completed",
+      "identity": {
+        "kind": "random_init",
+        "model_family": "freeze",
+        "seed": 42,
+        "tasks": [
+          "pathmnist",
+          "dermamnist",
+          "octmnist",
+          "pneumoniamnist",
+          "organamnist"
+        ],
+        "name": "reference002_random_init_seed42"
+      },
+      "config_sha256": "e74b516d3efcfe2c5c82ea040544bb2942f66f2f0bd434656535b1debc941068",
+      "test_accuracy": {
+        "pathmnist": 4.7632,
+        "dermamnist": 9.1272,
+        "octmnist": 25.0,
+        "pneumoniamnist": 59.2949,
+        "organamnist": 13.9723
+      },
+      "test_samples": {
+        "pathmnist": 7180,
+        "dermamnist": 2005,
+        "octmnist": 1000,
+        "pneumoniamnist": 624,
+        "organamnist": 17778
+      },
+      "history": [],
+      "early_stopping": null,
+      "parameters": {
+        "schema_version": 1,
+        "total_parameters": 11193441,
+        "trainable_parameters": 11193441,
+        "backbone_parameters": 11176512,
+        "head_parameters": 16929,
+        "head_parameters_per_task": {
+          "pathmnist": 4617,
+          "dermamnist": 3591,
+          "octmnist": 2052,
+          "pneumoniamnist": 1026,
+          "organamnist": 5643
+        },
+        "adapter_parameters_total": 0,
+        "adapter_parameters_per_task": {},
+        "seen_task_adapter_parameters": 0,
+        "seen_tasks": [
+          "pathmnist",
+          "dermamnist",
+          "octmnist",
+          "pneumoniamnist",
+          "organamnist"
+        ],
+        "parameter_growth_percent": 0.0,
+        "parameter_tensor_bytes": 44773764,
+        "model_buffer_tensor_bytes": 38560,
+        "note": "All heads/adapters are allocated upfront. Seen-task count is descriptive, not incremental allocation."
+      },
+      "observation": {
+        "measured_run_wall_seconds": 4.07166610006243,
+        "cuda_peak_allocated_bytes": 98287616,
+        "cuda_peak_reserved_bytes": 127926272,
+        "process_lifetime_peak_rss_bytes": 1677299712,
+        "pid": 2112,
+        "note": "Wall time covers fitting, validation and final test; excludes data audit/model creation/checkpoint serialization. RSS is process-lifetime."
+      },
+      "checkpoint_sha256": "a4cb7ecbf1959eca4886d3f1071d1802bb1ae2b0c938c32406db729ec2173ed9",
+      "environment_sha256": "5cceeee8bbcbdbc5f97cab3adbf10b1093db98bfb28647476606a2263777e7f0",
+      "data_manifest_sha256": "ce3a6ec093fc4105b6abb1c5cf7331610022280bcd71672b3513d7408eea75c2",
+      "record_sha256": "27eab395954fb3d31b1188f423ca48a6fd546470a41e56afc94f69d99995b8b7",
+      "checkpoint_present": true
+    },
+    {
+      "schema_version": 1,
+      "status": "completed",
+      "identity": {
+        "kind": "random_init",
+        "model_family": "adapter",
+        "seed": 42,
+        "tasks": [
+          "pathmnist",
+          "dermamnist",
+          "octmnist",
+          "pneumoniamnist",
+          "organamnist"
+        ],
+        "name": "reference003_random_init_seed42"
+      },
+      "config_sha256": "e74b516d3efcfe2c5c82ea040544bb2942f66f2f0bd434656535b1debc941068",
+      "test_accuracy": {
+        "pathmnist": 4.7632,
+        "dermamnist": 9.1272,
+        "octmnist": 25.0,
+        "pneumoniamnist": 59.2949,
+        "organamnist": 13.9723
+      },
+      "test_samples": {
+        "pathmnist": 7180,
+        "dermamnist": 2005,
+        "octmnist": 1000,
+        "pneumoniamnist": 624,
+        "organamnist": 17778
+      },
+      "history": [],
+      "early_stopping": null,
+      "parameters": {
+        "schema_version": 1,
+        "total_parameters": 12934241,
+        "trainable_parameters": 12934241,
+        "backbone_parameters": 11176512,
+        "head_parameters": 16929,
+        "head_parameters_per_task": {
+          "pathmnist": 4617,
+          "dermamnist": 3591,
+          "octmnist": 2052,
+          "pneumoniamnist": 1026,
+          "organamnist": 5643
+        },
+        "adapter_parameters_total": 1740800,
+        "adapter_parameters_per_task": {
+          "pathmnist": 348160,
+          "dermamnist": 348160,
+          "octmnist": 348160,
+          "pneumoniamnist": 348160,
+          "organamnist": 348160
+        },
+        "seen_task_adapter_parameters": 1740800,
+        "seen_tasks": [
+          "pathmnist",
+          "dermamnist",
+          "octmnist",
+          "pneumoniamnist",
+          "organamnist"
+        ],
+        "parameter_growth_percent": 15.57552123596342,
+        "parameter_tensor_bytes": 51736964,
+        "model_buffer_tensor_bytes": 38560,
+        "note": "All heads/adapters are allocated upfront. Seen-task count is descriptive, not incremental allocation."
+      },
+      "observation": {
+        "measured_run_wall_seconds": 4.006290700053796,
+        "cuda_peak_allocated_bytes": 105250816,
+        "cuda_peak_reserved_bytes": 134217728,
+        "process_lifetime_peak_rss_bytes": 1679204352,
+        "pid": 33000,
+        "note": "Wall time covers fitting, validation and final test; excludes data audit/model creation/checkpoint serialization. RSS is process-lifetime."
+      },
+      "checkpoint_sha256": "490269a9ec7a0952eb348760fbeabbbf922c0505efcd7d6b81a56eca6b11293c",
+      "environment_sha256": "5cceeee8bbcbdbc5f97cab3adbf10b1093db98bfb28647476606a2263777e7f0",
+      "data_manifest_sha256": "ce3a6ec093fc4105b6abb1c5cf7331610022280bcd71672b3513d7408eea75c2",
+      "record_sha256": "00b8f29e365b0680eb5e7551ad2630a40022bd6304619be93c0dac74b1581183",
+      "checkpoint_present": true
+    },
+    {
+      "schema_version": 1,
+      "status": "completed",
+      "identity": {
+        "kind": "single",
+        "model_family": "multihead",
+        "seed": 42,
+        "tasks": [
+          "pathmnist"
+        ],
+        "name": "reference004_single_seed42"
+      },
+      "config_sha256": "e74b516d3efcfe2c5c82ea040544bb2942f66f2f0bd434656535b1debc941068",
+      "test_accuracy": {
+        "pathmnist": 72.3955
+      },
+      "test_samples": {
+        "pathmnist": 7180
+      },
+      "history": [
+        {
+          "epoch": 1,
+          "optimizer_steps": 703,
+          "validation_loss": 0.6974,
+          "validation_per_task": {
+            "pathmnist": {
+              "loss": 0.6974,
+              "accuracy": 74.0804
+            }
+          }
+        },
+        {
+          "epoch": 2,
+          "optimizer_steps": 703,
+          "validation_loss": 0.9531,
+          "validation_per_task": {
+            "pathmnist": {
+              "loss": 0.9531,
+              "accuracy": 71.3115
+            }
+          }
+        },
+        {
+          "epoch": 3,
+          "optimizer_steps": 703,
+          "validation_loss": 1.2554,
+          "validation_per_task": {
+            "pathmnist": {
+              "loss": 1.2554,
+              "accuracy": 66.1335
+            }
+          }
+        },
+        {
+          "epoch": 4,
+          "optimizer_steps": 703,
+          "validation_loss": 0.9773,
+          "validation_per_task": {
+            "pathmnist": {
+              "loss": 0.9773,
+              "accuracy": 74.3603
+            }
+          }
+        }
+      ],
+      "early_stopping": {
+        "criterion": "validation_loss",
+        "mode": "min",
+        "patience": 3,
+        "min_delta": 0.0,
+        "epochs_run": 4,
+        "best_epoch": 1,
+        "best_validation_loss": 0.6974,
+        "stop_reason": "patience",
+        "restored_best_state": true
+      },
+      "parameters": {
+        "schema_version": 1,
+        "total_parameters": 11193441,
+        "trainable_parameters": 11193441,
+        "backbone_parameters": 11176512,
+        "head_parameters": 16929,
+        "head_parameters_per_task": {
+          "pathmnist": 4617,
+          "dermamnist": 3591,
+          "octmnist": 2052,
+          "pneumoniamnist": 1026,
+          "organamnist": 5643
+        },
+        "adapter_parameters_total": 0,
+        "adapter_parameters_per_task": {},
+        "seen_task_adapter_parameters": 0,
+        "seen_tasks": [
+          "pathmnist"
+        ],
+        "parameter_growth_percent": 0.0,
+        "parameter_tensor_bytes": 44773764,
+        "model_buffer_tensor_bytes": 38560,
+        "note": "All heads/adapters are allocated upfront. Seen-task count is descriptive, not incremental allocation."
+      },
+      "observation": {
+        "measured_run_wall_seconds": 71.61305309995078,
+        "cuda_peak_allocated_bytes": 308345856,
+        "cuda_peak_reserved_bytes": 327155712,
+        "process_lifetime_peak_rss_bytes": 1859276800,
+        "pid": 24672,
+        "note": "Wall time covers fitting, validation and final test; excludes data audit/model creation/checkpoint serialization. RSS is process-lifetime."
+      },
+      "checkpoint_sha256": "4ab6a6407e4f5a655491966bb84ab06131535a20b94110a3acedefde7bef9d82",
+      "environment_sha256": "5cceeee8bbcbdbc5f97cab3adbf10b1093db98bfb28647476606a2263777e7f0",
+      "data_manifest_sha256": "ce3a6ec093fc4105b6abb1c5cf7331610022280bcd71672b3513d7408eea75c2",
+      "record_sha256": "f672bb97884111ad1afeea281aeed93def24694f41384f8789fc7c16ac2e2c93",
+      "checkpoint_present": true
+    },
+    {
+      "schema_version": 1,
+      "status": "completed",
+      "identity": {
+        "kind": "single",
+        "model_family": "multihead",
+        "seed": 42,
+        "tasks": [
+          "dermamnist"
+        ],
+        "name": "reference005_single_seed42"
+      },
+      "config_sha256": "e74b516d3efcfe2c5c82ea040544bb2942f66f2f0bd434656535b1debc941068",
+      "test_accuracy": {
+        "dermamnist": 74.1646
+      },
+      "test_samples": {
+        "dermamnist": 2005
+      },
+      "history": [
+        {
+          "epoch": 1,
+          "optimizer_steps": 54,
+          "validation_loss": 0.8327,
+          "validation_per_task": {
+            "dermamnist": {
+              "loss": 0.8327,
+              "accuracy": 70.1894
+            }
+          }
+        },
+        {
+          "epoch": 2,
+          "optimizer_steps": 54,
+          "validation_loss": 0.7213,
+          "validation_per_task": {
+            "dermamnist": {
+              "loss": 0.7213,
+              "accuracy": 73.4796
+            }
+          }
+        },
+        {
+          "epoch": 3,
+          "optimizer_steps": 54,
+          "validation_loss": 0.7543,
+          "validation_per_task": {
+            "dermamnist": {
+              "loss": 0.7543,
+              "accuracy": 73.7787
+            }
+          }
+        },
+        {
+          "epoch": 4,
+          "optimizer_steps": 54,
+          "validation_loss": 0.7714,
+          "validation_per_task": {
+            "dermamnist": {
+              "loss": 0.7714,
+              "accuracy": 71.3858
+            }
+          }
+        },
+        {
+          "epoch": 5,
+          "optimizer_steps": 54,
+          "validation_loss": 0.7194,
+          "validation_per_task": {
+            "dermamnist": {
+              "loss": 0.7194,
+              "accuracy": 74.3769
+            }
+          }
+        },
+        {
+          "epoch": 6,
+          "optimizer_steps": 54,
+          "validation_loss": 0.7433,
+          "validation_per_task": {
+            "dermamnist": {
+              "loss": 0.7433,
+              "accuracy": 71.984
+            }
+          }
+        },
+        {
+          "epoch": 7,
+          "optimizer_steps": 54,
+          "validation_loss": 0.7644,
+          "validation_per_task": {
+            "dermamnist": {
+              "loss": 0.7644,
+              "accuracy": 75.2742
+            }
+          }
+        },
+        {
+          "epoch": 8,
+          "optimizer_steps": 54,
+          "validation_loss": 0.7509,
+          "validation_per_task": {
+            "dermamnist": {
+              "loss": 0.7509,
+              "accuracy": 74.8754
+            }
+          }
+        }
+      ],
+      "early_stopping": {
+        "criterion": "validation_loss",
+        "mode": "min",
+        "patience": 3,
+        "min_delta": 0.0,
+        "epochs_run": 8,
+        "best_epoch": 5,
+        "best_validation_loss": 0.7194,
+        "stop_reason": "patience",
+        "restored_best_state": true
+      },
+      "parameters": {
+        "schema_version": 1,
+        "total_parameters": 11193441,
+        "trainable_parameters": 11193441,
+        "backbone_parameters": 11176512,
+        "head_parameters": 16929,
+        "head_parameters_per_task": {
+          "pathmnist": 4617,
+          "dermamnist": 3591,
+          "octmnist": 2052,
+          "pneumoniamnist": 1026,
+          "organamnist": 5643
+        },
+        "adapter_parameters_total": 0,
+        "adapter_parameters_per_task": {},
+        "seen_task_adapter_parameters": 0,
+        "seen_tasks": [
+          "dermamnist"
+        ],
+        "parameter_growth_percent": 0.0,
+        "parameter_tensor_bytes": 44773764,
+        "model_buffer_tensor_bytes": 38560,
+        "note": "All heads/adapters are allocated upfront. Seen-task count is descriptive, not incremental allocation."
+      },
+      "observation": {
+        "measured_run_wall_seconds": 11.577884600032121,
+        "cuda_peak_allocated_bytes": 308333568,
+        "cuda_peak_reserved_bytes": 327155712,
+        "process_lifetime_peak_rss_bytes": 1677029376,
+        "pid": 18664,
+        "note": "Wall time covers fitting, validation and final test; excludes data audit/model creation/checkpoint serialization. RSS is process-lifetime."
+      },
+      "checkpoint_sha256": "77d7a9cedae205a7a5e29db6b7e74e9a8f7140005dc100a99c8da2d893029b28",
+      "environment_sha256": "5cceeee8bbcbdbc5f97cab3adbf10b1093db98bfb28647476606a2263777e7f0",
+      "data_manifest_sha256": "ce3a6ec093fc4105b6abb1c5cf7331610022280bcd71672b3513d7408eea75c2",
+      "record_sha256": "2e1592ec479fb04a5a6e9569993c3bbd0a10df9a88fd125c1ca0399ce1446708",
+      "checkpoint_present": true
+    },
+    {
+      "schema_version": 1,
+      "status": "completed",
+      "identity": {
+        "kind": "single",
+        "model_family": "multihead",
+        "seed": 42,
+        "tasks": [
+          "octmnist"
+        ],
+        "name": "reference006_single_seed42"
+      },
+      "config_sha256": "e74b516d3efcfe2c5c82ea040544bb2942f66f2f0bd434656535b1debc941068",
+      "test_accuracy": {
+        "octmnist": 74.7
+      },
+      "test_samples": {
+        "octmnist": 1000
+      },
+      "history": [
+        {
+          "epoch": 1,
+          "optimizer_steps": 761,
+          "validation_loss": 0.4236,
+          "validation_per_task": {
+            "octmnist": {
+              "loss": 0.4236,
+              "accuracy": 85.4967
+            }
+          }
+        },
+        {
+          "epoch": 2,
+          "optimizer_steps": 761,
+          "validation_loss": 0.6416,
+          "validation_per_task": {
+            "octmnist": {
+              "loss": 0.6416,
+              "accuracy": 75.8955
+            }
+          }
+        },
+        {
+          "epoch": 3,
+          "optimizer_steps": 761,
+          "validation_loss": 0.4671,
+          "validation_per_task": {
+            "octmnist": {
+              "loss": 0.4671,
+              "accuracy": 82.7086
+            }
+          }
+        },
+        {
+          "epoch": 4,
+          "optimizer_steps": 761,
+          "validation_loss": 0.3856,
+          "validation_per_task": {
+            "octmnist": {
+              "loss": 0.3856,
+              "accuracy": 86.4937
+            }
+          }
+        },
+        {
+          "epoch": 5,
+          "optimizer_steps": 761,
+          "validation_loss": 0.4481,
+          "validation_per_task": {
+            "octmnist": {
+              "loss": 0.4481,
+              "accuracy": 84.3242
+            }
+          }
+        },
+        {
+          "epoch": 6,
+          "optimizer_steps": 761,
+          "validation_loss": 0.5083,
+          "validation_per_task": {
+            "octmnist": {
+              "loss": 0.5083,
+              "accuracy": 84.2042
+            }
+          }
+        },
+        {
+          "epoch": 7,
+          "optimizer_steps": 761,
+          "validation_loss": 0.319,
+          "validation_per_task": {
+            "octmnist": {
+              "loss": 0.319,
+              "accuracy": 89.3741
+            }
+          }
+        },
+        {
+          "epoch": 8,
+          "optimizer_steps": 761,
+          "validation_loss": 0.4828,
+          "validation_per_task": {
+            "octmnist": {
+              "loss": 0.4828,
+              "accuracy": 82.3486
+            }
+          }
+        },
+        {
+          "epoch": 9,
+          "optimizer_steps": 761,
+          "validation_loss": 0.6301,
+          "validation_per_task": {
+            "octmnist": {
+              "loss": 0.6301,
+              "accuracy": 81.1208
+            }
+          }
+        },
+        {
+          "epoch": 10,
+          "optimizer_steps": 761,
+          "validation_loss": 0.327,
+          "validation_per_task": {
+            "octmnist": {
+              "loss": 0.327,
+              "accuracy": 89.7064
+            }
+          }
+        }
+      ],
+      "early_stopping": {
+        "criterion": "validation_loss",
+        "mode": "min",
+        "patience": 3,
+        "min_delta": 0.0,
+        "epochs_run": 10,
+        "best_epoch": 7,
+        "best_validation_loss": 0.319,
+        "stop_reason": "patience",
+        "restored_best_state": true
+      },
+      "parameters": {
+        "schema_version": 1,
+        "total_parameters": 11193441,
+        "trainable_parameters": 11193441,
+        "backbone_parameters": 11176512,
+        "head_parameters": 16929,
+        "head_parameters_per_task": {
+          "pathmnist": 4617,
+          "dermamnist": 3591,
+          "octmnist": 2052,
+          "pneumoniamnist": 1026,
+          "organamnist": 5643
+        },
+        "adapter_parameters_total": 0,
+        "adapter_parameters_per_task": {},
+        "seen_task_adapter_parameters": 0,
+        "seen_tasks": [
+          "octmnist"
+        ],
+        "parameter_growth_percent": 0.0,
+        "parameter_tensor_bytes": 44773764,
+        "model_buffer_tensor_bytes": 38560,
+        "note": "All heads/adapters are allocated upfront. Seen-task count is descriptive, not incremental allocation."
+      },
+      "observation": {
+        "measured_run_wall_seconds": 186.37218429986387,
+        "cuda_peak_allocated_bytes": 308315136,
+        "cuda_peak_reserved_bytes": 327155712,
+        "process_lifetime_peak_rss_bytes": 1743237120,
+        "pid": 11568,
+        "note": "Wall time covers fitting, validation and final test; excludes data audit/model creation/checkpoint serialization. RSS is process-lifetime."
+      },
+      "checkpoint_sha256": "fdcc2e2bdce38ac605f9074f6d9cb0885e1daeb47dfb703e0dc8c699c21c2e48",
+      "environment_sha256": "5cceeee8bbcbdbc5f97cab3adbf10b1093db98bfb28647476606a2263777e7f0",
+      "data_manifest_sha256": "ce3a6ec093fc4105b6abb1c5cf7331610022280bcd71672b3513d7408eea75c2",
+      "record_sha256": "ba943c0d064d3b25ad37ab969f06ce7fd6b37835be6e21df2fd9493dd4bcef1f",
+      "checkpoint_present": true
+    },
+    {
+      "schema_version": 1,
+      "status": "completed",
+      "identity": {
+        "kind": "single",
+        "model_family": "multihead",
+        "seed": 42,
+        "tasks": [
+          "pneumoniamnist"
+        ],
+        "name": "reference007_single_seed42"
+      },
+      "config_sha256": "e74b516d3efcfe2c5c82ea040544bb2942f66f2f0bd434656535b1debc941068",
+      "test_accuracy": {
+        "pneumoniamnist": 85.8974
+      },
+      "test_samples": {
+        "pneumoniamnist": 624
+      },
+      "history": [
+        {
+          "epoch": 1,
+          "optimizer_steps": 36,
+          "validation_loss": 0.8766,
+          "validation_per_task": {
+            "pneumoniamnist": {
+              "loss": 0.8766,
+              "accuracy": 81.1069
+            }
+          }
+        },
+        {
+          "epoch": 2,
+          "optimizer_steps": 36,
+          "validation_loss": 0.127,
+          "validation_per_task": {
+            "pneumoniamnist": {
+              "loss": 0.127,
+              "accuracy": 96.1832
+            }
+          }
+        },
+        {
+          "epoch": 3,
+          "optimizer_steps": 36,
+          "validation_loss": 0.0808,
+          "validation_per_task": {
+            "pneumoniamnist": {
+              "loss": 0.0808,
+              "accuracy": 96.9466
+            }
+          }
+        },
+        {
+          "epoch": 4,
+          "optimizer_steps": 36,
+          "validation_loss": 0.1072,
+          "validation_per_task": {
+            "pneumoniamnist": {
+              "loss": 0.1072,
+              "accuracy": 96.374
+            }
+          }
+        },
+        {
+          "epoch": 5,
+          "optimizer_steps": 36,
+          "validation_loss": 0.0819,
+          "validation_per_task": {
+            "pneumoniamnist": {
+              "loss": 0.0819,
+              "accuracy": 96.5649
+            }
+          }
+        },
+        {
+          "epoch": 6,
+          "optimizer_steps": 36,
+          "validation_loss": 0.107,
+          "validation_per_task": {
+            "pneumoniamnist": {
+              "loss": 0.107,
+              "accuracy": 96.9466
+            }
+          }
+        }
+      ],
+      "early_stopping": {
+        "criterion": "validation_loss",
+        "mode": "min",
+        "patience": 3,
+        "min_delta": 0.0,
+        "epochs_run": 6,
+        "best_epoch": 3,
+        "best_validation_loss": 0.0808,
+        "stop_reason": "patience",
+        "restored_best_state": true
+      },
+      "parameters": {
+        "schema_version": 1,
+        "total_parameters": 11193441,
+        "trainable_parameters": 11193441,
+        "backbone_parameters": 11176512,
+        "head_parameters": 16929,
+        "head_parameters_per_task": {
+          "pathmnist": 4617,
+          "dermamnist": 3591,
+          "octmnist": 2052,
+          "pneumoniamnist": 1026,
+          "organamnist": 5643
+        },
+        "adapter_parameters_total": 0,
+        "adapter_parameters_per_task": {},
+        "seen_task_adapter_parameters": 0,
+        "seen_tasks": [
+          "pneumoniamnist"
+        ],
+        "parameter_growth_percent": 0.0,
+        "parameter_tensor_bytes": 44773764,
+        "model_buffer_tensor_bytes": 38560,
+        "note": "All heads/adapters are allocated upfront. Seen-task count is descriptive, not incremental allocation."
+      },
+      "observation": {
+        "measured_run_wall_seconds": 6.100550499977544,
+        "cuda_peak_allocated_bytes": 308302848,
+        "cuda_peak_reserved_bytes": 327155712,
+        "process_lifetime_peak_rss_bytes": 1663746048,
+        "pid": 2084,
+        "note": "Wall time covers fitting, validation and final test; excludes data audit/model creation/checkpoint serialization. RSS is process-lifetime."
+      },
+      "checkpoint_sha256": "3eaea7739e8f76d0fe314848af874a15aec17090f072b25291ecc1206890f5ed",
+      "environment_sha256": "5cceeee8bbcbdbc5f97cab3adbf10b1093db98bfb28647476606a2263777e7f0",
+      "data_manifest_sha256": "ce3a6ec093fc4105b6abb1c5cf7331610022280bcd71672b3513d7408eea75c2",
+      "record_sha256": "553668411f6a20201963467e72531f0b9b827eb54585cdd42c46ee347d3832fb",
+      "checkpoint_present": true
+    },
+    {
+      "schema_version": 1,
+      "status": "completed",
+      "identity": {
+        "kind": "single",
+        "model_family": "multihead",
+        "seed": 42,
+        "tasks": [
+          "organamnist"
+        ],
+        "name": "reference008_single_seed42"
+      },
+      "config_sha256": "e74b516d3efcfe2c5c82ea040544bb2942f66f2f0bd434656535b1debc941068",
+      "test_accuracy": {
+        "organamnist": 87.732
+      },
+      "test_samples": {
+        "organamnist": 17778
+      },
+      "history": [
+        {
+          "epoch": 1,
+          "optimizer_steps": 270,
+          "validation_loss": 0.1739,
+          "validation_per_task": {
+            "organamnist": {
+              "loss": 0.1739,
+              "accuracy": 95.1471
+            }
+          }
+        },
+        {
+          "epoch": 2,
+          "optimizer_steps": 270,
+          "validation_loss": 0.2121,
+          "validation_per_task": {
+            "organamnist": {
+              "loss": 0.2121,
+              "accuracy": 94.9777
+            }
+          }
+        },
+        {
+          "epoch": 3,
+          "optimizer_steps": 270,
+          "validation_loss": 0.1616,
+          "validation_per_task": {
+            "organamnist": {
+              "loss": 0.1616,
+              "accuracy": 96.1947
+            }
+          }
+        },
+        {
+          "epoch": 4,
+          "optimizer_steps": 270,
+          "validation_loss": 0.1869,
+          "validation_per_task": {
+            "organamnist": {
+              "loss": 0.1869,
+              "accuracy": 95.9174
+            }
+          }
+        },
+        {
+          "epoch": 5,
+          "optimizer_steps": 270,
+          "validation_loss": 0.2338,
+          "validation_per_task": {
+            "organamnist": {
+              "loss": 0.2338,
+              "accuracy": 94.6849
+            }
+          }
+        },
+        {
+          "epoch": 6,
+          "optimizer_steps": 270,
+          "validation_loss": 0.2105,
+          "validation_per_task": {
+            "organamnist": {
+              "loss": 0.2105,
+              "accuracy": 94.9314
+            }
+          }
+        }
+      ],
+      "early_stopping": {
+        "criterion": "validation_loss",
+        "mode": "min",
+        "patience": 3,
+        "min_delta": 0.0,
+        "epochs_run": 6,
+        "best_epoch": 3,
+        "best_validation_loss": 0.1616,
+        "stop_reason": "patience",
+        "restored_best_state": true
+      },
+      "parameters": {
+        "schema_version": 1,
+        "total_parameters": 11193441,
+        "trainable_parameters": 11193441,
+        "backbone_parameters": 11176512,
+        "head_parameters": 16929,
+        "head_parameters_per_task": {
+          "pathmnist": 4617,
+          "dermamnist": 3591,
+          "octmnist": 2052,
+          "pneumoniamnist": 1026,
+          "organamnist": 5643
+        },
+        "adapter_parameters_total": 0,
+        "adapter_parameters_per_task": {},
+        "seen_task_adapter_parameters": 0,
+        "seen_tasks": [
+          "organamnist"
+        ],
+        "parameter_growth_percent": 0.0,
+        "parameter_tensor_bytes": 44773764,
+        "model_buffer_tensor_bytes": 38560,
+        "note": "All heads/adapters are allocated upfront. Seen-task count is descriptive, not incremental allocation."
+      },
+      "observation": {
+        "measured_run_wall_seconds": 45.55003740009852,
+        "cuda_peak_allocated_bytes": 308358144,
+        "cuda_peak_reserved_bytes": 327155712,
+        "process_lifetime_peak_rss_bytes": 1691381760,
+        "pid": 32172,
+        "note": "Wall time covers fitting, validation and final test; excludes data audit/model creation/checkpoint serialization. RSS is process-lifetime."
+      },
+      "checkpoint_sha256": "c7a9e87d94916ff7f7edf005cf1027194db8207b0a3c335602e6682ea200c8b0",
+      "environment_sha256": "5cceeee8bbcbdbc5f97cab3adbf10b1093db98bfb28647476606a2263777e7f0",
+      "data_manifest_sha256": "ce3a6ec093fc4105b6abb1c5cf7331610022280bcd71672b3513d7408eea75c2",
+      "record_sha256": "01c23aa3b05df3bb19b92b033d2f7ed7425669f44e949a08576d7f4ba2aadef0",
+      "checkpoint_present": true
+    },
+    {
+      "schema_version": 1,
+      "status": "completed",
+      "identity": {
+        "kind": "joint",
+        "model_family": "multihead",
+        "seed": 42,
+        "tasks": [
+          "pathmnist",
+          "dermamnist",
+          "octmnist",
+          "pneumoniamnist",
+          "organamnist"
+        ],
+        "name": "reference009_joint_seed42"
+      },
+      "config_sha256": "e74b516d3efcfe2c5c82ea040544bb2942f66f2f0bd434656535b1debc941068",
+      "test_accuracy": {
+        "pathmnist": 10.6128,
+        "dermamnist": 67.0823,
+        "octmnist": 26.2,
+        "pneumoniamnist": 71.7949,
+        "organamnist": 62.6111
+      },
+      "test_samples": {
+        "pathmnist": 7180,
+        "dermamnist": 2005,
+        "octmnist": 1000,
+        "pneumoniamnist": 624,
+        "organamnist": 17778
+      },
+      "history": [
+        {
+          "epoch": 1,
+          "optimizer_steps": 761,
+          "validation_loss": 3.0163200000000003,
+          "validation_per_task": {
+            "pathmnist": {
+              "loss": 9.3084,
+              "accuracy": 15.5038
+            },
+            "dermamnist": {
+              "loss": 2.9077,
+              "accuracy": 66.7996
+            },
+            "octmnist": {
+              "loss": 1.8163,
+              "accuracy": 47.7013
+            },
+            "pneumoniamnist": {
+              "loss": 0.2963,
+              "accuracy": 88.7405
+            },
+            "organamnist": {
+              "loss": 0.7529,
+              "accuracy": 78.0773
+            }
+          }
+        },
+        {
+          "epoch": 2,
+          "optimizer_steps": 761,
+          "validation_loss": 4.0587800000000005,
+          "validation_per_task": {
+            "pathmnist": {
+              "loss": 12.3771,
+              "accuracy": 17.1132
+            },
+            "dermamnist": {
+              "loss": 4.2572,
+              "accuracy": 66.999
+            },
+            "octmnist": {
+              "loss": 1.8996,
+              "accuracy": 47.9505
+            },
+            "pneumoniamnist": {
+              "loss": 0.511,
+              "accuracy": 87.4046
+            },
+            "organamnist": {
+              "loss": 1.249,
+              "accuracy": 72.5312
+            }
+          }
+        },
+        {
+          "epoch": 3,
+          "optimizer_steps": 761,
+          "validation_loss": 4.89116,
+          "validation_per_task": {
+            "pathmnist": {
+              "loss": 15.1203,
+              "accuracy": 16.3235
+            },
+            "dermamnist": {
+              "loss": 5.6468,
+              "accuracy": 66.999
+            },
+            "octmnist": {
+              "loss": 2.1135,
+              "accuracy": 47.8582
+            },
+            "pneumoniamnist": {
+              "loss": 0.3723,
+              "accuracy": 90.8397
+            },
+            "organamnist": {
+              "loss": 1.2029,
+              "accuracy": 75.3659
+            }
+          }
+        },
+        {
+          "epoch": 4,
+          "optimizer_steps": 761,
+          "validation_loss": 5.4412,
+          "validation_per_task": {
+            "pathmnist": {
+              "loss": 17.5571,
+              "accuracy": 16.5034
+            },
+            "dermamnist": {
+              "loss": 5.8146,
+              "accuracy": 67.1984
+            },
+            "octmnist": {
+              "loss": 2.0462,
+              "accuracy": 47.7659
+            },
+            "pneumoniamnist": {
+              "loss": 0.9102,
+              "accuracy": 85.3053
+            },
+            "organamnist": {
+              "loss": 0.8779,
+              "accuracy": 80.5577
+            }
+          }
+        }
+      ],
+      "early_stopping": {
+        "criterion": "validation_loss",
+        "mode": "min",
+        "patience": 3,
+        "min_delta": 0.0,
+        "epochs_run": 4,
+        "best_epoch": 1,
+        "best_validation_loss": 3.0163200000000003,
+        "stop_reason": "patience",
+        "restored_best_state": true
+      },
+      "parameters": {
+        "schema_version": 1,
+        "total_parameters": 11193441,
+        "trainable_parameters": 11193441,
+        "backbone_parameters": 11176512,
+        "head_parameters": 16929,
+        "head_parameters_per_task": {
+          "pathmnist": 4617,
+          "dermamnist": 3591,
+          "octmnist": 2052,
+          "pneumoniamnist": 1026,
+          "organamnist": 5643
+        },
+        "adapter_parameters_total": 0,
+        "adapter_parameters_per_task": {},
+        "seen_task_adapter_parameters": 0,
+        "seen_tasks": [
+          "pathmnist",
+          "dermamnist",
+          "octmnist",
+          "pneumoniamnist",
+          "organamnist"
+        ],
+        "parameter_growth_percent": 0.0,
+        "parameter_tensor_bytes": 44773764,
+        "model_buffer_tensor_bytes": 38560,
+        "note": "All heads/adapters are allocated upfront. Seen-task count is descriptive, not incremental allocation."
+      },
+      "observation": {
+        "measured_run_wall_seconds": 456.2602275998797,
+        "cuda_peak_allocated_bytes": 505700352,
+        "cuda_peak_reserved_bytes": 517996544,
+        "process_lifetime_peak_rss_bytes": 2027122688,
+        "pid": 34340,
+        "note": "Wall time covers fitting, validation and final test; excludes data audit/model creation/checkpoint serialization. RSS is process-lifetime."
+      },
+      "checkpoint_sha256": "b4376b926c558db018e02b4a221ff4fbf21c11be305f1ed269731a2eccde61dc",
+      "environment_sha256": "5cceeee8bbcbdbc5f97cab3adbf10b1093db98bfb28647476606a2263777e7f0",
+      "data_manifest_sha256": "ce3a6ec093fc4105b6abb1c5cf7331610022280bcd71672b3513d7408eea75c2",
+      "record_sha256": "7ee20981df00b973a92aba1b2a8d85d12301a71055e7f3f8278a97cc861f5f19",
+      "checkpoint_present": true
+    },
+    {
+      "schema_version": 1,
+      "status": "completed",
+      "identity": {
+        "kind": "random_init",
+        "model_family": "multihead",
+        "seed": 43,
+        "tasks": [
+          "pathmnist",
+          "dermamnist",
+          "octmnist",
+          "pneumoniamnist",
+          "organamnist"
+        ],
+        "name": "reference010_random_init_seed43"
+      },
+      "config_sha256": "e74b516d3efcfe2c5c82ea040544bb2942f66f2f0bd434656535b1debc941068",
+      "test_accuracy": {
+        "pathmnist": 7.6462,
+        "dermamnist": 39.601,
+        "octmnist": 24.9,
+        "pneumoniamnist": 62.5,
+        "organamnist": 5.0006
+      },
+      "test_samples": {
+        "pathmnist": 7180,
+        "dermamnist": 2005,
+        "octmnist": 1000,
+        "pneumoniamnist": 624,
+        "organamnist": 17778
+      },
+      "history": [],
+      "early_stopping": null,
+      "parameters": {
+        "schema_version": 1,
+        "total_parameters": 11193441,
+        "trainable_parameters": 11193441,
+        "backbone_parameters": 11176512,
+        "head_parameters": 16929,
+        "head_parameters_per_task": {
+          "pathmnist": 4617,
+          "dermamnist": 3591,
+          "octmnist": 2052,
+          "pneumoniamnist": 1026,
+          "organamnist": 5643
+        },
+        "adapter_parameters_total": 0,
+        "adapter_parameters_per_task": {},
+        "seen_task_adapter_parameters": 0,
+        "seen_tasks": [
+          "pathmnist",
+          "dermamnist",
+          "octmnist",
+          "pneumoniamnist",
+          "organamnist"
+        ],
+        "parameter_growth_percent": 0.0,
+        "parameter_tensor_bytes": 44773764,
+        "model_buffer_tensor_bytes": 38560,
+        "note": "All heads/adapters are allocated upfront. Seen-task count is descriptive, not incremental allocation."
+      },
+      "observation": {
+        "measured_run_wall_seconds": 4.155609699897468,
+        "cuda_peak_allocated_bytes": 98287616,
+        "cuda_peak_reserved_bytes": 127926272,
+        "process_lifetime_peak_rss_bytes": 1675005952,
+        "pid": 31480,
+        "note": "Wall time covers fitting, validation and final test; excludes data audit/model creation/checkpoint serialization. RSS is process-lifetime."
+      },
+      "checkpoint_sha256": "c156ead94c23e57a2dfc958edf7bc2a67f6b120c6d27a99bd572f872652a9e13",
+      "environment_sha256": "5cceeee8bbcbdbc5f97cab3adbf10b1093db98bfb28647476606a2263777e7f0",
+      "data_manifest_sha256": "ce3a6ec093fc4105b6abb1c5cf7331610022280bcd71672b3513d7408eea75c2",
+      "record_sha256": "29f1e4febd8a3238966f74fb9555f497831511e441bc97da68cd5125b6555909",
+      "checkpoint_present": true
+    },
+    {
+      "schema_version": 1,
+      "status": "completed",
+      "identity": {
+        "kind": "random_init",
+        "model_family": "freeze",
+        "seed": 43,
+        "tasks": [
+          "pathmnist",
+          "dermamnist",
+          "octmnist",
+          "pneumoniamnist",
+          "organamnist"
+        ],
+        "name": "reference011_random_init_seed43"
+      },
+      "config_sha256": "e74b516d3efcfe2c5c82ea040544bb2942f66f2f0bd434656535b1debc941068",
+      "test_accuracy": {
+        "pathmnist": 7.6462,
+        "dermamnist": 39.601,
+        "octmnist": 24.9,
+        "pneumoniamnist": 62.5,
+        "organamnist": 5.0006
+      },
+      "test_samples": {
+        "pathmnist": 7180,
+        "dermamnist": 2005,
+        "octmnist": 1000,
+        "pneumoniamnist": 624,
+        "organamnist": 17778
+      },
+      "history": [],
+      "early_stopping": null,
+      "parameters": {
+        "schema_version": 1,
+        "total_parameters": 11193441,
+        "trainable_parameters": 11193441,
+        "backbone_parameters": 11176512,
+        "head_parameters": 16929,
+        "head_parameters_per_task": {
+          "pathmnist": 4617,
+          "dermamnist": 3591,
+          "octmnist": 2052,
+          "pneumoniamnist": 1026,
+          "organamnist": 5643
+        },
+        "adapter_parameters_total": 0,
+        "adapter_parameters_per_task": {},
+        "seen_task_adapter_parameters": 0,
+        "seen_tasks": [
+          "pathmnist",
+          "dermamnist",
+          "octmnist",
+          "pneumoniamnist",
+          "organamnist"
+        ],
+        "parameter_growth_percent": 0.0,
+        "parameter_tensor_bytes": 44773764,
+        "model_buffer_tensor_bytes": 38560,
+        "note": "All heads/adapters are allocated upfront. Seen-task count is descriptive, not incremental allocation."
+      },
+      "observation": {
+        "measured_run_wall_seconds": 3.955888799857348,
+        "cuda_peak_allocated_bytes": 98287616,
+        "cuda_peak_reserved_bytes": 127926272,
+        "process_lifetime_peak_rss_bytes": 1675149312,
+        "pid": 20512,
+        "note": "Wall time covers fitting, validation and final test; excludes data audit/model creation/checkpoint serialization. RSS is process-lifetime."
+      },
+      "checkpoint_sha256": "945a32699aee4e17b4027ccc557a59cce91124384407de0d5dc17c076ba7c5ff",
+      "environment_sha256": "5cceeee8bbcbdbc5f97cab3adbf10b1093db98bfb28647476606a2263777e7f0",
+      "data_manifest_sha256": "ce3a6ec093fc4105b6abb1c5cf7331610022280bcd71672b3513d7408eea75c2",
+      "record_sha256": "0473597592353c13c3c12ecb0ba9b7eeaccde04846a572649dcde602bf8a020f",
+      "checkpoint_present": true
+    },
+    {
+      "schema_version": 1,
+      "status": "completed",
+      "identity": {
+        "kind": "random_init",
+        "model_family": "adapter",
+        "seed": 43,
+        "tasks": [
+          "pathmnist",
+          "dermamnist",
+          "octmnist",
+          "pneumoniamnist",
+          "organamnist"
+        ],
+        "name": "reference012_random_init_seed43"
+      },
+      "config_sha256": "e74b516d3efcfe2c5c82ea040544bb2942f66f2f0bd434656535b1debc941068",
+      "test_accuracy": {
+        "pathmnist": 7.6462,
+        "dermamnist": 39.601,
+        "octmnist": 24.9,
+        "pneumoniamnist": 62.5,
+        "organamnist": 5.0006
+      },
+      "test_samples": {
+        "pathmnist": 7180,
+        "dermamnist": 2005,
+        "octmnist": 1000,
+        "pneumoniamnist": 624,
+        "organamnist": 17778
+      },
+      "history": [],
+      "early_stopping": null,
+      "parameters": {
+        "schema_version": 1,
+        "total_parameters": 12934241,
+        "trainable_parameters": 12934241,
+        "backbone_parameters": 11176512,
+        "head_parameters": 16929,
+        "head_parameters_per_task": {
+          "pathmnist": 4617,
+          "dermamnist": 3591,
+          "octmnist": 2052,
+          "pneumoniamnist": 1026,
+          "organamnist": 5643
+        },
+        "adapter_parameters_total": 1740800,
+        "adapter_parameters_per_task": {
+          "pathmnist": 348160,
+          "dermamnist": 348160,
+          "octmnist": 348160,
+          "pneumoniamnist": 348160,
+          "organamnist": 348160
+        },
+        "seen_task_adapter_parameters": 1740800,
+        "seen_tasks": [
+          "pathmnist",
+          "dermamnist",
+          "octmnist",
+          "pneumoniamnist",
+          "organamnist"
+        ],
+        "parameter_growth_percent": 15.57552123596342,
+        "parameter_tensor_bytes": 51736964,
+        "model_buffer_tensor_bytes": 38560,
+        "note": "All heads/adapters are allocated upfront. Seen-task count is descriptive, not incremental allocation."
+      },
+      "observation": {
+        "measured_run_wall_seconds": 3.906850399915129,
+        "cuda_peak_allocated_bytes": 105250816,
+        "cuda_peak_reserved_bytes": 134217728,
+        "process_lifetime_peak_rss_bytes": 1680277504,
+        "pid": 18328,
+        "note": "Wall time covers fitting, validation and final test; excludes data audit/model creation/checkpoint serialization. RSS is process-lifetime."
+      },
+      "checkpoint_sha256": "395e169b540679a22413cde1e2ab367dbeedc91f25bf55cb8b98dfee5d2e77ac",
+      "environment_sha256": "5cceeee8bbcbdbc5f97cab3adbf10b1093db98bfb28647476606a2263777e7f0",
+      "data_manifest_sha256": "ce3a6ec093fc4105b6abb1c5cf7331610022280bcd71672b3513d7408eea75c2",
+      "record_sha256": "53d113af2317c574002441ce4648b6081216af334448a7438d8c508783a5b43a",
+      "checkpoint_present": true
+    },
+    {
+      "schema_version": 1,
+      "status": "completed",
+      "identity": {
+        "kind": "single",
+        "model_family": "multihead",
+        "seed": 43,
+        "tasks": [
+          "pathmnist"
+        ],
+        "name": "reference013_single_seed43"
+      },
+      "config_sha256": "e74b516d3efcfe2c5c82ea040544bb2942f66f2f0bd434656535b1debc941068",
+      "test_accuracy": {
+        "pathmnist": 80.5989
+      },
+      "test_samples": {
+        "pathmnist": 7180
+      },
+      "history": [
+        {
+          "epoch": 1,
+          "optimizer_steps": 703,
+          "validation_loss": 1.4636,
+          "validation_per_task": {
+            "pathmnist": {
+              "loss": 1.4636,
+              "accuracy": 60.8956
+            }
+          }
+        },
+        {
+          "epoch": 2,
+          "optimizer_steps": 703,
+          "validation_loss": 0.6378,
+          "validation_per_task": {
+            "pathmnist": {
+              "loss": 0.6378,
+              "accuracy": 78.1088
+            }
+          }
+        },
+        {
+          "epoch": 3,
+          "optimizer_steps": 703,
+          "validation_loss": 0.4925,
+          "validation_per_task": {
+            "pathmnist": {
+              "loss": 0.4925,
+              "accuracy": 82.577
+            }
+          }
+        },
+        {
+          "epoch": 4,
+          "optimizer_steps": 703,
+          "validation_loss": 0.256,
+          "validation_per_task": {
+            "pathmnist": {
+              "loss": 0.256,
+              "accuracy": 90.9936
+            }
+          }
+        },
+        {
+          "epoch": 5,
+          "optimizer_steps": 703,
+          "validation_loss": 0.7812,
+          "validation_per_task": {
+            "pathmnist": {
+              "loss": 0.7812,
+              "accuracy": 78.1687
+            }
+          }
+        },
+        {
+          "epoch": 6,
+          "optimizer_steps": 703,
+          "validation_loss": 0.3521,
+          "validation_per_task": {
+            "pathmnist": {
+              "loss": 0.3521,
+              "accuracy": 87.7649
+            }
+          }
+        },
+        {
+          "epoch": 7,
+          "optimizer_steps": 703,
+          "validation_loss": 0.3215,
+          "validation_per_task": {
+            "pathmnist": {
+              "loss": 0.3215,
+              "accuracy": 89.4542
+            }
+          }
+        }
+      ],
+      "early_stopping": {
+        "criterion": "validation_loss",
+        "mode": "min",
+        "patience": 3,
+        "min_delta": 0.0,
+        "epochs_run": 7,
+        "best_epoch": 4,
+        "best_validation_loss": 0.256,
+        "stop_reason": "patience",
+        "restored_best_state": true
+      },
+      "parameters": {
+        "schema_version": 1,
+        "total_parameters": 11193441,
+        "trainable_parameters": 11193441,
+        "backbone_parameters": 11176512,
+        "head_parameters": 16929,
+        "head_parameters_per_task": {
+          "pathmnist": 4617,
+          "dermamnist": 3591,
+          "octmnist": 2052,
+          "pneumoniamnist": 1026,
+          "organamnist": 5643
+        },
+        "adapter_parameters_total": 0,
+        "adapter_parameters_per_task": {},
+        "seen_task_adapter_parameters": 0,
+        "seen_tasks": [
+          "pathmnist"
+        ],
+        "parameter_growth_percent": 0.0,
+        "parameter_tensor_bytes": 44773764,
+        "model_buffer_tensor_bytes": 38560,
+        "note": "All heads/adapters are allocated upfront. Seen-task count is descriptive, not incremental allocation."
+      },
+      "observation": {
+        "measured_run_wall_seconds": 113.87050920003094,
+        "cuda_peak_allocated_bytes": 308345856,
+        "cuda_peak_reserved_bytes": 327155712,
+        "process_lifetime_peak_rss_bytes": 1915682816,
+        "pid": 25232,
+        "note": "Wall time covers fitting, validation and final test; excludes data audit/model creation/checkpoint serialization. RSS is process-lifetime."
+      },
+      "checkpoint_sha256": "08f15fc1dd008571d17013e9d9ad14e58e9ca5299087ea08e844b789ddc5a4d6",
+      "environment_sha256": "5cceeee8bbcbdbc5f97cab3adbf10b1093db98bfb28647476606a2263777e7f0",
+      "data_manifest_sha256": "ce3a6ec093fc4105b6abb1c5cf7331610022280bcd71672b3513d7408eea75c2",
+      "record_sha256": "f224e5a4653645dbbbded90d6a8631cdfcbed106c61c95731e7882d9725bd05c",
+      "checkpoint_present": true
+    },
+    {
+      "schema_version": 1,
+      "status": "completed",
+      "identity": {
+        "kind": "single",
+        "model_family": "multihead",
+        "seed": 43,
+        "tasks": [
+          "dermamnist"
+        ],
+        "name": "reference014_single_seed43"
+      },
+      "config_sha256": "e74b516d3efcfe2c5c82ea040544bb2942f66f2f0bd434656535b1debc941068",
+      "test_accuracy": {
+        "dermamnist": 73.8653
+      },
+      "test_samples": {
+        "dermamnist": 2005
+      },
+      "history": [
+        {
+          "epoch": 1,
+          "optimizer_steps": 54,
+          "validation_loss": 0.8618,
+          "validation_per_task": {
+            "dermamnist": {
+              "loss": 0.8618,
+              "accuracy": 71.0867
+            }
+          }
+        },
+        {
+          "epoch": 2,
+          "optimizer_steps": 54,
+          "validation_loss": 0.7505,
+          "validation_per_task": {
+            "dermamnist": {
+              "loss": 0.7505,
+              "accuracy": 73.2802
+            }
+          }
+        },
+        {
+          "epoch": 3,
+          "optimizer_steps": 54,
+          "validation_loss": 0.7127,
+          "validation_per_task": {
+            "dermamnist": {
+              "loss": 0.7127,
+              "accuracy": 74.8754
+            }
+          }
+        },
+        {
+          "epoch": 4,
+          "optimizer_steps": 54,
+          "validation_loss": 0.7313,
+          "validation_per_task": {
+            "dermamnist": {
+              "loss": 0.7313,
+              "accuracy": 72.5823
+            }
+          }
+        },
+        {
+          "epoch": 5,
+          "optimizer_steps": 54,
+          "validation_loss": 0.7446,
+          "validation_per_task": {
+            "dermamnist": {
+              "loss": 0.7446,
+              "accuracy": 71.5852
+            }
+          }
+        },
+        {
+          "epoch": 6,
+          "optimizer_steps": 54,
+          "validation_loss": 0.7166,
+          "validation_per_task": {
+            "dermamnist": {
+              "loss": 0.7166,
+              "accuracy": 73.679
+            }
+          }
+        }
+      ],
+      "early_stopping": {
+        "criterion": "validation_loss",
+        "mode": "min",
+        "patience": 3,
+        "min_delta": 0.0,
+        "epochs_run": 6,
+        "best_epoch": 3,
+        "best_validation_loss": 0.7127,
+        "stop_reason": "patience",
+        "restored_best_state": true
+      },
+      "parameters": {
+        "schema_version": 1,
+        "total_parameters": 11193441,
+        "trainable_parameters": 11193441,
+        "backbone_parameters": 11176512,
+        "head_parameters": 16929,
+        "head_parameters_per_task": {
+          "pathmnist": 4617,
+          "dermamnist": 3591,
+          "octmnist": 2052,
+          "pneumoniamnist": 1026,
+          "organamnist": 5643
+        },
+        "adapter_parameters_total": 0,
+        "adapter_parameters_per_task": {},
+        "seen_task_adapter_parameters": 0,
+        "seen_tasks": [
+          "dermamnist"
+        ],
+        "parameter_growth_percent": 0.0,
+        "parameter_tensor_bytes": 44773764,
+        "model_buffer_tensor_bytes": 38560,
+        "note": "All heads/adapters are allocated upfront. Seen-task count is descriptive, not incremental allocation."
+      },
+      "observation": {
+        "measured_run_wall_seconds": 8.45957070006989,
+        "cuda_peak_allocated_bytes": 308333568,
+        "cuda_peak_reserved_bytes": 327155712,
+        "process_lifetime_peak_rss_bytes": 1676578816,
+        "pid": 11560,
+        "note": "Wall time covers fitting, validation and final test; excludes data audit/model creation/checkpoint serialization. RSS is process-lifetime."
+      },
+      "checkpoint_sha256": "bef6e2c870a40f91981095b424e3d4424096409f6ab8ffb8fed2dea0e596d0aa",
+      "environment_sha256": "5cceeee8bbcbdbc5f97cab3adbf10b1093db98bfb28647476606a2263777e7f0",
+      "data_manifest_sha256": "ce3a6ec093fc4105b6abb1c5cf7331610022280bcd71672b3513d7408eea75c2",
+      "record_sha256": "ca0561d667d1f63ff5466e1c1d804613e580df1121dd5b7ceaf1fe82e7e5fd5b",
+      "checkpoint_present": true
+    },
+    {
+      "schema_version": 1,
+      "status": "completed",
+      "identity": {
+        "kind": "single",
+        "model_family": "multihead",
+        "seed": 43,
+        "tasks": [
+          "octmnist"
+        ],
+        "name": "reference015_single_seed43"
+      },
+      "config_sha256": "e74b516d3efcfe2c5c82ea040544bb2942f66f2f0bd434656535b1debc941068",
+      "test_accuracy": {
+        "octmnist": 71.5
+      },
+      "test_samples": {
+        "octmnist": 1000
+      },
+      "history": [
+        {
+          "epoch": 1,
+          "optimizer_steps": 761,
+          "validation_loss": 0.5263,
+          "validation_per_task": {
+            "octmnist": {
+              "loss": 0.5263,
+              "accuracy": 83.6041
+            }
+          }
+        },
+        {
+          "epoch": 2,
+          "optimizer_steps": 761,
+          "validation_loss": 0.4574,
+          "validation_per_task": {
+            "octmnist": {
+              "loss": 0.4574,
+              "accuracy": 83.8349
+            }
+          }
+        },
+        {
+          "epoch": 3,
+          "optimizer_steps": 761,
+          "validation_loss": 0.3579,
+          "validation_per_task": {
+            "octmnist": {
+              "loss": 0.3579,
+              "accuracy": 87.5092
+            }
+          }
+        },
+        {
+          "epoch": 4,
+          "optimizer_steps": 761,
+          "validation_loss": 0.337,
+          "validation_per_task": {
+            "octmnist": {
+              "loss": 0.337,
+              "accuracy": 88.2662
+            }
+          }
+        },
+        {
+          "epoch": 5,
+          "optimizer_steps": 761,
+          "validation_loss": 0.3845,
+          "validation_per_task": {
+            "octmnist": {
+              "loss": 0.3845,
+              "accuracy": 86.2629
+            }
+          }
+        },
+        {
+          "epoch": 6,
+          "optimizer_steps": 761,
+          "validation_loss": 0.3774,
+          "validation_per_task": {
+            "octmnist": {
+              "loss": 0.3774,
+              "accuracy": 87.1677
+            }
+          }
+        },
+        {
+          "epoch": 7,
+          "optimizer_steps": 761,
+          "validation_loss": 0.4666,
+          "validation_per_task": {
+            "octmnist": {
+              "loss": 0.4666,
+              "accuracy": 83.8996
+            }
+          }
+        }
+      ],
+      "early_stopping": {
+        "criterion": "validation_loss",
+        "mode": "min",
+        "patience": 3,
+        "min_delta": 0.0,
+        "epochs_run": 7,
+        "best_epoch": 4,
+        "best_validation_loss": 0.337,
+        "stop_reason": "patience",
+        "restored_best_state": true
+      },
+      "parameters": {
+        "schema_version": 1,
+        "total_parameters": 11193441,
+        "trainable_parameters": 11193441,
+        "backbone_parameters": 11176512,
+        "head_parameters": 16929,
+        "head_parameters_per_task": {
+          "pathmnist": 4617,
+          "dermamnist": 3591,
+          "octmnist": 2052,
+          "pneumoniamnist": 1026,
+          "organamnist": 5643
+        },
+        "adapter_parameters_total": 0,
+        "adapter_parameters_per_task": {},
+        "seen_task_adapter_parameters": 0,
+        "seen_tasks": [
+          "octmnist"
+        ],
+        "parameter_growth_percent": 0.0,
+        "parameter_tensor_bytes": 44773764,
+        "model_buffer_tensor_bytes": 38560,
+        "note": "All heads/adapters are allocated upfront. Seen-task count is descriptive, not incremental allocation."
+      },
+      "observation": {
+        "measured_run_wall_seconds": 122.20983100007288,
+        "cuda_peak_allocated_bytes": 308315136,
+        "cuda_peak_reserved_bytes": 327155712,
+        "process_lifetime_peak_rss_bytes": 1742913536,
+        "pid": 8756,
+        "note": "Wall time covers fitting, validation and final test; excludes data audit/model creation/checkpoint serialization. RSS is process-lifetime."
+      },
+      "checkpoint_sha256": "8b1b2244fbc550bd1bb303315b2db03f803b4b97d89c4a22abb8b5b480605dd5",
+      "environment_sha256": "5cceeee8bbcbdbc5f97cab3adbf10b1093db98bfb28647476606a2263777e7f0",
+      "data_manifest_sha256": "ce3a6ec093fc4105b6abb1c5cf7331610022280bcd71672b3513d7408eea75c2",
+      "record_sha256": "bb932205b3404f4c4212887afcd1f24a2da852d92013fe63f344c1aa210aedb8",
+      "checkpoint_present": true
+    },
+    {
+      "schema_version": 1,
+      "status": "completed",
+      "identity": {
+        "kind": "single",
+        "model_family": "multihead",
+        "seed": 43,
+        "tasks": [
+          "pneumoniamnist"
+        ],
+        "name": "reference016_single_seed43"
+      },
+      "config_sha256": "e74b516d3efcfe2c5c82ea040544bb2942f66f2f0bd434656535b1debc941068",
+      "test_accuracy": {
+        "pneumoniamnist": 81.7308
+      },
+      "test_samples": {
+        "pneumoniamnist": 624
+      },
+      "history": [
+        {
+          "epoch": 1,
+          "optimizer_steps": 36,
+          "validation_loss": 0.7552,
+          "validation_per_task": {
+            "pneumoniamnist": {
+              "loss": 0.7552,
+              "accuracy": 82.0611
+            }
+          }
+        },
+        {
+          "epoch": 2,
+          "optimizer_steps": 36,
+          "validation_loss": 0.1046,
+          "validation_per_task": {
+            "pneumoniamnist": {
+              "loss": 0.1046,
+              "accuracy": 96.374
+            }
+          }
+        },
+        {
+          "epoch": 3,
+          "optimizer_steps": 36,
+          "validation_loss": 0.1235,
+          "validation_per_task": {
+            "pneumoniamnist": {
+              "loss": 0.1235,
+              "accuracy": 95.229
+            }
+          }
+        },
+        {
+          "epoch": 4,
+          "optimizer_steps": 36,
+          "validation_loss": 0.1288,
+          "validation_per_task": {
+            "pneumoniamnist": {
+              "loss": 0.1288,
+              "accuracy": 95.229
+            }
+          }
+        },
+        {
+          "epoch": 5,
+          "optimizer_steps": 36,
+          "validation_loss": 0.2006,
+          "validation_per_task": {
+            "pneumoniamnist": {
+              "loss": 0.2006,
+              "accuracy": 93.5115
+            }
+          }
+        }
+      ],
+      "early_stopping": {
+        "criterion": "validation_loss",
+        "mode": "min",
+        "patience": 3,
+        "min_delta": 0.0,
+        "epochs_run": 5,
+        "best_epoch": 2,
+        "best_validation_loss": 0.1046,
+        "stop_reason": "patience",
+        "restored_best_state": true
+      },
+      "parameters": {
+        "schema_version": 1,
+        "total_parameters": 11193441,
+        "trainable_parameters": 11193441,
+        "backbone_parameters": 11176512,
+        "head_parameters": 16929,
+        "head_parameters_per_task": {
+          "pathmnist": 4617,
+          "dermamnist": 3591,
+          "octmnist": 2052,
+          "pneumoniamnist": 1026,
+          "organamnist": 5643
+        },
+        "adapter_parameters_total": 0,
+        "adapter_parameters_per_task": {},
+        "seen_task_adapter_parameters": 0,
+        "seen_tasks": [
+          "pneumoniamnist"
+        ],
+        "parameter_growth_percent": 0.0,
+        "parameter_tensor_bytes": 44773764,
+        "model_buffer_tensor_bytes": 38560,
+        "note": "All heads/adapters are allocated upfront. Seen-task count is descriptive, not incremental allocation."
+      },
+      "observation": {
+        "measured_run_wall_seconds": 4.840974099934101,
+        "cuda_peak_allocated_bytes": 308302848,
+        "cuda_peak_reserved_bytes": 327155712,
+        "process_lifetime_peak_rss_bytes": 1652928512,
+        "pid": 20584,
+        "note": "Wall time covers fitting, validation and final test; excludes data audit/model creation/checkpoint serialization. RSS is process-lifetime."
+      },
+      "checkpoint_sha256": "94dfc7baa5c6e6a7b07a788bcd71184e4a5425cf37cfbe8931069da4940fb7c0",
+      "environment_sha256": "5cceeee8bbcbdbc5f97cab3adbf10b1093db98bfb28647476606a2263777e7f0",
+      "data_manifest_sha256": "ce3a6ec093fc4105b6abb1c5cf7331610022280bcd71672b3513d7408eea75c2",
+      "record_sha256": "56730948bcc19e2ab9dd1e46568ba067a27f0e5d47f660d82aa3f4f729bae33f",
+      "checkpoint_present": true
+    },
+    {
+      "schema_version": 1,
+      "status": "completed",
+      "identity": {
+        "kind": "single",
+        "model_family": "multihead",
+        "seed": 43,
+        "tasks": [
+          "organamnist"
+        ],
+        "name": "reference017_single_seed43"
+      },
+      "config_sha256": "e74b516d3efcfe2c5c82ea040544bb2942f66f2f0bd434656535b1debc941068",
+      "test_accuracy": {
+        "organamnist": 89.3464
+      },
+      "test_samples": {
+        "organamnist": 17778
+      },
+      "history": [
+        {
+          "epoch": 1,
+          "optimizer_steps": 270,
+          "validation_loss": 0.1874,
+          "validation_per_task": {
+            "organamnist": {
+              "loss": 0.1874,
+              "accuracy": 95.0085
+            }
+          }
+        },
+        {
+          "epoch": 2,
+          "optimizer_steps": 270,
+          "validation_loss": 0.1502,
+          "validation_per_task": {
+            "organamnist": {
+              "loss": 0.1502,
+              "accuracy": 95.9174
+            }
+          }
+        },
+        {
+          "epoch": 3,
+          "optimizer_steps": 270,
+          "validation_loss": 0.1951,
+          "validation_per_task": {
+            "organamnist": {
+              "loss": 0.1951,
+              "accuracy": 95.255
+            }
+          }
+        },
+        {
+          "epoch": 4,
+          "optimizer_steps": 270,
+          "validation_loss": 0.1713,
+          "validation_per_task": {
+            "organamnist": {
+              "loss": 0.1713,
+              "accuracy": 96.0407
+            }
+          }
+        },
+        {
+          "epoch": 5,
+          "optimizer_steps": 270,
+          "validation_loss": 0.1236,
+          "validation_per_task": {
+            "organamnist": {
+              "loss": 0.1236,
+              "accuracy": 96.7648
+            }
+          }
+        },
+        {
+          "epoch": 6,
+          "optimizer_steps": 270,
+          "validation_loss": 0.1976,
+          "validation_per_task": {
+            "organamnist": {
+              "loss": 0.1976,
+              "accuracy": 95.3628
+            }
+          }
+        },
+        {
+          "epoch": 7,
+          "optimizer_steps": 270,
+          "validation_loss": 0.3058,
+          "validation_per_task": {
+            "organamnist": {
+              "loss": 0.3058,
+              "accuracy": 93.3292
+            }
+          }
+        },
+        {
+          "epoch": 8,
+          "optimizer_steps": 270,
+          "validation_loss": 0.1618,
+          "validation_per_task": {
+            "organamnist": {
+              "loss": 0.1618,
+              "accuracy": 96.4412
+            }
+          }
+        }
+      ],
+      "early_stopping": {
+        "criterion": "validation_loss",
+        "mode": "min",
+        "patience": 3,
+        "min_delta": 0.0,
+        "epochs_run": 8,
+        "best_epoch": 5,
+        "best_validation_loss": 0.1236,
+        "stop_reason": "patience",
+        "restored_best_state": true
+      },
+      "parameters": {
+        "schema_version": 1,
+        "total_parameters": 11193441,
+        "trainable_parameters": 11193441,
+        "backbone_parameters": 11176512,
+        "head_parameters": 16929,
+        "head_parameters_per_task": {
+          "pathmnist": 4617,
+          "dermamnist": 3591,
+          "octmnist": 2052,
+          "pneumoniamnist": 1026,
+          "organamnist": 5643
+        },
+        "adapter_parameters_total": 0,
+        "adapter_parameters_per_task": {},
+        "seen_task_adapter_parameters": 0,
+        "seen_tasks": [
+          "organamnist"
+        ],
+        "parameter_growth_percent": 0.0,
+        "parameter_tensor_bytes": 44773764,
+        "model_buffer_tensor_bytes": 38560,
+        "note": "All heads/adapters are allocated upfront. Seen-task count is descriptive, not incremental allocation."
+      },
+      "observation": {
+        "measured_run_wall_seconds": 55.42131320014596,
+        "cuda_peak_allocated_bytes": 308358144,
+        "cuda_peak_reserved_bytes": 327155712,
+        "process_lifetime_peak_rss_bytes": 1699180544,
+        "pid": 24516,
+        "note": "Wall time covers fitting, validation and final test; excludes data audit/model creation/checkpoint serialization. RSS is process-lifetime."
+      },
+      "checkpoint_sha256": "a2b18846997c69042bde6c0caf83e2f94af406843e12e22b2fdab9f1e34b9bae",
+      "environment_sha256": "5cceeee8bbcbdbc5f97cab3adbf10b1093db98bfb28647476606a2263777e7f0",
+      "data_manifest_sha256": "ce3a6ec093fc4105b6abb1c5cf7331610022280bcd71672b3513d7408eea75c2",
+      "record_sha256": "f8329bedbab224490f7ee06ba452b8fa90ada27594df8d0dbe729b255f28dad2",
+      "checkpoint_present": true
+    },
+    {
+      "schema_version": 1,
+      "status": "completed",
+      "identity": {
+        "kind": "joint",
+        "model_family": "multihead",
+        "seed": 43,
+        "tasks": [
+          "pathmnist",
+          "dermamnist",
+          "octmnist",
+          "pneumoniamnist",
+          "organamnist"
+        ],
+        "name": "reference018_joint_seed43"
+      },
+      "config_sha256": "e74b516d3efcfe2c5c82ea040544bb2942f66f2f0bd434656535b1debc941068",
+      "test_accuracy": {
+        "pathmnist": 8.663,
+        "dermamnist": 66.9825,
+        "octmnist": 25.0,
+        "pneumoniamnist": 64.9038,
+        "organamnist": 61.1486
+      },
+      "test_samples": {
+        "pathmnist": 7180,
+        "dermamnist": 2005,
+        "octmnist": 1000,
+        "pneumoniamnist": 624,
+        "organamnist": 17778
+      },
+      "history": [
+        {
+          "epoch": 1,
+          "optimizer_steps": 761,
+          "validation_loss": 3.29878,
+          "validation_per_task": {
+            "pathmnist": {
+              "loss": 9.0952,
+              "accuracy": 17.9928
+            },
+            "dermamnist": {
+              "loss": 3.2995,
+              "accuracy": 66.8993
+            },
+            "octmnist": {
+              "loss": 2.309,
+              "accuracy": 47.2304
+            },
+            "pneumoniamnist": {
+              "loss": 0.9243,
+              "accuracy": 77.0992
+            },
+            "organamnist": {
+              "loss": 0.8659,
+              "accuracy": 74.9345
+            }
+          }
+        },
+        {
+          "epoch": 2,
+          "optimizer_steps": 761,
+          "validation_loss": 4.305020000000001,
+          "validation_per_task": {
+            "pathmnist": {
+              "loss": 12.8368,
+              "accuracy": 16.4434
+            },
+            "dermamnist": {
+              "loss": 4.4123,
+              "accuracy": 66.999
+            },
+            "octmnist": {
+              "loss": 2.4502,
+              "accuracy": 47.5258
+            },
+            "pneumoniamnist": {
+              "loss": 1.1714,
+              "accuracy": 81.1069
+            },
+            "organamnist": {
+              "loss": 0.6544,
+              "accuracy": 81.2047
+            }
+          }
+        },
+        {
+          "epoch": 3,
+          "optimizer_steps": 761,
+          "validation_loss": 3.4340200000000003,
+          "validation_per_task": {
+            "pathmnist": {
+              "loss": 8.9245,
+              "accuracy": 18.8824
+            },
+            "dermamnist": {
+              "loss": 4.8365,
+              "accuracy": 66.8993
+            },
+            "octmnist": {
+              "loss": 1.9408,
+              "accuracy": 47.9044
+            },
+            "pneumoniamnist": {
+              "loss": 0.8672,
+              "accuracy": 84.3511
+            },
+            "organamnist": {
+              "loss": 0.6011,
+              "accuracy": 84.1165
+            }
+          }
+        },
+        {
+          "epoch": 4,
+          "optimizer_steps": 761,
+          "validation_loss": 4.3948,
+          "validation_per_task": {
+            "pathmnist": {
+              "loss": 11.8004,
+              "accuracy": 16.4734
+            },
+            "dermamnist": {
+              "loss": 6.1499,
+              "accuracy": 66.999
+            },
+            "octmnist": {
+              "loss": 2.2321,
+              "accuracy": 47.7474
+            },
+            "pneumoniamnist": {
+              "loss": 1.2985,
+              "accuracy": 82.0611
+            },
+            "organamnist": {
+              "loss": 0.4931,
+              "accuracy": 86.073
+            }
+          }
+        }
+      ],
+      "early_stopping": {
+        "criterion": "validation_loss",
+        "mode": "min",
+        "patience": 3,
+        "min_delta": 0.0,
+        "epochs_run": 4,
+        "best_epoch": 1,
+        "best_validation_loss": 3.29878,
+        "stop_reason": "patience",
+        "restored_best_state": true
+      },
+      "parameters": {
+        "schema_version": 1,
+        "total_parameters": 11193441,
+        "trainable_parameters": 11193441,
+        "backbone_parameters": 11176512,
+        "head_parameters": 16929,
+        "head_parameters_per_task": {
+          "pathmnist": 4617,
+          "dermamnist": 3591,
+          "octmnist": 2052,
+          "pneumoniamnist": 1026,
+          "organamnist": 5643
+        },
+        "adapter_parameters_total": 0,
+        "adapter_parameters_per_task": {},
+        "seen_task_adapter_parameters": 0,
+        "seen_tasks": [
+          "pathmnist",
+          "dermamnist",
+          "octmnist",
+          "pneumoniamnist",
+          "organamnist"
+        ],
+        "parameter_growth_percent": 0.0,
+        "parameter_tensor_bytes": 44773764,
+        "model_buffer_tensor_bytes": 38560,
+        "note": "All heads/adapters are allocated upfront. Seen-task count is descriptive, not incremental allocation."
+      },
+      "observation": {
+        "measured_run_wall_seconds": 453.78420890006237,
+        "cuda_peak_allocated_bytes": 505700352,
+        "cuda_peak_reserved_bytes": 517996544,
+        "process_lifetime_peak_rss_bytes": 2027515904,
+        "pid": 18416,
+        "note": "Wall time covers fitting, validation and final test; excludes data audit/model creation/checkpoint serialization. RSS is process-lifetime."
+      },
+      "checkpoint_sha256": "800089f0bf583c081f738e95063b77c0e8f63b9d5b686967cb34f150e26a1c1e",
+      "environment_sha256": "5cceeee8bbcbdbc5f97cab3adbf10b1093db98bfb28647476606a2263777e7f0",
+      "data_manifest_sha256": "ce3a6ec093fc4105b6abb1c5cf7331610022280bcd71672b3513d7408eea75c2",
+      "record_sha256": "4063b7df32c4f99e4d0073dd0cce8ab6f467069b134fc2d1e4aea4b426eca414",
+      "checkpoint_present": true
+    },
+    {
+      "schema_version": 1,
+      "status": "completed",
+      "identity": {
+        "kind": "random_init",
+        "model_family": "multihead",
+        "seed": 44,
+        "tasks": [
+          "pathmnist",
+          "dermamnist",
+          "octmnist",
+          "pneumoniamnist",
+          "organamnist"
+        ],
+        "name": "reference019_random_init_seed44"
+      },
+      "config_sha256": "e74b516d3efcfe2c5c82ea040544bb2942f66f2f0bd434656535b1debc941068",
+      "test_accuracy": {
+        "pathmnist": 19.234,
+        "dermamnist": 7.581,
+        "octmnist": 25.0,
+        "pneumoniamnist": 62.5,
+        "organamnist": 4.5337
+      },
+      "test_samples": {
+        "pathmnist": 7180,
+        "dermamnist": 2005,
+        "octmnist": 1000,
+        "pneumoniamnist": 624,
+        "organamnist": 17778
+      },
+      "history": [],
+      "early_stopping": null,
+      "parameters": {
+        "schema_version": 1,
+        "total_parameters": 11193441,
+        "trainable_parameters": 11193441,
+        "backbone_parameters": 11176512,
+        "head_parameters": 16929,
+        "head_parameters_per_task": {
+          "pathmnist": 4617,
+          "dermamnist": 3591,
+          "octmnist": 2052,
+          "pneumoniamnist": 1026,
+          "organamnist": 5643
+        },
+        "adapter_parameters_total": 0,
+        "adapter_parameters_per_task": {},
+        "seen_task_adapter_parameters": 0,
+        "seen_tasks": [
+          "pathmnist",
+          "dermamnist",
+          "octmnist",
+          "pneumoniamnist",
+          "organamnist"
+        ],
+        "parameter_growth_percent": 0.0,
+        "parameter_tensor_bytes": 44773764,
+        "model_buffer_tensor_bytes": 38560,
+        "note": "All heads/adapters are allocated upfront. Seen-task count is descriptive, not incremental allocation."
+      },
+      "observation": {
+        "measured_run_wall_seconds": 4.0428552001249045,
+        "cuda_peak_allocated_bytes": 98287616,
+        "cuda_peak_reserved_bytes": 127926272,
+        "process_lifetime_peak_rss_bytes": 1675583488,
+        "pid": 6960,
+        "note": "Wall time covers fitting, validation and final test; excludes data audit/model creation/checkpoint serialization. RSS is process-lifetime."
+      },
+      "checkpoint_sha256": "22505464037d6a7545bb1b585458eefff65469d29538b25c7438ba6a4c5382db",
+      "environment_sha256": "5cceeee8bbcbdbc5f97cab3adbf10b1093db98bfb28647476606a2263777e7f0",
+      "data_manifest_sha256": "ce3a6ec093fc4105b6abb1c5cf7331610022280bcd71672b3513d7408eea75c2",
+      "record_sha256": "bfdad3c9d1f9a2d384d37916e3ade877c54efe4db127cf9408c8b847813a9a48",
+      "checkpoint_present": true
+    },
+    {
+      "schema_version": 1,
+      "status": "completed",
+      "identity": {
+        "kind": "random_init",
+        "model_family": "freeze",
+        "seed": 44,
+        "tasks": [
+          "pathmnist",
+          "dermamnist",
+          "octmnist",
+          "pneumoniamnist",
+          "organamnist"
+        ],
+        "name": "reference020_random_init_seed44"
+      },
+      "config_sha256": "e74b516d3efcfe2c5c82ea040544bb2942f66f2f0bd434656535b1debc941068",
+      "test_accuracy": {
+        "pathmnist": 19.234,
+        "dermamnist": 7.581,
+        "octmnist": 25.0,
+        "pneumoniamnist": 62.5,
+        "organamnist": 4.5337
+      },
+      "test_samples": {
+        "pathmnist": 7180,
+        "dermamnist": 2005,
+        "octmnist": 1000,
+        "pneumoniamnist": 624,
+        "organamnist": 17778
+      },
+      "history": [],
+      "early_stopping": null,
+      "parameters": {
+        "schema_version": 1,
+        "total_parameters": 11193441,
+        "trainable_parameters": 11193441,
+        "backbone_parameters": 11176512,
+        "head_parameters": 16929,
+        "head_parameters_per_task": {
+          "pathmnist": 4617,
+          "dermamnist": 3591,
+          "octmnist": 2052,
+          "pneumoniamnist": 1026,
+          "organamnist": 5643
+        },
+        "adapter_parameters_total": 0,
+        "adapter_parameters_per_task": {},
+        "seen_task_adapter_parameters": 0,
+        "seen_tasks": [
+          "pathmnist",
+          "dermamnist",
+          "octmnist",
+          "pneumoniamnist",
+          "organamnist"
+        ],
+        "parameter_growth_percent": 0.0,
+        "parameter_tensor_bytes": 44773764,
+        "model_buffer_tensor_bytes": 38560,
+        "note": "All heads/adapters are allocated upfront. Seen-task count is descriptive, not incremental allocation."
+      },
+      "observation": {
+        "measured_run_wall_seconds": 3.7791418998967856,
+        "cuda_peak_allocated_bytes": 98287616,
+        "cuda_peak_reserved_bytes": 127926272,
+        "process_lifetime_peak_rss_bytes": 1676431360,
+        "pid": 15412,
+        "note": "Wall time covers fitting, validation and final test; excludes data audit/model creation/checkpoint serialization. RSS is process-lifetime."
+      },
+      "checkpoint_sha256": "aef5869ac5660c3a87cc3765c0fda3b4a3c05adbd90263a56978534dc813e557",
+      "environment_sha256": "5cceeee8bbcbdbc5f97cab3adbf10b1093db98bfb28647476606a2263777e7f0",
+      "data_manifest_sha256": "ce3a6ec093fc4105b6abb1c5cf7331610022280bcd71672b3513d7408eea75c2",
+      "record_sha256": "fe7e105fa757f651d70b9754df7c9fe94762f0202053b230e21c8ad6429d2309",
+      "checkpoint_present": true
+    },
+    {
+      "schema_version": 1,
+      "status": "completed",
+      "identity": {
+        "kind": "random_init",
+        "model_family": "adapter",
+        "seed": 44,
+        "tasks": [
+          "pathmnist",
+          "dermamnist",
+          "octmnist",
+          "pneumoniamnist",
+          "organamnist"
+        ],
+        "name": "reference021_random_init_seed44"
+      },
+      "config_sha256": "e74b516d3efcfe2c5c82ea040544bb2942f66f2f0bd434656535b1debc941068",
+      "test_accuracy": {
+        "pathmnist": 19.234,
+        "dermamnist": 7.581,
+        "octmnist": 25.0,
+        "pneumoniamnist": 62.5,
+        "organamnist": 4.5337
+      },
+      "test_samples": {
+        "pathmnist": 7180,
+        "dermamnist": 2005,
+        "octmnist": 1000,
+        "pneumoniamnist": 624,
+        "organamnist": 17778
+      },
+      "history": [],
+      "early_stopping": null,
+      "parameters": {
+        "schema_version": 1,
+        "total_parameters": 12934241,
+        "trainable_parameters": 12934241,
+        "backbone_parameters": 11176512,
+        "head_parameters": 16929,
+        "head_parameters_per_task": {
+          "pathmnist": 4617,
+          "dermamnist": 3591,
+          "octmnist": 2052,
+          "pneumoniamnist": 1026,
+          "organamnist": 5643
+        },
+        "adapter_parameters_total": 1740800,
+        "adapter_parameters_per_task": {
+          "pathmnist": 348160,
+          "dermamnist": 348160,
+          "octmnist": 348160,
+          "pneumoniamnist": 348160,
+          "organamnist": 348160
+        },
+        "seen_task_adapter_parameters": 1740800,
+        "seen_tasks": [
+          "pathmnist",
+          "dermamnist",
+          "octmnist",
+          "pneumoniamnist",
+          "organamnist"
+        ],
+        "parameter_growth_percent": 15.57552123596342,
+        "parameter_tensor_bytes": 51736964,
+        "model_buffer_tensor_bytes": 38560,
+        "note": "All heads/adapters are allocated upfront. Seen-task count is descriptive, not incremental allocation."
+      },
+      "observation": {
+        "measured_run_wall_seconds": 3.8201601000037044,
+        "cuda_peak_allocated_bytes": 105250816,
+        "cuda_peak_reserved_bytes": 134217728,
+        "process_lifetime_peak_rss_bytes": 1678860288,
+        "pid": 14816,
+        "note": "Wall time covers fitting, validation and final test; excludes data audit/model creation/checkpoint serialization. RSS is process-lifetime."
+      },
+      "checkpoint_sha256": "ea7534076998174596308a23d06c64e6783f91098148cd79a63af19786354df9",
+      "environment_sha256": "5cceeee8bbcbdbc5f97cab3adbf10b1093db98bfb28647476606a2263777e7f0",
+      "data_manifest_sha256": "ce3a6ec093fc4105b6abb1c5cf7331610022280bcd71672b3513d7408eea75c2",
+      "record_sha256": "d04019cd9fdce0b75118d3973a708f59cb74ae2f3422a5c0896bb5f72ab9c3c2",
+      "checkpoint_present": true
+    },
+    {
+      "schema_version": 1,
+      "status": "completed",
+      "identity": {
+        "kind": "single",
+        "model_family": "multihead",
+        "seed": 44,
+        "tasks": [
+          "pathmnist"
+        ],
+        "name": "reference022_single_seed44"
+      },
+      "config_sha256": "e74b516d3efcfe2c5c82ea040544bb2942f66f2f0bd434656535b1debc941068",
+      "test_accuracy": {
+        "pathmnist": 71.9638
+      },
+      "test_samples": {
+        "pathmnist": 7180
+      },
+      "history": [
+        {
+          "epoch": 1,
+          "optimizer_steps": 703,
+          "validation_loss": 0.7851,
+          "validation_per_task": {
+            "pathmnist": {
+              "loss": 0.7851,
+              "accuracy": 71.2115
+            }
+          }
+        },
+        {
+          "epoch": 2,
+          "optimizer_steps": 703,
+          "validation_loss": 0.6882,
+          "validation_per_task": {
+            "pathmnist": {
+              "loss": 0.6882,
+              "accuracy": 74.3303
+            }
+          }
+        },
+        {
+          "epoch": 3,
+          "optimizer_steps": 703,
+          "validation_loss": 1.1811,
+          "validation_per_task": {
+            "pathmnist": {
+              "loss": 1.1811,
+              "accuracy": 72.7909
+            }
+          }
+        },
+        {
+          "epoch": 4,
+          "optimizer_steps": 703,
+          "validation_loss": 0.3208,
+          "validation_per_task": {
+            "pathmnist": {
+              "loss": 0.3208,
+              "accuracy": 88.2947
+            }
+          }
+        },
+        {
+          "epoch": 5,
+          "optimizer_steps": 703,
+          "validation_loss": 0.6474,
+          "validation_per_task": {
+            "pathmnist": {
+              "loss": 0.6474,
+              "accuracy": 80.4378
+            }
+          }
+        },
+        {
+          "epoch": 6,
+          "optimizer_steps": 703,
+          "validation_loss": 0.4334,
+          "validation_per_task": {
+            "pathmnist": {
+              "loss": 0.4334,
+              "accuracy": 85.5458
+            }
+          }
+        },
+        {
+          "epoch": 7,
+          "optimizer_steps": 703,
+          "validation_loss": 0.41,
+          "validation_per_task": {
+            "pathmnist": {
+              "loss": 0.41,
+              "accuracy": 87.2251
+            }
+          }
+        }
+      ],
+      "early_stopping": {
+        "criterion": "validation_loss",
+        "mode": "min",
+        "patience": 3,
+        "min_delta": 0.0,
+        "epochs_run": 7,
+        "best_epoch": 4,
+        "best_validation_loss": 0.3208,
+        "stop_reason": "patience",
+        "restored_best_state": true
+      },
+      "parameters": {
+        "schema_version": 1,
+        "total_parameters": 11193441,
+        "trainable_parameters": 11193441,
+        "backbone_parameters": 11176512,
+        "head_parameters": 16929,
+        "head_parameters_per_task": {
+          "pathmnist": 4617,
+          "dermamnist": 3591,
+          "octmnist": 2052,
+          "pneumoniamnist": 1026,
+          "organamnist": 5643
+        },
+        "adapter_parameters_total": 0,
+        "adapter_parameters_per_task": {},
+        "seen_task_adapter_parameters": 0,
+        "seen_tasks": [
+          "pathmnist"
+        ],
+        "parameter_growth_percent": 0.0,
+        "parameter_tensor_bytes": 44773764,
+        "model_buffer_tensor_bytes": 38560,
+        "note": "All heads/adapters are allocated upfront. Seen-task count is descriptive, not incremental allocation."
+      },
+      "observation": {
+        "measured_run_wall_seconds": 117.70341850002296,
+        "cuda_peak_allocated_bytes": 308345856,
+        "cuda_peak_reserved_bytes": 327155712,
+        "process_lifetime_peak_rss_bytes": 1909227520,
+        "pid": 19428,
+        "note": "Wall time covers fitting, validation and final test; excludes data audit/model creation/checkpoint serialization. RSS is process-lifetime."
+      },
+      "checkpoint_sha256": "80bee45fd0c1b730519f7380f443574f75415843ea4a9530f540ef9491f9a014",
+      "environment_sha256": "5cceeee8bbcbdbc5f97cab3adbf10b1093db98bfb28647476606a2263777e7f0",
+      "data_manifest_sha256": "ce3a6ec093fc4105b6abb1c5cf7331610022280bcd71672b3513d7408eea75c2",
+      "record_sha256": "ce29c117a08ad07d0a4e3da54e5504ee67b0c0cf1448a9d17aa35f8a982ef61d",
+      "checkpoint_present": true
+    },
+    {
+      "schema_version": 1,
+      "status": "completed",
+      "identity": {
+        "kind": "single",
+        "model_family": "multihead",
+        "seed": 44,
+        "tasks": [
+          "dermamnist"
+        ],
+        "name": "reference023_single_seed44"
+      },
+      "config_sha256": "e74b516d3efcfe2c5c82ea040544bb2942f66f2f0bd434656535b1debc941068",
+      "test_accuracy": {
+        "dermamnist": 72.7681
+      },
+      "test_samples": {
+        "dermamnist": 2005
+      },
+      "history": [
+        {
+          "epoch": 1,
+          "optimizer_steps": 54,
+          "validation_loss": 0.7926,
+          "validation_per_task": {
+            "dermamnist": {
+              "loss": 0.7926,
+              "accuracy": 71.7846
+            }
+          }
+        },
+        {
+          "epoch": 2,
+          "optimizer_steps": 54,
+          "validation_loss": 0.7275,
+          "validation_per_task": {
+            "dermamnist": {
+              "loss": 0.7275,
+              "accuracy": 72.9811
+            }
+          }
+        },
+        {
+          "epoch": 3,
+          "optimizer_steps": 54,
+          "validation_loss": 0.724,
+          "validation_per_task": {
+            "dermamnist": {
+              "loss": 0.724,
+              "accuracy": 73.1805
+            }
+          }
+        },
+        {
+          "epoch": 4,
+          "optimizer_steps": 54,
+          "validation_loss": 0.7205,
+          "validation_per_task": {
+            "dermamnist": {
+              "loss": 0.7205,
+              "accuracy": 74.9751
+            }
+          }
+        },
+        {
+          "epoch": 5,
+          "optimizer_steps": 54,
+          "validation_loss": 0.7173,
+          "validation_per_task": {
+            "dermamnist": {
+              "loss": 0.7173,
+              "accuracy": 72.0837
+            }
+          }
+        },
+        {
+          "epoch": 6,
+          "optimizer_steps": 54,
+          "validation_loss": 0.7175,
+          "validation_per_task": {
+            "dermamnist": {
+              "loss": 0.7175,
+              "accuracy": 75.7727
+            }
+          }
+        },
+        {
+          "epoch": 7,
+          "optimizer_steps": 54,
+          "validation_loss": 0.7629,
+          "validation_per_task": {
+            "dermamnist": {
+              "loss": 0.7629,
+              "accuracy": 73.4796
+            }
+          }
+        },
+        {
+          "epoch": 8,
+          "optimizer_steps": 54,
+          "validation_loss": 0.7663,
+          "validation_per_task": {
+            "dermamnist": {
+              "loss": 0.7663,
+              "accuracy": 74.9751
+            }
+          }
+        }
+      ],
+      "early_stopping": {
+        "criterion": "validation_loss",
+        "mode": "min",
+        "patience": 3,
+        "min_delta": 0.0,
+        "epochs_run": 8,
+        "best_epoch": 5,
+        "best_validation_loss": 0.7173,
+        "stop_reason": "patience",
+        "restored_best_state": true
+      },
+      "parameters": {
+        "schema_version": 1,
+        "total_parameters": 11193441,
+        "trainable_parameters": 11193441,
+        "backbone_parameters": 11176512,
+        "head_parameters": 16929,
+        "head_parameters_per_task": {
+          "pathmnist": 4617,
+          "dermamnist": 3591,
+          "octmnist": 2052,
+          "pneumoniamnist": 1026,
+          "organamnist": 5643
+        },
+        "adapter_parameters_total": 0,
+        "adapter_parameters_per_task": {},
+        "seen_task_adapter_parameters": 0,
+        "seen_tasks": [
+          "dermamnist"
+        ],
+        "parameter_growth_percent": 0.0,
+        "parameter_tensor_bytes": 44773764,
+        "model_buffer_tensor_bytes": 38560,
+        "note": "All heads/adapters are allocated upfront. Seen-task count is descriptive, not incremental allocation."
+      },
+      "observation": {
+        "measured_run_wall_seconds": 13.765884699998423,
+        "cuda_peak_allocated_bytes": 308333568,
+        "cuda_peak_reserved_bytes": 327155712,
+        "process_lifetime_peak_rss_bytes": 1699213312,
+        "pid": 2060,
+        "note": "Wall time covers fitting, validation and final test; excludes data audit/model creation/checkpoint serialization. RSS is process-lifetime."
+      },
+      "checkpoint_sha256": "494f3ad933d9e5b1c0ebdf833d665dc9765ce7315f2593018533bda64762a26d",
+      "environment_sha256": "5cceeee8bbcbdbc5f97cab3adbf10b1093db98bfb28647476606a2263777e7f0",
+      "data_manifest_sha256": "ce3a6ec093fc4105b6abb1c5cf7331610022280bcd71672b3513d7408eea75c2",
+      "record_sha256": "cf9adebb8b7977ee0688af408f749075a9da4b52e8193f136f26dab83e9d6e5e",
+      "checkpoint_present": true
+    },
+    {
+      "schema_version": 1,
+      "status": "completed",
+      "identity": {
+        "kind": "single",
+        "model_family": "multihead",
+        "seed": 44,
+        "tasks": [
+          "octmnist"
+        ],
+        "name": "reference024_single_seed44"
+      },
+      "config_sha256": "e74b516d3efcfe2c5c82ea040544bb2942f66f2f0bd434656535b1debc941068",
+      "test_accuracy": {
+        "octmnist": 70.4
+      },
+      "test_samples": {
+        "octmnist": 1000
+      },
+      "history": [
+        {
+          "epoch": 1,
+          "optimizer_steps": 761,
+          "validation_loss": 0.449,
+          "validation_per_task": {
+            "octmnist": {
+              "loss": 0.449,
+              "accuracy": 84.2134
+            }
+          }
+        },
+        {
+          "epoch": 2,
+          "optimizer_steps": 761,
+          "validation_loss": 0.5353,
+          "validation_per_task": {
+            "octmnist": {
+              "loss": 0.5353,
+              "accuracy": 81.9424
+            }
+          }
+        },
+        {
+          "epoch": 3,
+          "optimizer_steps": 761,
+          "validation_loss": 0.3752,
+          "validation_per_task": {
+            "octmnist": {
+              "loss": 0.3752,
+              "accuracy": 87.2784
+            }
+          }
+        },
+        {
+          "epoch": 4,
+          "optimizer_steps": 761,
+          "validation_loss": 0.4372,
+          "validation_per_task": {
+            "octmnist": {
+              "loss": 0.4372,
+              "accuracy": 85.2843
+            }
+          }
+        },
+        {
+          "epoch": 5,
+          "optimizer_steps": 761,
+          "validation_loss": 0.4006,
+          "validation_per_task": {
+            "octmnist": {
+              "loss": 0.4006,
+              "accuracy": 85.6075
+            }
+          }
+        },
+        {
+          "epoch": 6,
+          "optimizer_steps": 761,
+          "validation_loss": 0.3325,
+          "validation_per_task": {
+            "octmnist": {
+              "loss": 0.3325,
+              "accuracy": 88.2847
+            }
+          }
+        },
+        {
+          "epoch": 7,
+          "optimizer_steps": 761,
+          "validation_loss": 0.2949,
+          "validation_per_task": {
+            "octmnist": {
+              "loss": 0.2949,
+              "accuracy": 89.4849
+            }
+          }
+        },
+        {
+          "epoch": 8,
+          "optimizer_steps": 761,
+          "validation_loss": 0.3033,
+          "validation_per_task": {
+            "octmnist": {
+              "loss": 0.3033,
+              "accuracy": 88.9494
+            }
+          }
+        },
+        {
+          "epoch": 9,
+          "optimizer_steps": 761,
+          "validation_loss": 0.3472,
+          "validation_per_task": {
+            "octmnist": {
+              "loss": 0.3472,
+              "accuracy": 88.2939
+            }
+          }
+        },
+        {
+          "epoch": 10,
+          "optimizer_steps": 761,
+          "validation_loss": 0.3432,
+          "validation_per_task": {
+            "octmnist": {
+              "loss": 0.3432,
+              "accuracy": 89.3925
+            }
+          }
+        }
+      ],
+      "early_stopping": {
+        "criterion": "validation_loss",
+        "mode": "min",
+        "patience": 3,
+        "min_delta": 0.0,
+        "epochs_run": 10,
+        "best_epoch": 7,
+        "best_validation_loss": 0.2949,
+        "stop_reason": "patience",
+        "restored_best_state": true
+      },
+      "parameters": {
+        "schema_version": 1,
+        "total_parameters": 11193441,
+        "trainable_parameters": 11193441,
+        "backbone_parameters": 11176512,
+        "head_parameters": 16929,
+        "head_parameters_per_task": {
+          "pathmnist": 4617,
+          "dermamnist": 3591,
+          "octmnist": 2052,
+          "pneumoniamnist": 1026,
+          "organamnist": 5643
+        },
+        "adapter_parameters_total": 0,
+        "adapter_parameters_per_task": {},
+        "seen_task_adapter_parameters": 0,
+        "seen_tasks": [
+          "octmnist"
+        ],
+        "parameter_growth_percent": 0.0,
+        "parameter_tensor_bytes": 44773764,
+        "model_buffer_tensor_bytes": 38560,
+        "note": "All heads/adapters are allocated upfront. Seen-task count is descriptive, not incremental allocation."
+      },
+      "observation": {
+        "measured_run_wall_seconds": 211.47702810005285,
+        "cuda_peak_allocated_bytes": 308315136,
+        "cuda_peak_reserved_bytes": 327155712,
+        "process_lifetime_peak_rss_bytes": 1744355328,
+        "pid": 17608,
+        "note": "Wall time covers fitting, validation and final test; excludes data audit/model creation/checkpoint serialization. RSS is process-lifetime."
+      },
+      "checkpoint_sha256": "8bb9af5d80e0665d97233c6de083a4e8543bee1473d11f4fc54e14a6ec472110",
+      "environment_sha256": "5cceeee8bbcbdbc5f97cab3adbf10b1093db98bfb28647476606a2263777e7f0",
+      "data_manifest_sha256": "ce3a6ec093fc4105b6abb1c5cf7331610022280bcd71672b3513d7408eea75c2",
+      "record_sha256": "2d5cd33abb0e6ed820fd8363d80a682f0eec0362e61ac7962d537604a7e92628",
+      "checkpoint_present": true
+    },
+    {
+      "schema_version": 1,
+      "status": "completed",
+      "identity": {
+        "kind": "single",
+        "model_family": "multihead",
+        "seed": 44,
+        "tasks": [
+          "pneumoniamnist"
+        ],
+        "name": "reference025_single_seed44"
+      },
+      "config_sha256": "e74b516d3efcfe2c5c82ea040544bb2942f66f2f0bd434656535b1debc941068",
+      "test_accuracy": {
+        "pneumoniamnist": 85.2564
+      },
+      "test_samples": {
+        "pneumoniamnist": 624
+      },
+      "history": [
+        {
+          "epoch": 1,
+          "optimizer_steps": 36,
+          "validation_loss": 2.0481,
+          "validation_per_task": {
+            "pneumoniamnist": {
+              "loss": 2.0481,
+              "accuracy": 74.2366
+            }
+          }
+        },
+        {
+          "epoch": 2,
+          "optimizer_steps": 36,
+          "validation_loss": 0.0711,
+          "validation_per_task": {
+            "pneumoniamnist": {
+              "loss": 0.0711,
+              "accuracy": 97.5191
+            }
+          }
+        },
+        {
+          "epoch": 3,
+          "optimizer_steps": 36,
+          "validation_loss": 0.1682,
+          "validation_per_task": {
+            "pneumoniamnist": {
+              "loss": 0.1682,
+              "accuracy": 93.1298
+            }
+          }
+        },
+        {
+          "epoch": 4,
+          "optimizer_steps": 36,
+          "validation_loss": 0.1268,
+          "validation_per_task": {
+            "pneumoniamnist": {
+              "loss": 0.1268,
+              "accuracy": 95.8015
+            }
+          }
+        },
+        {
+          "epoch": 5,
+          "optimizer_steps": 36,
+          "validation_loss": 0.0811,
+          "validation_per_task": {
+            "pneumoniamnist": {
+              "loss": 0.0811,
+              "accuracy": 96.9466
+            }
+          }
+        }
+      ],
+      "early_stopping": {
+        "criterion": "validation_loss",
+        "mode": "min",
+        "patience": 3,
+        "min_delta": 0.0,
+        "epochs_run": 5,
+        "best_epoch": 2,
+        "best_validation_loss": 0.0711,
+        "stop_reason": "patience",
+        "restored_best_state": true
+      },
+      "parameters": {
+        "schema_version": 1,
+        "total_parameters": 11193441,
+        "trainable_parameters": 11193441,
+        "backbone_parameters": 11176512,
+        "head_parameters": 16929,
+        "head_parameters_per_task": {
+          "pathmnist": 4617,
+          "dermamnist": 3591,
+          "octmnist": 2052,
+          "pneumoniamnist": 1026,
+          "organamnist": 5643
+        },
+        "adapter_parameters_total": 0,
+        "adapter_parameters_per_task": {},
+        "seen_task_adapter_parameters": 0,
+        "seen_tasks": [
+          "pneumoniamnist"
+        ],
+        "parameter_growth_percent": 0.0,
+        "parameter_tensor_bytes": 44773764,
+        "model_buffer_tensor_bytes": 38560,
+        "note": "All heads/adapters are allocated upfront. Seen-task count is descriptive, not incremental allocation."
+      },
+      "observation": {
+        "measured_run_wall_seconds": 5.389367299852893,
+        "cuda_peak_allocated_bytes": 308302848,
+        "cuda_peak_reserved_bytes": 327155712,
+        "process_lifetime_peak_rss_bytes": 1653141504,
+        "pid": 18940,
+        "note": "Wall time covers fitting, validation and final test; excludes data audit/model creation/checkpoint serialization. RSS is process-lifetime."
+      },
+      "checkpoint_sha256": "8936436abe56349dda8a1d5b545264da9106224b5f1c54aeab8e536a21f3067c",
+      "environment_sha256": "5cceeee8bbcbdbc5f97cab3adbf10b1093db98bfb28647476606a2263777e7f0",
+      "data_manifest_sha256": "ce3a6ec093fc4105b6abb1c5cf7331610022280bcd71672b3513d7408eea75c2",
+      "record_sha256": "25230c832851e518178b8293e8f9c8b3d8c0b86fcba8375027de3e11c88855c3",
+      "checkpoint_present": true
+    },
+    {
+      "schema_version": 1,
+      "status": "completed",
+      "identity": {
+        "kind": "single",
+        "model_family": "multihead",
+        "seed": 44,
+        "tasks": [
+          "organamnist"
+        ],
+        "name": "reference026_single_seed44"
+      },
+      "config_sha256": "e74b516d3efcfe2c5c82ea040544bb2942f66f2f0bd434656535b1debc941068",
+      "test_accuracy": {
+        "organamnist": 89.7289
+      },
+      "test_samples": {
+        "organamnist": 17778
+      },
+      "history": [
+        {
+          "epoch": 1,
+          "optimizer_steps": 270,
+          "validation_loss": 0.1972,
+          "validation_per_task": {
+            "organamnist": {
+              "loss": 0.1972,
+              "accuracy": 95.4552
+            }
+          }
+        },
+        {
+          "epoch": 2,
+          "optimizer_steps": 270,
+          "validation_loss": 0.1689,
+          "validation_per_task": {
+            "organamnist": {
+              "loss": 0.1689,
+              "accuracy": 95.6863
+            }
+          }
+        },
+        {
+          "epoch": 3,
+          "optimizer_steps": 270,
+          "validation_loss": 0.1692,
+          "validation_per_task": {
+            "organamnist": {
+              "loss": 0.1692,
+              "accuracy": 96.3026
+            }
+          }
+        },
+        {
+          "epoch": 4,
+          "optimizer_steps": 270,
+          "validation_loss": 0.1803,
+          "validation_per_task": {
+            "organamnist": {
+              "loss": 0.1803,
+              "accuracy": 95.6401
+            }
+          }
+        },
+        {
+          "epoch": 5,
+          "optimizer_steps": 270,
+          "validation_loss": 0.1673,
+          "validation_per_task": {
+            "organamnist": {
+              "loss": 0.1673,
+              "accuracy": 96.5183
+            }
+          }
+        },
+        {
+          "epoch": 6,
+          "optimizer_steps": 270,
+          "validation_loss": 0.1536,
+          "validation_per_task": {
+            "organamnist": {
+              "loss": 0.1536,
+              "accuracy": 96.8264
+            }
+          }
+        },
+        {
+          "epoch": 7,
+          "optimizer_steps": 270,
+          "validation_loss": 0.1409,
+          "validation_per_task": {
+            "organamnist": {
+              "loss": 0.1409,
+              "accuracy": 97.0421
+            }
+          }
+        },
+        {
+          "epoch": 8,
+          "optimizer_steps": 270,
+          "validation_loss": 0.1992,
+          "validation_per_task": {
+            "organamnist": {
+              "loss": 0.1992,
+              "accuracy": 95.9945
+            }
+          }
+        },
+        {
+          "epoch": 9,
+          "optimizer_steps": 270,
+          "validation_loss": 0.2545,
+          "validation_per_task": {
+            "organamnist": {
+              "loss": 0.2545,
+              "accuracy": 94.839
+            }
+          }
+        },
+        {
+          "epoch": 10,
+          "optimizer_steps": 270,
+          "validation_loss": 0.1784,
+          "validation_per_task": {
+            "organamnist": {
+              "loss": 0.1784,
+              "accuracy": 96.1639
+            }
+          }
+        }
+      ],
+      "early_stopping": {
+        "criterion": "validation_loss",
+        "mode": "min",
+        "patience": 3,
+        "min_delta": 0.0,
+        "epochs_run": 10,
+        "best_epoch": 7,
+        "best_validation_loss": 0.1409,
+        "stop_reason": "patience",
+        "restored_best_state": true
+      },
+      "parameters": {
+        "schema_version": 1,
+        "total_parameters": 11193441,
+        "trainable_parameters": 11193441,
+        "backbone_parameters": 11176512,
+        "head_parameters": 16929,
+        "head_parameters_per_task": {
+          "pathmnist": 4617,
+          "dermamnist": 3591,
+          "octmnist": 2052,
+          "pneumoniamnist": 1026,
+          "organamnist": 5643
+        },
+        "adapter_parameters_total": 0,
+        "adapter_parameters_per_task": {},
+        "seen_task_adapter_parameters": 0,
+        "seen_tasks": [
+          "organamnist"
+        ],
+        "parameter_growth_percent": 0.0,
+        "parameter_tensor_bytes": 44773764,
+        "model_buffer_tensor_bytes": 38560,
+        "note": "All heads/adapters are allocated upfront. Seen-task count is descriptive, not incremental allocation."
+      },
+      "observation": {
+        "measured_run_wall_seconds": 67.7954788999632,
+        "cuda_peak_allocated_bytes": 308358144,
+        "cuda_peak_reserved_bytes": 327155712,
+        "process_lifetime_peak_rss_bytes": 1705590784,
+        "pid": 17404,
+        "note": "Wall time covers fitting, validation and final test; excludes data audit/model creation/checkpoint serialization. RSS is process-lifetime."
+      },
+      "checkpoint_sha256": "99b8107d1f9d5a4afbecd04c4bd984d9154e787c1097776a82b363b4e3a31ed6",
+      "environment_sha256": "5cceeee8bbcbdbc5f97cab3adbf10b1093db98bfb28647476606a2263777e7f0",
+      "data_manifest_sha256": "ce3a6ec093fc4105b6abb1c5cf7331610022280bcd71672b3513d7408eea75c2",
+      "record_sha256": "e7e6e4e77021e314c116ccfe50df4be983bce26585d715b4ddfb031b8edce653",
+      "checkpoint_present": true
+    },
+    {
+      "schema_version": 1,
+      "status": "completed",
+      "identity": {
+        "kind": "joint",
+        "model_family": "multihead",
+        "seed": 44,
+        "tasks": [
+          "pathmnist",
+          "dermamnist",
+          "octmnist",
+          "pneumoniamnist",
+          "organamnist"
+        ],
+        "name": "reference027_joint_seed44"
+      },
+      "config_sha256": "e74b516d3efcfe2c5c82ea040544bb2942f66f2f0bd434656535b1debc941068",
+      "test_accuracy": {
+        "pathmnist": 8.1755,
+        "dermamnist": 66.8828,
+        "octmnist": 25.1,
+        "pneumoniamnist": 67.6282,
+        "organamnist": 63.2411
+      },
+      "test_samples": {
+        "pathmnist": 7180,
+        "dermamnist": 2005,
+        "octmnist": 1000,
+        "pneumoniamnist": 624,
+        "organamnist": 17778
+      },
+      "history": [
+        {
+          "epoch": 1,
+          "optimizer_steps": 761,
+          "validation_loss": 3.34424,
+          "validation_per_task": {
+            "pathmnist": {
+              "loss": 9.769,
+              "accuracy": 17.0132
+            },
+            "dermamnist": {
+              "loss": 3.2663,
+              "accuracy": 66.8993
+            },
+            "octmnist": {
+              "loss": 2.2607,
+              "accuracy": 47.2766
+            },
+            "pneumoniamnist": {
+              "loss": 0.6077,
+              "accuracy": 84.9237
+            },
+            "organamnist": {
+              "loss": 0.8175,
+              "accuracy": 76.9835
+            }
+          }
+        },
+        {
+          "epoch": 2,
+          "optimizer_steps": 761,
+          "validation_loss": 4.47204,
+          "validation_per_task": {
+            "pathmnist": {
+              "loss": 11.9625,
+              "accuracy": 17.0032
+            },
+            "dermamnist": {
+              "loss": 5.0601,
+              "accuracy": 66.999
+            },
+            "octmnist": {
+              "loss": 2.1292,
+              "accuracy": 47.3597
+            },
+            "pneumoniamnist": {
+              "loss": 0.7848,
+              "accuracy": 83.2061
+            },
+            "organamnist": {
+              "loss": 2.4236,
+              "accuracy": 59.8829
+            }
+          }
+        },
+        {
+          "epoch": 3,
+          "optimizer_steps": 761,
+          "validation_loss": 4.55124,
+          "validation_per_task": {
+            "pathmnist": {
+              "loss": 13.5068,
+              "accuracy": 15.6437
+            },
+            "dermamnist": {
+              "loss": 4.5578,
+              "accuracy": 66.7996
+            },
+            "octmnist": {
+              "loss": 1.6671,
+              "accuracy": 48.6706
+            },
+            "pneumoniamnist": {
+              "loss": 1.176,
+              "accuracy": 82.2519
+            },
+            "organamnist": {
+              "loss": 1.8485,
+              "accuracy": 67.6013
+            }
+          }
+        },
+        {
+          "epoch": 4,
+          "optimizer_steps": 761,
+          "validation_loss": 5.05528,
+          "validation_per_task": {
+            "pathmnist": {
+              "loss": 15.1504,
+              "accuracy": 13.2847
+            },
+            "dermamnist": {
+              "loss": 5.332,
+              "accuracy": 67.0987
+            },
+            "octmnist": {
+              "loss": 1.408,
+              "accuracy": 36.503
+            },
+            "pneumoniamnist": {
+              "loss": 0.6982,
+              "accuracy": 84.9237
+            },
+            "organamnist": {
+              "loss": 2.6878,
+              "accuracy": 60.3451
+            }
+          }
+        }
+      ],
+      "early_stopping": {
+        "criterion": "validation_loss",
+        "mode": "min",
+        "patience": 3,
+        "min_delta": 0.0,
+        "epochs_run": 4,
+        "best_epoch": 1,
+        "best_validation_loss": 3.34424,
+        "stop_reason": "patience",
+        "restored_best_state": true
+      },
+      "parameters": {
+        "schema_version": 1,
+        "total_parameters": 11193441,
+        "trainable_parameters": 11193441,
+        "backbone_parameters": 11176512,
+        "head_parameters": 16929,
+        "head_parameters_per_task": {
+          "pathmnist": 4617,
+          "dermamnist": 3591,
+          "octmnist": 2052,
+          "pneumoniamnist": 1026,
+          "organamnist": 5643
+        },
+        "adapter_parameters_total": 0,
+        "adapter_parameters_per_task": {},
+        "seen_task_adapter_parameters": 0,
+        "seen_tasks": [
+          "pathmnist",
+          "dermamnist",
+          "octmnist",
+          "pneumoniamnist",
+          "organamnist"
+        ],
+        "parameter_growth_percent": 0.0,
+        "parameter_tensor_bytes": 44773764,
+        "model_buffer_tensor_bytes": 38560,
+        "note": "All heads/adapters are allocated upfront. Seen-task count is descriptive, not incremental allocation."
+      },
+      "observation": {
+        "measured_run_wall_seconds": 470.7995885000564,
+        "cuda_peak_allocated_bytes": 505700352,
+        "cuda_peak_reserved_bytes": 517996544,
+        "process_lifetime_peak_rss_bytes": 2028642304,
+        "pid": 20900,
+        "note": "Wall time covers fitting, validation and final test; excludes data audit/model creation/checkpoint serialization. RSS is process-lifetime."
+      },
+      "checkpoint_sha256": "f54038034f78bc491ad92e4888c41b42435bfd1226e12ca6f59e167f2d2364ae",
+      "environment_sha256": "5cceeee8bbcbdbc5f97cab3adbf10b1093db98bfb28647476606a2263777e7f0",
+      "data_manifest_sha256": "ce3a6ec093fc4105b6abb1c5cf7331610022280bcd71672b3513d7408eea75c2",
+      "record_sha256": "d875941610978e664c7381647ef14c8b816a65c7cd33b244d7344d8a4b3840b3",
+      "checkpoint_present": true
+    }
+  ],
+  "summary": [
+    {
+      "kind": "joint",
+      "model_family": "multihead",
+      "tasks": [
+        "pathmnist",
+        "dermamnist",
+        "octmnist",
+        "pneumoniamnist",
+        "organamnist"
+      ],
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "n": 3,
+      "accuracy_mean": 46.40177333333333,
+      "accuracy_sample_std": 1.1727015948370407
+    },
+    {
+      "kind": "random_init",
+      "model_family": "adapter",
+      "tasks": [
+        "pathmnist",
+        "dermamnist",
+        "octmnist",
+        "pneumoniamnist",
+        "organamnist"
+      ],
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "n": 3,
+      "accuracy_mean": 24.710273333333333,
+      "accuracy_sample_std": 2.8671524503823185
+    },
+    {
+      "kind": "random_init",
+      "model_family": "freeze",
+      "tasks": [
+        "pathmnist",
+        "dermamnist",
+        "octmnist",
+        "pneumoniamnist",
+        "organamnist"
+      ],
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "n": 3,
+      "accuracy_mean": 24.710273333333333,
+      "accuracy_sample_std": 2.8671524503823185
+    },
+    {
+      "kind": "random_init",
+      "model_family": "multihead",
+      "tasks": [
+        "pathmnist",
+        "dermamnist",
+        "octmnist",
+        "pneumoniamnist",
+        "organamnist"
+      ],
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "n": 3,
+      "accuracy_mean": 24.710273333333333,
+      "accuracy_sample_std": 2.8671524503823185
+    },
+    {
+      "kind": "single",
+      "model_family": "multihead",
+      "tasks": [
+        "dermamnist"
+      ],
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "n": 3,
+      "accuracy_mean": 73.59933333333333,
+      "accuracy_sample_std": 0.7352596570826713
+    },
+    {
+      "kind": "single",
+      "model_family": "multihead",
+      "tasks": [
+        "octmnist"
+      ],
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "n": 3,
+      "accuracy_mean": 72.2,
+      "accuracy_sample_std": 2.233830790368867
+    },
+    {
+      "kind": "single",
+      "model_family": "multihead",
+      "tasks": [
+        "organamnist"
+      ],
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "n": 3,
+      "accuracy_mean": 88.93576666666667,
+      "accuracy_sample_std": 1.0598901845631612
+    },
+    {
+      "kind": "single",
+      "model_family": "multihead",
+      "tasks": [
+        "pathmnist"
+      ],
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "n": 3,
+      "accuracy_mean": 74.98606666666667,
+      "accuracy_sample_std": 4.865646384945511
+    },
+    {
+      "kind": "single",
+      "model_family": "multihead",
+      "tasks": [
+        "pneumoniamnist"
+      ],
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "n": 3,
+      "accuracy_mean": 84.29486666666666,
+      "accuracy_sample_std": 2.243557142872304
+    }
+  ],
+  "checkpoint_archive_complete": true
+}

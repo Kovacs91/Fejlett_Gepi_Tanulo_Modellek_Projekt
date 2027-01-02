@@ -1,0 +1,43 @@
+{
+    "experiment_name": "wp5_dissimilar_alternating_sequential_cfg1334b1fa72ea",
+    "seed": 42,
+    "timestamp": "2027-01-02 06:54:45",
+    "task_order": [
+        "dermamnist",
+        "octmnist",
+        "pathmnist",
+        "pneumoniamnist",
+        "organamnist"
+    ],
+    "final_average_accuracy": 51.0846,
+    "backward_transfer": -35.223,
+    "average_forgetting": 35.223,
+    "forward_transfer_pre": 27.5055,
+    "forward_transfer_single": null,
+    "step_average_accuracies": {
+        "Step_1_dermamnist": 74.1646,
+        "Step_2_octmnist": 68.0914,
+        "Step_3_pathmnist": 57.2849,
+        "Step_4_pneumoniamnist": 47.0225,
+        "Step_5_organamnist": 51.0846
+    },
+    "bwt_per_task": {
+        "dermamnist": -7.2818,
+        "octmnist": -38.3,
+        "pathmnist": -76.2396,
+        "pneumoniamnist": -19.0705
+    },
+    "forgetting_per_task": {
+        "dermamnist": 7.2818,
+        "octmnist": 38.3,
+        "pathmnist": 76.2396,
+        "pneumoniamnist": 19.0705
+    },
+    "fwt_pre_per_task": {
+        "octmnist": 25.0,
+        "pathmnist": 12.5209,
+        "pneumoniamnist": 62.5,
+        "organamnist": 10.0011
+    },
+    "fwt_single_per_task": {}
+}

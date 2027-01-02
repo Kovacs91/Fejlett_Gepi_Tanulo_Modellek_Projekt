@@ -1,0 +1,6 @@
+distance_kind,method,closest_orders,furthest_orders,closest_adjacent_distance,furthest_adjacent_distance,n_seeds,closest_minus_furthest_forgetting_mean_pp,closest_minus_furthest_forgetting_seed_sample_std_pp,interpretation
+pixel_wasserstein,sequential,"[""similar_first""]","[""dissimilar_alternating""]",0.190142060991063,0.28417684156996137,3,5.191675000000001,6.379589185882196,more_forgetting_in_closest_observed_orders
+pixel_wasserstein,replay,"[""similar_first""]","[""dissimilar_alternating""]",0.190142060991063,0.28417684156996137,3,-3.053733333333335,4.6474093983458475,less_forgetting_in_closest_observed_orders
+pixel_wasserstein,ewc,"[""similar_first""]","[""dissimilar_alternating""]",0.190142060991063,0.28417684156996137,3,5.815983333333332,5.302777074640547,more_forgetting_in_closest_observed_orders
+pixel_wasserstein,freeze,"[""similar_first""]","[""dissimilar_alternating""]",0.190142060991063,0.28417684156996137,3,0.0,0.0,no_observed_mean_difference
+pixel_wasserstein,adapter,"[""similar_first""]","[""dissimilar_alternating""]",0.190142060991063,0.28417684156996137,3,0.0,0.0,no_observed_mean_difference

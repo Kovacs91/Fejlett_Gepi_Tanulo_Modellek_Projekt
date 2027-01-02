@@ -1,0 +1,50 @@
+START 26 / 60 dissimilar_alternating sequential 44
+
+  Fázis [1/5] - sequential - tanítás: DERMAMNIST
+    epoch 1/10 - Val Acc (dermamnist): 71.78%
+    epoch 2/10 - Val Acc (dermamnist): 72.98%
+    epoch 3/10 - Val Acc (dermamnist): 73.18%
+    epoch 4/10 - Val Acc (dermamnist): 74.98%
+    epoch 5/10 - Val Acc (dermamnist): 72.08%
+    epoch 6/10 - Val Acc (dermamnist): 75.77%
+    epoch 7/10 - Val Acc (dermamnist): 73.48%
+    epoch 8/10 - Val Acc (dermamnist): 74.98%
+
+  Fázis [2/5] - sequential - tanítás: OCTMNIST
+    epoch 1/10 - Val Acc (octmnist): 83.43%
+    epoch 2/10 - Val Acc (octmnist): 78.84%
+    epoch 3/10 - Val Acc (octmnist): 86.65%
+    epoch 4/10 - Val Acc (octmnist): 88.28%
+    epoch 5/10 - Val Acc (octmnist): 87.49%
+    epoch 6/10 - Val Acc (octmnist): 89.87%
+    epoch 7/10 - Val Acc (octmnist): 82.97%
+    epoch 8/10 - Val Acc (octmnist): 87.59%
+    epoch 9/10 - Val Acc (octmnist): 84.80%
+
+  Fázis [3/5] - sequential - tanítás: PATHMNIST
+    epoch 1/10 - Val Acc (pathmnist): 72.14%
+    epoch 2/10 - Val Acc (pathmnist): 80.44%
+    epoch 3/10 - Val Acc (pathmnist): 88.23%
+    epoch 4/10 - Val Acc (pathmnist): 91.06%
+    epoch 5/10 - Val Acc (pathmnist): 89.70%
+    epoch 6/10 - Val Acc (pathmnist): 88.38%
+    epoch 7/10 - Val Acc (pathmnist): 89.78%
+
+  Fázis [4/5] - sequential - tanítás: PNEUMONIAMNIST
+    epoch 1/10 - Val Acc (pneumoniamnist): 95.23%
+    epoch 2/10 - Val Acc (pneumoniamnist): 96.18%
+    epoch 3/10 - Val Acc (pneumoniamnist): 95.99%
+    epoch 4/10 - Val Acc (pneumoniamnist): 95.61%
+    epoch 5/10 - Val Acc (pneumoniamnist): 95.99%
+
+  Fázis [5/5] - sequential - tanítás: ORGANAMNIST
+    epoch 1/10 - Val Acc (organamnist): 96.56%
+    epoch 2/10 - Val Acc (organamnist): 94.68%
+    epoch 3/10 - Val Acc (organamnist): 97.18%
+    epoch 4/10 - Val Acc (organamnist): 96.50%
+Ábra sikeresen elmentve: C:\Users\KomPhone\Documents\CrashWay\egyetem\Mester\GepiTanulas\Fejlett_Gepi_Tanulo_Modellek_Projekt\results\full_research_20270102T004458_936071Z_ec74e99e\wp5_026_attempt1\output\wp5_dissimilar_alternating_sequential_cfg043d5ea98c8d_seed44_heatmap.png
+Eredmények elmentve:
+  -> JSON: C:\Users\KomPhone\Documents\CrashWay\egyetem\Mester\GepiTanulas\Fejlett_Gepi_Tanulo_Modellek_Projekt\results\full_research_20270102T004458_936071Z_ec74e99e\wp5_026_attempt1\output\wp5_dissimilar_alternating_sequential_cfg043d5ea98c8d_seed44_metrics.json
+  -> nyers mátrix: C:\Users\KomPhone\Documents\CrashWay\egyetem\Mester\GepiTanulas\Fejlett_Gepi_Tanulo_Modellek_Projekt\results\full_research_20270102T004458_936071Z_ec74e99e\wp5_026_attempt1\output\wp5_dissimilar_alternating_sequential_cfg043d5ea98c8d_seed44_R_matrix.csv
+  -> konfiguráció: C:\Users\KomPhone\Documents\CrashWay\egyetem\Mester\GepiTanulas\Fejlett_Gepi_Tanulo_Modellek_Projekt\results\full_research_20270102T004458_936071Z_ec74e99e\wp5_026_attempt1\output\wp5_dissimilar_alternating_sequential_cfg043d5ea98c8d_seed44_config.json
+  -> A_T = 50.18% | BWT = -34.92% | Felejtés = 34.92% | idő = 325s

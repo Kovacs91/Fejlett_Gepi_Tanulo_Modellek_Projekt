@@ -1,0 +1,42 @@
+START 22 / 60 dissimilar_alternating replay 43
+
+  Fázis [1/5] - replay - tanítás: DERMAMNIST
+    epoch 1/10 - Val Acc (dermamnist): 71.09%
+    epoch 2/10 - Val Acc (dermamnist): 73.28%
+    epoch 3/10 - Val Acc (dermamnist): 74.88%
+    epoch 4/10 - Val Acc (dermamnist): 72.58%
+    epoch 5/10 - Val Acc (dermamnist): 71.59%
+    epoch 6/10 - Val Acc (dermamnist): 73.68%
+
+  Fázis [2/5] - replay - tanítás: OCTMNIST
+    epoch 1/10 - Val Acc (octmnist): 52.30%
+    epoch 2/10 - Val Acc (octmnist): 51.53%
+    epoch 3/10 - Val Acc (octmnist): 50.78%
+    epoch 4/10 - Val Acc (octmnist): 53.88%
+
+  Fázis [3/5] - replay - tanítás: PATHMNIST
+    epoch 1/10 - Val Acc (pathmnist): 17.89%
+    epoch 2/10 - Val Acc (pathmnist): 15.73%
+    epoch 3/10 - Val Acc (pathmnist): 14.67%
+    epoch 4/10 - Val Acc (pathmnist): 19.06%
+
+  Fázis [4/5] - replay - tanítás: PNEUMONIAMNIST
+    epoch 1/10 - Val Acc (pneumoniamnist): 92.94%
+    epoch 2/10 - Val Acc (pneumoniamnist): 93.51%
+    epoch 3/10 - Val Acc (pneumoniamnist): 92.56%
+    epoch 4/10 - Val Acc (pneumoniamnist): 84.35%
+
+  Fázis [5/5] - replay - tanítás: ORGANAMNIST
+    epoch 1/10 - Val Acc (organamnist): 77.23%
+    epoch 2/10 - Val Acc (organamnist): 76.31%
+    epoch 3/10 - Val Acc (organamnist): 74.46%
+    epoch 4/10 - Val Acc (organamnist): 79.22%
+    epoch 5/10 - Val Acc (organamnist): 71.22%
+findfont: Failed to find font weight semibold for Arial, now using 700.
+findfont: Failed to find font weight semibold for Arial, now using 700.
+Ábra sikeresen elmentve: C:\Users\KomPhone\Documents\CrashWay\egyetem\Mester\GepiTanulas\Fejlett_Gepi_Tanulo_Modellek_Projekt\results\full_research_20270102T004458_936071Z_ec74e99e\wp5_022_attempt1\output\wp5_dissimilar_alternating_replay_cfg447e69471c06_seed43_heatmap.png
+Eredmények elmentve:
+  -> JSON: C:\Users\KomPhone\Documents\CrashWay\egyetem\Mester\GepiTanulas\Fejlett_Gepi_Tanulo_Modellek_Projekt\results\full_research_20270102T004458_936071Z_ec74e99e\wp5_022_attempt1\output\wp5_dissimilar_alternating_replay_cfg447e69471c06_seed43_metrics.json
+  -> nyers mátrix: C:\Users\KomPhone\Documents\CrashWay\egyetem\Mester\GepiTanulas\Fejlett_Gepi_Tanulo_Modellek_Projekt\results\full_research_20270102T004458_936071Z_ec74e99e\wp5_022_attempt1\output\wp5_dissimilar_alternating_replay_cfg447e69471c06_seed43_R_matrix.csv
+  -> konfiguráció: C:\Users\KomPhone\Documents\CrashWay\egyetem\Mester\GepiTanulas\Fejlett_Gepi_Tanulo_Modellek_Projekt\results\full_research_20270102T004458_936071Z_ec74e99e\wp5_022_attempt1\output\wp5_dissimilar_alternating_replay_cfg447e69471c06_seed43_config.json
+  -> A_T = 48.92% | BWT = -3.80% | Felejtés = 3.86% | idő = 380s

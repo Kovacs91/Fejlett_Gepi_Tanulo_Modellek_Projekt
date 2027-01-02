@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "status": "completed",
+  "experiment_name": "wp5_dissimilar_alternating_adapter_cfg447e69471c06",
+  "seed": 43,
+  "method": "adapter",
+  "order_name": "dissimilar_alternating"
+}

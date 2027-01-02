@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "method": "replay",
+  "seed": 44,
+  "variant": "replay_b200",
+  "device": "cuda",
+  "parameters": {
+    "schema_version": 1,
+    "total_parameters": 11193441,
+    "trainable_parameters": 11193441,
+    "backbone_parameters": 11176512,
+    "head_parameters": 16929,
+    "head_parameters_per_task": {
+      "pathmnist": 4617,
+      "dermamnist": 3591,
+      "octmnist": 2052,
+      "pneumoniamnist": 1026,
+      "organamnist": 5643
+    },
+    "adapter_parameters_total": 0,
+    "adapter_parameters_per_task": {},
+    "seen_task_adapter_parameters": 0,
+    "seen_tasks": [
+      "pathmnist",
+      "dermamnist",
+      "octmnist",
+      "pneumoniamnist",
+      "organamnist"
+    ],
+    "parameter_growth_percent": 0.0,
+    "parameter_tensor_bytes": 44773764,
+    "model_buffer_tensor_bytes": 38560,
+    "note": "All heads/adapters are allocated upfront. Seen-task count is descriptive, not incremental allocation."
+  },
+  "observation": {
+    "measured_run_wall_seconds": 463.2708030999638,
+    "cuda_peak_allocated_bytes": 358458368,
+    "cuda_peak_reserved_bytes": 402653184,
+    "process_lifetime_peak_rss_bytes": 2078248960,
+    "pid": 26800,
+    "note": "Wall time covers runner call including evaluation/saving, excludes downloads, final re-evaluation/checkpoint and report export. RSS is process-lifetime, not per-run."
+  },
+  "replay_buffer_tensor_bytes": 1883200,
+  "method_state_tensor_bytes": 0,
+  "persistent_tensor_bytes": 46695524,
+  "environment_sha256": "7ea4869248c1fa8499b3b539aed1789f0cd532225742a34bda10520ff628910e",
+  "data_manifest_sha256": "6dde9c401e976832d996f0894e1fc744131d54eda7f25b7d96d3031dd8aecee9"
+}

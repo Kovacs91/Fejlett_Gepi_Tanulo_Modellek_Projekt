@@ -1,0 +1,47 @@
+START wp4_cmp_sequential_cfg05ca12f72d72 seed 43
+
+  Fázis [1/5] - sequential - tanítás: PATHMNIST
+    epoch 1/10 - Val Acc (pathmnist): 60.90%
+    epoch 2/10 - Val Acc (pathmnist): 78.11%
+    epoch 3/10 - Val Acc (pathmnist): 82.58%
+    epoch 4/10 - Val Acc (pathmnist): 90.99%
+    epoch 5/10 - Val Acc (pathmnist): 78.17%
+    epoch 6/10 - Val Acc (pathmnist): 87.76%
+    epoch 7/10 - Val Acc (pathmnist): 89.45%
+
+  Fázis [2/5] - sequential - tanítás: DERMAMNIST
+    epoch 1/10 - Val Acc (dermamnist): 71.39%
+    epoch 2/10 - Val Acc (dermamnist): 73.78%
+    epoch 3/10 - Val Acc (dermamnist): 73.78%
+    epoch 4/10 - Val Acc (dermamnist): 75.67%
+    epoch 5/10 - Val Acc (dermamnist): 72.58%
+    epoch 6/10 - Val Acc (dermamnist): 74.28%
+    epoch 7/10 - Val Acc (dermamnist): 74.68%
+
+  Fázis [3/5] - sequential - tanítás: OCTMNIST
+    epoch 1/10 - Val Acc (octmnist): 62.76%
+    epoch 2/10 - Val Acc (octmnist): 87.49%
+    epoch 3/10 - Val Acc (octmnist): 80.90%
+    epoch 4/10 - Val Acc (octmnist): 78.88%
+    epoch 5/10 - Val Acc (octmnist): 87.32%
+
+  Fázis [4/5] - sequential - tanítás: PNEUMONIAMNIST
+    epoch 1/10 - Val Acc (pneumoniamnist): 92.18%
+    epoch 2/10 - Val Acc (pneumoniamnist): 96.37%
+    epoch 3/10 - Val Acc (pneumoniamnist): 96.18%
+    epoch 4/10 - Val Acc (pneumoniamnist): 96.18%
+    epoch 5/10 - Val Acc (pneumoniamnist): 94.85%
+    epoch 6/10 - Val Acc (pneumoniamnist): 96.37%
+
+  Fázis [5/5] - sequential - tanítás: ORGANAMNIST
+    epoch 1/10 - Val Acc (organamnist): 96.10%
+    epoch 2/10 - Val Acc (organamnist): 95.75%
+    epoch 3/10 - Val Acc (organamnist): 95.55%
+    epoch 4/10 - Val Acc (organamnist): 96.21%
+Ábra sikeresen elmentve: C:\Users\KomPhone\Documents\CrashWay\egyetem\Mester\GepiTanulas\Fejlett_Gepi_Tanulo_Modellek_Projekt\results\full_research_20270102T004458_936071Z_ec74e99e\wp4_008_attempt1\output\wp4_cmp_sequential_cfg05ca12f72d72_seed43_heatmap.png
+Eredmények elmentve:
+  -> JSON: C:\Users\KomPhone\Documents\CrashWay\egyetem\Mester\GepiTanulas\Fejlett_Gepi_Tanulo_Modellek_Projekt\results\full_research_20270102T004458_936071Z_ec74e99e\wp4_008_attempt1\output\wp4_cmp_sequential_cfg05ca12f72d72_seed43_metrics.json
+  -> nyers mátrix: C:\Users\KomPhone\Documents\CrashWay\egyetem\Mester\GepiTanulas\Fejlett_Gepi_Tanulo_Modellek_Projekt\results\full_research_20270102T004458_936071Z_ec74e99e\wp4_008_attempt1\output\wp4_cmp_sequential_cfg05ca12f72d72_seed43_R_matrix.csv
+  -> konfiguráció: C:\Users\KomPhone\Documents\CrashWay\egyetem\Mester\GepiTanulas\Fejlett_Gepi_Tanulo_Modellek_Projekt\results\full_research_20270102T004458_936071Z_ec74e99e\wp4_008_attempt1\output\wp4_cmp_sequential_cfg05ca12f72d72_seed43_config.json
+  -> A_T = 51.03% | BWT = -35.85% | Felejtés = 35.85% | idő = 265s
+VERIFIED wp4_cmp_sequential_cfg05ca12f72d72_seed43

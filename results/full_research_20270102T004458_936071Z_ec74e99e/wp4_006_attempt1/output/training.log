@@ -1,0 +1,57 @@
+START wp4_cmp_freeze_cfg5bd4fadd2f48 seed 42
+
+  Fázis [1/5] - freeze - tanítás: PATHMNIST
+    epoch 1/10 - Val Acc (pathmnist): 74.08%
+    epoch 2/10 - Val Acc (pathmnist): 71.31%
+    epoch 3/10 - Val Acc (pathmnist): 66.13%
+    epoch 4/10 - Val Acc (pathmnist): 74.36%
+
+  Fázis [2/5] - freeze - tanítás: DERMAMNIST
+    -> gerinc befagyasztva (16,929 tanítható paraméter maradt)
+    epoch 1/10 - Val Acc (dermamnist): 65.00%
+    epoch 2/10 - Val Acc (dermamnist): 64.91%
+    epoch 3/10 - Val Acc (dermamnist): 67.00%
+    epoch 4/10 - Val Acc (dermamnist): 67.80%
+    epoch 5/10 - Val Acc (dermamnist): 66.60%
+    epoch 6/10 - Val Acc (dermamnist): 68.10%
+    epoch 7/10 - Val Acc (dermamnist): 67.50%
+    epoch 8/10 - Val Acc (dermamnist): 67.40%
+    epoch 9/10 - Val Acc (dermamnist): 68.00%
+    epoch 10/10 - Val Acc (dermamnist): 67.40%
+
+  Fázis [3/5] - freeze - tanítás: OCTMNIST
+    epoch 1/10 - Val Acc (octmnist): 50.29%
+    epoch 2/10 - Val Acc (octmnist): 48.63%
+    epoch 3/10 - Val Acc (octmnist): 50.99%
+    epoch 4/10 - Val Acc (octmnist): 48.80%
+
+  Fázis [4/5] - freeze - tanítás: PNEUMONIAMNIST
+    epoch 1/10 - Val Acc (pneumoniamnist): 76.91%
+    epoch 2/10 - Val Acc (pneumoniamnist): 78.05%
+    epoch 3/10 - Val Acc (pneumoniamnist): 81.30%
+    epoch 4/10 - Val Acc (pneumoniamnist): 81.30%
+    epoch 5/10 - Val Acc (pneumoniamnist): 80.73%
+    epoch 6/10 - Val Acc (pneumoniamnist): 80.53%
+    epoch 7/10 - Val Acc (pneumoniamnist): 79.39%
+    epoch 8/10 - Val Acc (pneumoniamnist): 82.25%
+    epoch 9/10 - Val Acc (pneumoniamnist): 82.25%
+    epoch 10/10 - Val Acc (pneumoniamnist): 82.25%
+
+  Fázis [5/5] - freeze - tanítás: ORGANAMNIST
+    epoch 1/10 - Val Acc (organamnist): 54.68%
+    epoch 2/10 - Val Acc (organamnist): 69.28%
+    epoch 3/10 - Val Acc (organamnist): 71.30%
+    epoch 4/10 - Val Acc (organamnist): 74.24%
+    epoch 5/10 - Val Acc (organamnist): 69.94%
+    epoch 6/10 - Val Acc (organamnist): 71.92%
+    epoch 7/10 - Val Acc (organamnist): 75.92%
+    epoch 8/10 - Val Acc (organamnist): 77.86%
+    epoch 9/10 - Val Acc (organamnist): 77.92%
+    epoch 10/10 - Val Acc (organamnist): 74.58%
+Ábra sikeresen elmentve: C:\Users\KomPhone\Documents\CrashWay\egyetem\Mester\GepiTanulas\Fejlett_Gepi_Tanulo_Modellek_Projekt\results\full_research_20270102T004458_936071Z_ec74e99e\wp4_006_attempt1\output\wp4_cmp_freeze_cfg5bd4fadd2f48_seed42_heatmap.png
+Eredmények elmentve:
+  -> JSON: C:\Users\KomPhone\Documents\CrashWay\egyetem\Mester\GepiTanulas\Fejlett_Gepi_Tanulo_Modellek_Projekt\results\full_research_20270102T004458_936071Z_ec74e99e\wp4_006_attempt1\output\wp4_cmp_freeze_cfg5bd4fadd2f48_seed42_metrics.json
+  -> nyers mátrix: C:\Users\KomPhone\Documents\CrashWay\egyetem\Mester\GepiTanulas\Fejlett_Gepi_Tanulo_Modellek_Projekt\results\full_research_20270102T004458_936071Z_ec74e99e\wp4_006_attempt1\output\wp4_cmp_freeze_cfg5bd4fadd2f48_seed42_R_matrix.csv
+  -> konfiguráció: C:\Users\KomPhone\Documents\CrashWay\egyetem\Mester\GepiTanulas\Fejlett_Gepi_Tanulo_Modellek_Projekt\results\full_research_20270102T004458_936071Z_ec74e99e\wp4_006_attempt1\output\wp4_cmp_freeze_cfg5bd4fadd2f48_seed42_config.json
+  -> A_T = 61.67% | BWT = 0.00% | Felejtés = 0.00% | idő = 205s
+VERIFIED wp4_cmp_freeze_cfg5bd4fadd2f48_seed42

@@ -1,0 +1,11 @@
+{
+  "final_test_accuracy": {
+    "pathmnist": 11.0167,
+    "dermamnist": 63.7905,
+    "octmnist": 25.5,
+    "pneumoniamnist": 84.7756,
+    "organamnist": 69.6816
+  },
+  "checkpoint_sha256": "8791d24011a7225b498720532698a605f9e5cdc0ba415a681ac454531cecc21e",
+  "note": "Full test splits; verification only, no model selection."
+}

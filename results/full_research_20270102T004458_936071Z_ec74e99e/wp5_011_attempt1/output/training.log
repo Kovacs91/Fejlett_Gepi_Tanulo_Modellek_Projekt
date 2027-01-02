@@ -1,0 +1,59 @@
+START 11 / 60 similar_first sequential 44
+
+  Fázis [1/5] - sequential - tanítás: DERMAMNIST
+    epoch 1/10 - Val Acc (dermamnist): 71.78%
+    epoch 2/10 - Val Acc (dermamnist): 72.98%
+    epoch 3/10 - Val Acc (dermamnist): 73.18%
+    epoch 4/10 - Val Acc (dermamnist): 74.98%
+    epoch 5/10 - Val Acc (dermamnist): 72.08%
+    epoch 6/10 - Val Acc (dermamnist): 75.77%
+    epoch 7/10 - Val Acc (dermamnist): 73.48%
+    epoch 8/10 - Val Acc (dermamnist): 74.98%
+
+  Fázis [2/5] - sequential - tanítás: PATHMNIST
+    epoch 1/10 - Val Acc (pathmnist): 76.16%
+    epoch 2/10 - Val Acc (pathmnist): 72.58%
+    epoch 3/10 - Val Acc (pathmnist): 85.87%
+    epoch 4/10 - Val Acc (pathmnist): 79.48%
+    epoch 5/10 - Val Acc (pathmnist): 89.08%
+    epoch 6/10 - Val Acc (pathmnist): 90.23%
+    epoch 7/10 - Val Acc (pathmnist): 82.28%
+    epoch 8/10 - Val Acc (pathmnist): 74.03%
+    epoch 9/10 - Val Acc (pathmnist): 78.95%
+
+  Fázis [3/5] - sequential - tanítás: ORGANAMNIST
+    epoch 1/10 - Val Acc (organamnist): 96.63%
+    epoch 2/10 - Val Acc (organamnist): 94.18%
+    epoch 3/10 - Val Acc (organamnist): 97.20%
+    epoch 4/10 - Val Acc (organamnist): 95.13%
+    epoch 5/10 - Val Acc (organamnist): 96.72%
+    epoch 6/10 - Val Acc (organamnist): 97.18%
+    epoch 7/10 - Val Acc (organamnist): 97.50%
+    epoch 8/10 - Val Acc (organamnist): 96.86%
+    epoch 9/10 - Val Acc (organamnist): 96.10%
+    epoch 10/10 - Val Acc (organamnist): 97.32%
+
+  Fázis [4/5] - sequential - tanítás: PNEUMONIAMNIST
+    epoch 1/10 - Val Acc (pneumoniamnist): 96.18%
+    epoch 2/10 - Val Acc (pneumoniamnist): 95.99%
+    epoch 3/10 - Val Acc (pneumoniamnist): 96.37%
+    epoch 4/10 - Val Acc (pneumoniamnist): 95.42%
+    epoch 5/10 - Val Acc (pneumoniamnist): 96.37%
+
+  Fázis [5/5] - sequential - tanítás: OCTMNIST
+    epoch 1/10 - Val Acc (octmnist): 83.39%
+    epoch 2/10 - Val Acc (octmnist): 85.70%
+    epoch 3/10 - Val Acc (octmnist): 87.22%
+    epoch 4/10 - Val Acc (octmnist): 84.06%
+    epoch 5/10 - Val Acc (octmnist): 88.36%
+    epoch 6/10 - Val Acc (octmnist): 87.75%
+    epoch 7/10 - Val Acc (octmnist): 87.81%
+    epoch 8/10 - Val Acc (octmnist): 89.52%
+    epoch 9/10 - Val Acc (octmnist): 89.33%
+    epoch 10/10 - Val Acc (octmnist): 91.39%
+Ábra sikeresen elmentve: C:\Users\KomPhone\Documents\CrashWay\egyetem\Mester\GepiTanulas\Fejlett_Gepi_Tanulo_Modellek_Projekt\results\full_research_20270102T004458_936071Z_ec74e99e\wp5_011_attempt1\output\wp5_similar_first_sequential_cfg67028b624007_seed44_heatmap.png
+Eredmények elmentve:
+  -> JSON: C:\Users\KomPhone\Documents\CrashWay\egyetem\Mester\GepiTanulas\Fejlett_Gepi_Tanulo_Modellek_Projekt\results\full_research_20270102T004458_936071Z_ec74e99e\wp5_011_attempt1\output\wp5_similar_first_sequential_cfg67028b624007_seed44_metrics.json
+  -> nyers mátrix: C:\Users\KomPhone\Documents\CrashWay\egyetem\Mester\GepiTanulas\Fejlett_Gepi_Tanulo_Modellek_Projekt\results\full_research_20270102T004458_936071Z_ec74e99e\wp5_011_attempt1\output\wp5_similar_first_sequential_cfg67028b624007_seed44_R_matrix.csv
+  -> konfiguráció: C:\Users\KomPhone\Documents\CrashWay\egyetem\Mester\GepiTanulas\Fejlett_Gepi_Tanulo_Modellek_Projekt\results\full_research_20270102T004458_936071Z_ec74e99e\wp5_011_attempt1\output\wp5_similar_first_sequential_cfg67028b624007_seed44_config.json
+  -> A_T = 44.81% | BWT = -40.83% | Felejtés = 40.83% | idő = 440s

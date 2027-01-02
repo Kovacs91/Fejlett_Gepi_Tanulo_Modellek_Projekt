@@ -1,0 +1,56 @@
+START 6 / 60 similar_first sequential 43
+
+  Fázis [1/5] - sequential - tanítás: DERMAMNIST
+    epoch 1/10 - Val Acc (dermamnist): 71.09%
+    epoch 2/10 - Val Acc (dermamnist): 73.28%
+    epoch 3/10 - Val Acc (dermamnist): 74.88%
+    epoch 4/10 - Val Acc (dermamnist): 72.58%
+    epoch 5/10 - Val Acc (dermamnist): 71.59%
+    epoch 6/10 - Val Acc (dermamnist): 73.68%
+
+  Fázis [2/5] - sequential - tanítás: PATHMNIST
+    epoch 1/10 - Val Acc (pathmnist): 82.82%
+    epoch 2/10 - Val Acc (pathmnist): 74.09%
+    epoch 3/10 - Val Acc (pathmnist): 84.83%
+    epoch 4/10 - Val Acc (pathmnist): 84.85%
+    epoch 5/10 - Val Acc (pathmnist): 88.12%
+    epoch 6/10 - Val Acc (pathmnist): 77.06%
+    epoch 7/10 - Val Acc (pathmnist): 91.53%
+    epoch 8/10 - Val Acc (pathmnist): 88.15%
+    epoch 9/10 - Val Acc (pathmnist): 84.29%
+    epoch 10/10 - Val Acc (pathmnist): 85.57%
+
+  Fázis [3/5] - sequential - tanítás: ORGANAMNIST
+    epoch 1/10 - Val Acc (organamnist): 95.30%
+    epoch 2/10 - Val Acc (organamnist): 97.07%
+    epoch 3/10 - Val Acc (organamnist): 96.36%
+    epoch 4/10 - Val Acc (organamnist): 96.46%
+    epoch 5/10 - Val Acc (organamnist): 96.13%
+
+  Fázis [4/5] - sequential - tanítás: PNEUMONIAMNIST
+    epoch 1/10 - Val Acc (pneumoniamnist): 91.98%
+    epoch 2/10 - Val Acc (pneumoniamnist): 95.61%
+    epoch 3/10 - Val Acc (pneumoniamnist): 96.76%
+    epoch 4/10 - Val Acc (pneumoniamnist): 95.42%
+    epoch 5/10 - Val Acc (pneumoniamnist): 96.95%
+    epoch 6/10 - Val Acc (pneumoniamnist): 97.14%
+
+  Fázis [5/5] - sequential - tanítás: OCTMNIST
+    epoch 1/10 - Val Acc (octmnist): 81.48%
+    epoch 2/10 - Val Acc (octmnist): 85.76%
+    epoch 3/10 - Val Acc (octmnist): 86.35%
+    epoch 4/10 - Val Acc (octmnist): 88.14%
+    epoch 5/10 - Val Acc (octmnist): 86.62%
+    epoch 6/10 - Val Acc (octmnist): 88.86%
+    epoch 7/10 - Val Acc (octmnist): 89.60%
+    epoch 8/10 - Val Acc (octmnist): 88.92%
+    epoch 9/10 - Val Acc (octmnist): 86.93%
+    epoch 10/10 - Val Acc (octmnist): 89.96%
+findfont: Failed to find font weight semibold for Arial, now using 700.
+findfont: Failed to find font weight semibold for Arial, now using 700.
+Ábra sikeresen elmentve: C:\Users\KomPhone\Documents\CrashWay\egyetem\Mester\GepiTanulas\Fejlett_Gepi_Tanulo_Modellek_Projekt\results\full_research_20270102T004458_936071Z_ec74e99e\wp5_006_attempt1\output\wp5_similar_first_sequential_cfgbcfd086828fb_seed43_heatmap.png
+Eredmények elmentve:
+  -> JSON: C:\Users\KomPhone\Documents\CrashWay\egyetem\Mester\GepiTanulas\Fejlett_Gepi_Tanulo_Modellek_Projekt\results\full_research_20270102T004458_936071Z_ec74e99e\wp5_006_attempt1\output\wp5_similar_first_sequential_cfgbcfd086828fb_seed43_metrics.json
+  -> nyers mátrix: C:\Users\KomPhone\Documents\CrashWay\egyetem\Mester\GepiTanulas\Fejlett_Gepi_Tanulo_Modellek_Projekt\results\full_research_20270102T004458_936071Z_ec74e99e\wp5_006_attempt1\output\wp5_similar_first_sequential_cfgbcfd086828fb_seed43_R_matrix.csv
+  -> konfiguráció: C:\Users\KomPhone\Documents\CrashWay\egyetem\Mester\GepiTanulas\Fejlett_Gepi_Tanulo_Modellek_Projekt\results\full_research_20270102T004458_936071Z_ec74e99e\wp5_006_attempt1\output\wp5_similar_first_sequential_cfgbcfd086828fb_seed43_config.json
+  -> A_T = 50.11% | BWT = -35.62% | Felejtés = 35.62% | idő = 430s

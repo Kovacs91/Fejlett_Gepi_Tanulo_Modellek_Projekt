@@ -1,0 +1,66 @@
+START 9 / 60 similar_first freeze 43
+
+  Fázis [1/5] - freeze - tanítás: DERMAMNIST
+    epoch 1/10 - Val Acc (dermamnist): 71.09%
+    epoch 2/10 - Val Acc (dermamnist): 73.28%
+    epoch 3/10 - Val Acc (dermamnist): 74.88%
+    epoch 4/10 - Val Acc (dermamnist): 72.58%
+    epoch 5/10 - Val Acc (dermamnist): 71.59%
+    epoch 6/10 - Val Acc (dermamnist): 73.68%
+
+  Fázis [2/5] - freeze - tanítás: PATHMNIST
+    -> gerinc befagyasztva (16,929 tanítható paraméter maradt)
+    epoch 1/10 - Val Acc (pathmnist): 56.98%
+    epoch 2/10 - Val Acc (pathmnist): 59.05%
+    epoch 3/10 - Val Acc (pathmnist): 60.50%
+    epoch 4/10 - Val Acc (pathmnist): 61.74%
+    epoch 5/10 - Val Acc (pathmnist): 61.38%
+    epoch 6/10 - Val Acc (pathmnist): 61.53%
+    epoch 7/10 - Val Acc (pathmnist): 62.56%
+    epoch 8/10 - Val Acc (pathmnist): 62.80%
+    epoch 9/10 - Val Acc (pathmnist): 63.27%
+    epoch 10/10 - Val Acc (pathmnist): 62.59%
+
+  Fázis [3/5] - freeze - tanítás: ORGANAMNIST
+    epoch 1/10 - Val Acc (organamnist): 74.21%
+    epoch 2/10 - Val Acc (organamnist): 76.81%
+    epoch 3/10 - Val Acc (organamnist): 79.20%
+    epoch 4/10 - Val Acc (organamnist): 80.48%
+    epoch 5/10 - Val Acc (organamnist): 81.48%
+    epoch 6/10 - Val Acc (organamnist): 82.56%
+    epoch 7/10 - Val Acc (organamnist): 83.44%
+    epoch 8/10 - Val Acc (organamnist): 84.16%
+    epoch 9/10 - Val Acc (organamnist): 83.47%
+    epoch 10/10 - Val Acc (organamnist): 83.92%
+
+  Fázis [4/5] - freeze - tanítás: PNEUMONIAMNIST
+    epoch 1/10 - Val Acc (pneumoniamnist): 79.96%
+    epoch 2/10 - Val Acc (pneumoniamnist): 81.11%
+    epoch 3/10 - Val Acc (pneumoniamnist): 82.44%
+    epoch 4/10 - Val Acc (pneumoniamnist): 83.78%
+    epoch 5/10 - Val Acc (pneumoniamnist): 85.50%
+    epoch 6/10 - Val Acc (pneumoniamnist): 86.83%
+    epoch 7/10 - Val Acc (pneumoniamnist): 86.83%
+    epoch 8/10 - Val Acc (pneumoniamnist): 86.64%
+    epoch 9/10 - Val Acc (pneumoniamnist): 87.40%
+    epoch 10/10 - Val Acc (pneumoniamnist): 87.98%
+
+  Fázis [5/5] - freeze - tanítás: OCTMNIST
+    epoch 1/10 - Val Acc (octmnist): 55.25%
+    epoch 2/10 - Val Acc (octmnist): 56.00%
+    epoch 3/10 - Val Acc (octmnist): 57.12%
+    epoch 4/10 - Val Acc (octmnist): 57.19%
+    epoch 5/10 - Val Acc (octmnist): 57.45%
+    epoch 6/10 - Val Acc (octmnist): 58.36%
+    epoch 7/10 - Val Acc (octmnist): 57.17%
+    epoch 8/10 - Val Acc (octmnist): 59.08%
+    epoch 9/10 - Val Acc (octmnist): 59.33%
+    epoch 10/10 - Val Acc (octmnist): 60.18%
+findfont: Failed to find font weight semibold for Arial, now using 700.
+findfont: Failed to find font weight semibold for Arial, now using 700.
+Ábra sikeresen elmentve: C:\Users\KomPhone\Documents\CrashWay\egyetem\Mester\GepiTanulas\Fejlett_Gepi_Tanulo_Modellek_Projekt\results\full_research_20270102T004458_936071Z_ec74e99e\wp5_009_attempt1\output\wp5_similar_first_freeze_cfgbcfd086828fb_seed43_heatmap.png
+Eredmények elmentve:
+  -> JSON: C:\Users\KomPhone\Documents\CrashWay\egyetem\Mester\GepiTanulas\Fejlett_Gepi_Tanulo_Modellek_Projekt\results\full_research_20270102T004458_936071Z_ec74e99e\wp5_009_attempt1\output\wp5_similar_first_freeze_cfgbcfd086828fb_seed43_metrics.json
+  -> nyers mátrix: C:\Users\KomPhone\Documents\CrashWay\egyetem\Mester\GepiTanulas\Fejlett_Gepi_Tanulo_Modellek_Projekt\results\full_research_20270102T004458_936071Z_ec74e99e\wp5_009_attempt1\output\wp5_similar_first_freeze_cfgbcfd086828fb_seed43_R_matrix.csv
+  -> konfiguráció: C:\Users\KomPhone\Documents\CrashWay\egyetem\Mester\GepiTanulas\Fejlett_Gepi_Tanulo_Modellek_Projekt\results\full_research_20270102T004458_936071Z_ec74e99e\wp5_009_attempt1\output\wp5_similar_first_freeze_cfgbcfd086828fb_seed43_config.json
+  -> A_T = 65.83% | BWT = 0.00% | Felejtés = 0.00% | idő = 361s

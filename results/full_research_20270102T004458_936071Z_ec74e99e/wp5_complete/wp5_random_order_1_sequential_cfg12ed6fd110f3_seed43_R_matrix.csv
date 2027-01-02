@@ -1,0 +1,6 @@
+,organamnist,dermamnist,octmnist,pneumoniamnist,pathmnist
+after_organamnist,89.3464,10.1746,22.1,64.1026,5.9889
+after_dermamnist,22.0441,72.7182,18.3,57.3718,12.2841
+after_octmnist,10.7886,66.8828,66.6,41.3462,7.0613
+after_pneumoniamnist,8.8143,66.8828,28.6,85.0962,17.8134
+after_pathmnist,9.1968,66.8828,24.9,62.5,80.195

@@ -1,0 +1,54 @@
+START 23 / 60 dissimilar_alternating ewc 43
+
+  Fázis [1/5] - ewc - tanítás: DERMAMNIST
+    epoch 1/10 - Val Acc (dermamnist): 71.09%
+    epoch 2/10 - Val Acc (dermamnist): 73.28%
+    epoch 3/10 - Val Acc (dermamnist): 74.88%
+    epoch 4/10 - Val Acc (dermamnist): 72.58%
+    epoch 5/10 - Val Acc (dermamnist): 71.59%
+    epoch 6/10 - Val Acc (dermamnist): 73.68%
+
+  Fázis [2/5] - ewc - tanítás: OCTMNIST
+    epoch 1/10 - Val Acc (octmnist): 69.67%
+    epoch 2/10 - Val Acc (octmnist): 47.30%
+    epoch 3/10 - Val Acc (octmnist): 56.28%
+    epoch 4/10 - Val Acc (octmnist): 54.75%
+
+  Fázis [3/5] - ewc - tanítás: PATHMNIST
+    epoch 1/10 - Val Acc (pathmnist): 69.71%
+    epoch 2/10 - Val Acc (pathmnist): 72.32%
+    epoch 3/10 - Val Acc (pathmnist): 69.33%
+    epoch 4/10 - Val Acc (pathmnist): 75.07%
+    epoch 5/10 - Val Acc (pathmnist): 78.11%
+    epoch 6/10 - Val Acc (pathmnist): 76.74%
+    epoch 7/10 - Val Acc (pathmnist): 77.32%
+    epoch 8/10 - Val Acc (pathmnist): 76.51%
+
+  Fázis [4/5] - ewc - tanítás: PNEUMONIAMNIST
+    epoch 1/10 - Val Acc (pneumoniamnist): 95.99%
+    epoch 2/10 - Val Acc (pneumoniamnist): 95.80%
+    epoch 3/10 - Val Acc (pneumoniamnist): 93.51%
+    epoch 4/10 - Val Acc (pneumoniamnist): 95.99%
+    epoch 5/10 - Val Acc (pneumoniamnist): 94.66%
+    epoch 6/10 - Val Acc (pneumoniamnist): 96.37%
+    epoch 7/10 - Val Acc (pneumoniamnist): 95.61%
+    epoch 8/10 - Val Acc (pneumoniamnist): 95.61%
+    epoch 9/10 - Val Acc (pneumoniamnist): 95.04%
+
+  Fázis [5/5] - ewc - tanítás: ORGANAMNIST
+    epoch 1/10 - Val Acc (organamnist): 91.77%
+    epoch 2/10 - Val Acc (organamnist): 92.36%
+    epoch 3/10 - Val Acc (organamnist): 93.51%
+    epoch 4/10 - Val Acc (organamnist): 91.77%
+    epoch 5/10 - Val Acc (organamnist): 94.32%
+    epoch 6/10 - Val Acc (organamnist): 93.62%
+    epoch 7/10 - Val Acc (organamnist): 93.28%
+    epoch 8/10 - Val Acc (organamnist): 93.36%
+findfont: Failed to find font weight semibold for Arial, now using 700.
+findfont: Failed to find font weight semibold for Arial, now using 700.
+Ábra sikeresen elmentve: C:\Users\KomPhone\Documents\CrashWay\egyetem\Mester\GepiTanulas\Fejlett_Gepi_Tanulo_Modellek_Projekt\results\full_research_20270102T004458_936071Z_ec74e99e\wp5_023_attempt1\output\wp5_dissimilar_alternating_ewc_cfg447e69471c06_seed43_heatmap.png
+Eredmények elmentve:
+  -> JSON: C:\Users\KomPhone\Documents\CrashWay\egyetem\Mester\GepiTanulas\Fejlett_Gepi_Tanulo_Modellek_Projekt\results\full_research_20270102T004458_936071Z_ec74e99e\wp5_023_attempt1\output\wp5_dissimilar_alternating_ewc_cfg447e69471c06_seed43_metrics.json
+  -> nyers mátrix: C:\Users\KomPhone\Documents\CrashWay\egyetem\Mester\GepiTanulas\Fejlett_Gepi_Tanulo_Modellek_Projekt\results\full_research_20270102T004458_936071Z_ec74e99e\wp5_023_attempt1\output\wp5_dissimilar_alternating_ewc_cfg447e69471c06_seed43_R_matrix.csv
+  -> konfiguráció: C:\Users\KomPhone\Documents\CrashWay\egyetem\Mester\GepiTanulas\Fejlett_Gepi_Tanulo_Modellek_Projekt\results\full_research_20270102T004458_936071Z_ec74e99e\wp5_023_attempt1\output\wp5_dissimilar_alternating_ewc_cfg447e69471c06_seed43_config.json
+  -> A_T = 47.41% | BWT = -35.10% | Felejtés = 35.10% | idő = 449s

@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "status": "completed",
+  "experiment_name": "wp5_random_order_2_sequential_cfgf71c45187fa5",
+  "seed": 44,
+  "method": "sequential",
+  "order_name": "random_order_2"
+}

@@ -1,0 +1,361 @@
+{
+  "schema_version": 1,
+  "family": "wp123_final_references",
+  "config": {
+    "setting": "task-incremental continual learning, task-specifikus fejek",
+    "backbone": "torchvision resnet18, weights=None",
+    "task_order": [
+      "pathmnist",
+      "dermamnist",
+      "octmnist",
+      "pneumoniamnist",
+      "organamnist"
+    ],
+    "task_classes": {
+      "pathmnist": 9,
+      "dermamnist": 7,
+      "octmnist": 4,
+      "pneumoniamnist": 2,
+      "organamnist": 11
+    },
+    "epochs_per_task": 10,
+    "batch_size": 128,
+    "optimizer": "Adam",
+    "learning_rate": 0.001,
+    "augmentation": "nincs (ToTensor + Normalize(mean=0.5, std=0.5))",
+    "train_drop_last": true,
+    "eval_drop_last": false,
+    "replay": {
+      "buffer_total_size": 2000,
+      "sampling": "class_balanced",
+      "allocation": "fix teljes keret, egyenlő elosztás az eddig látott taskok között"
+    },
+    "ewc": {
+      "lambda": 5000.0,
+      "fisher_batches": 50,
+      "fisher_type": "empirikus diagonális Fisher a valódi címkék log-likelihoodjából",
+      "accumulation": "online: a korábbi taskok Fisher-mátrixát összegezzük"
+    },
+    "adapter": {
+      "module": "1x1 conv residual adapter, zero-init",
+      "insertion": "layer1-layer4 stage-ek után",
+      "backbone_frozen_after_task_index": 1
+    },
+    "joint": {
+      "strategy": "round-robin batching",
+      "steps_per_epoch": "a leghosszabb train loader hossza"
+    },
+    "early_stopping": {
+      "enabled": true,
+      "patience": 3,
+      "min_delta": 0.0
+    }
+  },
+  "config_sha256": "e74b516d3efcfe2c5c82ea040544bb2942f66f2f0bd434656535b1debc941068",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "records": [
+    {
+      "kind": "random_init",
+      "model_family": "multihead",
+      "seed": 42,
+      "tasks": [
+        "pathmnist",
+        "dermamnist",
+        "octmnist",
+        "pneumoniamnist",
+        "organamnist"
+      ],
+      "name": "reference001_random_init_seed42"
+    },
+    {
+      "kind": "random_init",
+      "model_family": "freeze",
+      "seed": 42,
+      "tasks": [
+        "pathmnist",
+        "dermamnist",
+        "octmnist",
+        "pneumoniamnist",
+        "organamnist"
+      ],
+      "name": "reference002_random_init_seed42"
+    },
+    {
+      "kind": "random_init",
+      "model_family": "adapter",
+      "seed": 42,
+      "tasks": [
+        "pathmnist",
+        "dermamnist",
+        "octmnist",
+        "pneumoniamnist",
+        "organamnist"
+      ],
+      "name": "reference003_random_init_seed42"
+    },
+    {
+      "kind": "single",
+      "model_family": "multihead",
+      "seed": 42,
+      "tasks": [
+        "pathmnist"
+      ],
+      "name": "reference004_single_seed42"
+    },
+    {
+      "kind": "single",
+      "model_family": "multihead",
+      "seed": 42,
+      "tasks": [
+        "dermamnist"
+      ],
+      "name": "reference005_single_seed42"
+    },
+    {
+      "kind": "single",
+      "model_family": "multihead",
+      "seed": 42,
+      "tasks": [
+        "octmnist"
+      ],
+      "name": "reference006_single_seed42"
+    },
+    {
+      "kind": "single",
+      "model_family": "multihead",
+      "seed": 42,
+      "tasks": [
+        "pneumoniamnist"
+      ],
+      "name": "reference007_single_seed42"
+    },
+    {
+      "kind": "single",
+      "model_family": "multihead",
+      "seed": 42,
+      "tasks": [
+        "organamnist"
+      ],
+      "name": "reference008_single_seed42"
+    },
+    {
+      "kind": "joint",
+      "model_family": "multihead",
+      "seed": 42,
+      "tasks": [
+        "pathmnist",
+        "dermamnist",
+        "octmnist",
+        "pneumoniamnist",
+        "organamnist"
+      ],
+      "name": "reference009_joint_seed42"
+    },
+    {
+      "kind": "random_init",
+      "model_family": "multihead",
+      "seed": 43,
+      "tasks": [
+        "pathmnist",
+        "dermamnist",
+        "octmnist",
+        "pneumoniamnist",
+        "organamnist"
+      ],
+      "name": "reference010_random_init_seed43"
+    },
+    {
+      "kind": "random_init",
+      "model_family": "freeze",
+      "seed": 43,
+      "tasks": [
+        "pathmnist",
+        "dermamnist",
+        "octmnist",
+        "pneumoniamnist",
+        "organamnist"
+      ],
+      "name": "reference011_random_init_seed43"
+    },
+    {
+      "kind": "random_init",
+      "model_family": "adapter",
+      "seed": 43,
+      "tasks": [
+        "pathmnist",
+        "dermamnist",
+        "octmnist",
+        "pneumoniamnist",
+        "organamnist"
+      ],
+      "name": "reference012_random_init_seed43"
+    },
+    {
+      "kind": "single",
+      "model_family": "multihead",
+      "seed": 43,
+      "tasks": [
+        "pathmnist"
+      ],
+      "name": "reference013_single_seed43"
+    },
+    {
+      "kind": "single",
+      "model_family": "multihead",
+      "seed": 43,
+      "tasks": [
+        "dermamnist"
+      ],
+      "name": "reference014_single_seed43"
+    },
+    {
+      "kind": "single",
+      "model_family": "multihead",
+      "seed": 43,
+      "tasks": [
+        "octmnist"
+      ],
+      "name": "reference015_single_seed43"
+    },
+    {
+      "kind": "single",
+      "model_family": "multihead",
+      "seed": 43,
+      "tasks": [
+        "pneumoniamnist"
+      ],
+      "name": "reference016_single_seed43"
+    },
+    {
+      "kind": "single",
+      "model_family": "multihead",
+      "seed": 43,
+      "tasks": [
+        "organamnist"
+      ],
+      "name": "reference017_single_seed43"
+    },
+    {
+      "kind": "joint",
+      "model_family": "multihead",
+      "seed": 43,
+      "tasks": [
+        "pathmnist",
+        "dermamnist",
+        "octmnist",
+        "pneumoniamnist",
+        "organamnist"
+      ],
+      "name": "reference018_joint_seed43"
+    },
+    {
+      "kind": "random_init",
+      "model_family": "multihead",
+      "seed": 44,
+      "tasks": [
+        "pathmnist",
+        "dermamnist",
+        "octmnist",
+        "pneumoniamnist",
+        "organamnist"
+      ],
+      "name": "reference019_random_init_seed44"
+    },
+    {
+      "kind": "random_init",
+      "model_family": "freeze",
+      "seed": 44,
+      "tasks": [
+        "pathmnist",
+        "dermamnist",
+        "octmnist",
+        "pneumoniamnist",
+        "organamnist"
+      ],
+      "name": "reference020_random_init_seed44"
+    },
+    {
+      "kind": "random_init",
+      "model_family": "adapter",
+      "seed": 44,
+      "tasks": [
+        "pathmnist",
+        "dermamnist",
+        "octmnist",
+        "pneumoniamnist",
+        "organamnist"
+      ],
+      "name": "reference021_random_init_seed44"
+    },
+    {
+      "kind": "single",
+      "model_family": "multihead",
+      "seed": 44,
+      "tasks": [
+        "pathmnist"
+      ],
+      "name": "reference022_single_seed44"
+    },
+    {
+      "kind": "single",
+      "model_family": "multihead",
+      "seed": 44,
+      "tasks": [
+        "dermamnist"
+      ],
+      "name": "reference023_single_seed44"
+    },
+    {
+      "kind": "single",
+      "model_family": "multihead",
+      "seed": 44,
+      "tasks": [
+        "octmnist"
+      ],
+      "name": "reference024_single_seed44"
+    },
+    {
+      "kind": "single",
+      "model_family": "multihead",
+      "seed": 44,
+      "tasks": [
+        "pneumoniamnist"
+      ],
+      "name": "reference025_single_seed44"
+    },
+    {
+      "kind": "single",
+      "model_family": "multihead",
+      "seed": 44,
+      "tasks": [
+        "organamnist"
+      ],
+      "name": "reference026_single_seed44"
+    },
+    {
+      "kind": "joint",
+      "model_family": "multihead",
+      "seed": 44,
+      "tasks": [
+        "pathmnist",
+        "dermamnist",
+        "octmnist",
+        "pneumoniamnist",
+        "organamnist"
+      ],
+      "name": "reference027_joint_seed44"
+    }
+  ],
+  "joint_protocol": "sum of task mean losses per optimizer step; cyclic loaders; longest train loader rounds/epoch; task-mean validation loss",
+  "limitations": [
+    "Single and joint use canonical multihead ResNet18, weights=None.",
+    "Single is a bounded-training reference, not a guaranteed optimum.",
+    "Joint sees all data; it is an upper reference, not a fair CL baseline or guaranteed higher accuracy.",
+    "Max10 epochs and patience3 also apply to joint; an epoch has a different compute budget from CL.",
+    "Random references match each method's constructor; future heads are untrained."
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "status": "completed",
+  "experiment_name": "wp4_cmp_replay_b1000_cfg08517bcdd947",
+  "seed": 44,
+  "buffer_total_size": 1000,
+  "output_files": [
+    "wp4_cmp_replay_b1000_cfg08517bcdd947_seed44_R_matrix.csv",
+    "wp4_cmp_replay_b1000_cfg08517bcdd947_seed44_config.json",
+    "wp4_cmp_replay_b1000_cfg08517bcdd947_seed44_metrics.json",
+    "wp4_cmp_replay_b1000_cfg08517bcdd947_seed44_heatmap.png"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "status": "completed",
+  "experiment_name": "wp5_similar_first_ewc_cfg67028b624007",
+  "seed": 44,
+  "method": "ewc",
+  "order_name": "similar_first"
+}
