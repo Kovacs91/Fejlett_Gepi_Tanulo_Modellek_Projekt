@@ -73,3 +73,11 @@ Ezért a kör lezárása nem jelenti a teljes modellarchívum független igazol�
 A [rövid replay/EWC diagnosztika](REPLAY_EWC_DIAGNOSZTIKA.md) dokumentálja a
 loss-súlyozás, BatchNorm és Fisher-becslés korlátait. A lezárt módszerek és
 eredmények változatlanok; a következő prioritás a WP5 task-similarity elemzés.
+
+## Értelmezési lezárás – 2027-01-02
+
+Az ellenőrzött 21-run méréshez elkészült a mean/sample-SD, seed-párosított SFT
+különbség, Pareto és negatív eredmény értékelés: `results/wp4_report_20270102`.
+A `wp4.measurement_report` újragenerálja, csak hash-proven ideiglenes CRLF másolatot
+használva. Az original checkpoint-archívum továbbra sem igazolt Gitből.
+[WP4/WP5 záró riport és korlátok](WP45_LEZARAS.md).

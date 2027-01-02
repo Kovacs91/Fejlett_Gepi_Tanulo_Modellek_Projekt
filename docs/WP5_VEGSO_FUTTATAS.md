@@ -126,3 +126,11 @@ exportot készít izolált ideiglenes könyvtárban; optimizer és backward nem 
 A Notebook Run All előnézetét importált Torch/MedMNIST nélkül is ellenőrizzük.
 A WP4 tesztlista továbbra is kizárja a tanító torch integration teszteket.
 254 korábbi eredmény/notebook/WP4 forrásfájl SHA256-ja egyezik a kiinduló 12e99f8 állapottal.
+
+## WP5 záró értékelő upgrade
+
+A teljes mérés után `wp5.closing_report` kapcsolja össze a similarity-eredményeket
+a WP1–WP3 sorrend/referencia elemzővel. A notebook végén `EXPORT_CLOSING_REPORT=False`
+alapértékkel opcionális, tanításmentes export található. REFERENCE_DIR=None mellett
+nincs FWT/joint állítás. Azonos távolság és hiányzó checkpoint külön jelölt.
+[Protokoll, használat és célgépi teendők](WP45_LEZARAS.md).

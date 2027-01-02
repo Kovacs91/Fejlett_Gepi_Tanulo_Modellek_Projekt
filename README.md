@@ -178,3 +178,13 @@ görbéket és megfelelő referencia mellett helyes FWT/single learning gain/joi
 mezőket nem használjuk standard transzferként. A WP2 végső tanítása a WP5 gridben van.
 [Protokoll, használat és korlátok](docs/WP123_UPGRADE.md).
 Ellenőrzés tanítás nélkül: `python -B scripts/check_wp123.py`.
+
+## WP4/WP5 upgrade – záró értékelés
+
+A meglévő 21-run WP4 mérés ellenőrzött értékelése a `results/wp4_report_20270102`
+mappában található; újraexport: `python -B -m wp4.measurement_report --results-dir <mérés> --output-dir <új_riport>`.
+A `wp5_teljes_cuda.ipynb` végén az opcionális `EXPORT_CLOSING_REPORT` kapcsoló
+elkészíti a teljes WP5 similarity–forgetting értékelést, több-sorrendes rangsort,
+task-görbéket és megfelelő referencia mellett FWT/joint összehasonlítást.
+Alapból False; nincs automatikus tanítás vagy adatletöltés.
+[Használat, értelmezés és fennmaradó célgépi teendők](docs/WP45_LEZARAS.md).
