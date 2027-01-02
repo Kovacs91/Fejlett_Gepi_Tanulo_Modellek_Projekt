@@ -6,3 +6,6 @@ results/wp123_*/** -text
 
 # New WP4 closure reports preserve their raw provenance bytes.
 results/wp4_report_*/** -text
+
+# Unified sessions must preserve worker artifact hashes on Windows and POSIX.
+results/full_research_*/** -text

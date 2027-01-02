@@ -4,6 +4,21 @@
 
 ---
 
+## Egyetlen Run All – teljes WP1–WP5 kutatás
+
+Nyisd meg a **[teljes_kutatas_cuda.ipynb](teljes_kutatas_cuda.ipynb)** notebookot a teljes repositoryból,
+a célgép már működő Python 3.12 `.venv` / **CL MedMNIST (RTX 5070)** kernelével, majd nyomj **Run All**-t.
+**`RUN_ALL=True` és `ALLOW_DOWNLOADS=True` alapérték: ez valóban tanít, nem tervelőnézet.**
+
+Automatikusan indul a 27 referencia (18 tanítás + 9 random-init kiértékelés), a teljes 21 futásos WP4,
+a 60 futásos WP5, a train-only task-similarity mérés és az összesítő elemzések.
+Új session, izolált worker/log, 2 órás kísérlet-időkorlát és egy ismétlés; nincs kérdés vagy csomagtelepítés.
+A korábbi eredményeket megőrzi. Minimum 20 GiB szabad lemezhely kell; a teljes időigény még nincs megmérve.
+Az indulás előtt a célgépen kapcsold ki az alvó állapotot.
+
+**[Teljes futtatási és hibakezelési útmutató](docs/TELJES_EJSZAKAI_FUTTATAS.md)**.
+A régi notebookok külön belépési pontok, korábbi alapbeállításaik megmaradtak.
+
 ## RTX 5070 / Visual Studio Code gyorsindítás – teljes WP4
 
 A `feature/remaining-research-tasks` ág pullja után nyisd meg a teljes repositoryt VS Code-ban. Python 3.12 és friss NVIDIA-driver szükséges.
