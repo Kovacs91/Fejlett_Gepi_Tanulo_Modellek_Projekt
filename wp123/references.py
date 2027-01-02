@@ -123,8 +123,10 @@ def _environment(torch, device):
             "source_sha256": {p.relative_to(root).as_posix(): file_hash(p) for p in sources}}
 
 
-def run_references(plan, output, data_root, device="cpu", threads=6):
+def run_references(plan, output, data_root, device="cpu", threads=6, only_index=None):
     validate_plan(plan); output = Path(output).resolve(); data_root = Path(data_root).resolve()
+    if only_index is not None and (type(only_index) is not int or not 1 <= only_index <= len(plan["records"])):
+        raise ValueError("only_index must identify one admitted reference")
     if output.exists(): raise FileExistsError("new reference output directory required")
     if device not in ("cpu", "cuda") or type(threads) is not int or threads < 1: raise ValueError("CPU/CUDA and positive threads required")
     if device == "cuda": prepare_environment()
@@ -139,6 +141,7 @@ def run_references(plan, output, data_root, device="cpu", threads=6):
     output.mkdir(parents=True, exist_ok=False)
     write_json(output/"plan.json", plan); write_json(output/"environment.json", env); write_json(output/"data_manifest.json", data)
     for index, record in enumerate(plan["records"]):
+        if only_index is not None and index+1 != only_index: continue
         try:
             if index: runtime = load_runtime(output, all_methods=True)
             runtime["device"] = torch.device(device); bind_data_root(runtime, data_root, download=False)
@@ -171,6 +174,8 @@ def run_references(plan, output, data_root, device="cpu", threads=6):
             write_json(output/(record["name"]+"_failure.json"), {"identity": record, "status": "failed", "error_type": type(error).__name__, "error": str(error)})
             raise
         finally: runtime["plt"].close("all")
+    if only_index is not None:
+        return {"scope":"single_record_pending_full_validation","identity":plan["records"][only_index-1]}
     from .reference_verification import verify_references
     report = verify_references(output, require_checkpoints=True)
     write_json(output/"verification.json", report)

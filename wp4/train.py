@@ -29,6 +29,11 @@ def final_plan(root):
     return load_plan(cfg, root / "configs/wp4_replay_final.json")
 
 
+def source_hashes(root, sources):
+    """Portable manifest keys also match reference reports on Windows."""
+    return {p.relative_to(root).as_posix(): file_hash(p) for p in sources}
+
+
 def write_new(path, value):
     with Path(path).open("x", encoding="utf-8") as stream:
         json.dump(value, stream, indent=2, ensure_ascii=False, allow_nan=False)
@@ -44,7 +49,7 @@ class Tee:
         for stream in self.streams: stream.flush()
 
 
-def run_final(plan, output, data_root, device="cpu", threads=6, download=False):
+def run_final(plan, output, data_root, device="cpu", threads=6, download=False, only_index=None):
     output, data_root = Path(output).resolve(), Path(data_root).resolve()
     if output.exists():
         raise FileExistsError("a new output directory is required: " + str(output))
@@ -54,6 +59,8 @@ def run_final(plan, output, data_root, device="cpu", threads=6, download=False):
         validate_comparison_plan(plan)
     else:
         validate_plan(plan)
+    if only_index is not None and (type(only_index) is not int or not 1 <= only_index <= len(plan["runs"])):
+        raise ValueError("only_index must identify one admitted run")
     if device == "cuda":
         prepare_environment()
     runtime = load_runtime(output, all_methods=True) if comparison else load_runtime(output)
@@ -92,7 +99,7 @@ def run_final(plan, output, data_root, device="cpu", threads=6, download=False):
                    "mps_fallback_env": os.environ.get("PYTORCH_ENABLE_MPS_FALLBACK"),
                    "git_head": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip(),
                    "git_dirty": bool(subprocess.check_output(["git", "status", "--porcelain"], cwd=root, text=True)),
-                   "source_sha256": {str(p.relative_to(root)): file_hash(p) for p in sources}}
+                   "source_sha256": source_hashes(root, sources)}
     ewc_holder = {"instance": None}
     if comparison:
         original_ewc = runtime["EWC"]
@@ -161,9 +168,10 @@ def run_final(plan, output, data_root, device="cpu", threads=6, download=False):
     try:
         if comparison:
             from .comparison_plan import execute_comparison_plan
-            summaries = execute_comparison_plan(plan, output, run_admitted)
+            summaries = execute_comparison_plan(plan, output, run_admitted, only_index=only_index)
         else:
-            summaries = execute_plan(plan, output, run_admitted)
+            summaries = execute_plan(plan, output, run_admitted, only_index=only_index)
+        if only_index is not None: return summaries  # Full-grid validation belongs to the collector.
         report = verify_directory(output)
         report["wall_seconds_including_data_and_verification"] = time.perf_counter() - clock
         write_new(output / "verification.json", report)

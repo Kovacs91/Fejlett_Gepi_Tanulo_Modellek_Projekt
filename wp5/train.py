@@ -25,8 +25,10 @@ from .similarity import validate_similarity, measure
 from .verification import verify_directory
 
 
-def run_final(plan, output, data_root, similarity_dir, device="cpu", threads=6, download=False):
+def run_final(plan, output, data_root, similarity_dir, device="cpu", threads=6, download=False, only_index=None):
     validate_plan(plan)
+    if only_index is not None and (type(only_index) is not int or not 1 <= only_index <= len(plan["runs"])):
+        raise ValueError("only_index must identify one admitted run")
     similarity_dir=Path(similarity_dir).resolve(); similarity=validate_similarity(similarity_dir,plan)
     output=Path(output).resolve(); data_root=Path(data_root).resolve()
     if output.exists(): raise FileExistsError("new WP5 output directory required")
@@ -64,6 +66,7 @@ def run_final(plan, output, data_root, similarity_dir, device="cpu", threads=6, 
     statuses=[];clock=time.perf_counter();initialized=False
     with (output/"training.log").open("x",encoding="utf-8",newline="\n") as stream:
         for index,run in enumerate(plan["runs"],1):
+            if only_index is not None and index != only_index: continue
             try:
                 with contextlib.redirect_stdout(Tee(sys.stdout,stream)):
                     if index > 1: runtime=load_runtime(output,all_methods=True)
@@ -122,6 +125,7 @@ def run_final(plan, output, data_root, similarity_dir, device="cpu", threads=6, 
                     "order_name":run["order_name"],"method":run["method"],"seed":run["seed"],"error_type":type(error).__name__,"error":str(error)})
                 raise
             finally:runtime["plt"].close("all")
+    if only_index is not None: return statuses  # Not a completed research grid.
     verification=verify_directory(output,require_checkpoints=True)
     verification["wall_seconds_training_and_verification"]=time.perf_counter()-clock
     write_json(output/"verification.json",verification)

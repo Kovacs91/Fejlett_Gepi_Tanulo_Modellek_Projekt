@@ -103,18 +103,21 @@ def _write_new_json(path, value):
         stream.write("\n")
 
 
-def execute_plan(plan, output_dir, runner, single_reference=None, plan_validator=validate_plan):
+def execute_plan(plan, output_dir, runner, single_reference=None, plan_validator=validate_plan, only_index=None):
     """runner is an explicit callback; every invocation gets independent config.
 
     A new directory is mandatory. Existing, incomplete or completed directories
     are never resumed or overwritten. The notebook callback routes RESULT_DIR here.
     """
     plan_validator(plan)
+    if only_index is not None and (type(only_index) is not int or not 1 <= only_index <= len(plan["runs"])):
+        raise ValueError("only_index must identify one admitted run")
     output_dir = Path(output_dir)
     output_dir.mkdir(parents=True, exist_ok=False)
     _write_new_json(output_dir / "plan.json", plan)
     summaries = []
     for index, run in enumerate(plan["runs"], 1):
+        if only_index is not None and index != only_index: continue
         try:
             result = runner(method=run["method"], task_order=list(run["config"]["task_order"]),
                             seed=run["seed"], cfg=copy.deepcopy(run["config"]),

@@ -55,8 +55,8 @@ def comparison_plan(root=None):
     return build_comparison_plan(cfg, grid["buffer_sizes"], grid["seeds"])
 
 
-def execute_comparison_plan(plan, output, runner):
-    return execute_plan(plan, output, runner, single_reference=None, plan_validator=validate_comparison_plan)
+def execute_comparison_plan(plan, output, runner, only_index=None):
+    return execute_plan(plan, output, runner, single_reference=None, plan_validator=validate_comparison_plan, only_index=only_index)
 
 
 def main(argv=None):
